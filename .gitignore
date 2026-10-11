@@ -1,0 +1,15 @@
+# harvested data and harvest state
+out/
+cursor/
+*.parquet
+*.geojson
+
+# R / editor
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.DS_Store
+.Rproj.user
+.httr-oauth
+.quarto

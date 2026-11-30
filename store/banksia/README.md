@@ -22,7 +22,7 @@ lists them and the attribution they ask for.
     manifest/harvest.csv     one row per harvest of every source: when, from which
                              service, the service's own count, rows written,
                              distinct keys, CRS handling, file size
-    pmtiles/<dataset>/state=<STATE>/<id>.pmtiles
+    pmtiles/<dataset>/<id>.pmtiles
                              map tiles of each state file (the core view's columns),
                              for MapLibre and the Portolan Browser
     stac/catalog.json        a STAC catalogue (Portolan profile): one collection per

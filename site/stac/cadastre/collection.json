@@ -210,7 +210,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels ACT (vector tiles)",
       "pmtiles:layers": [
@@ -219,7 +219,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels NSW (vector tiles)",
       "pmtiles:layers": [
@@ -228,7 +228,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels QLD (vector tiles)",
       "pmtiles:layers": [
@@ -237,7 +237,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels TAS (vector tiles)",
       "pmtiles:layers": [
@@ -246,7 +246,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels VIC (vector tiles)",
       "pmtiles:layers": [
@@ -276,7 +276,7 @@
       "file:checksum": "12200f4d3cd96905f81ffd345988d9712a1335d13e82d44f5eb575a2af314213d12c"
     },
     "tiles-act": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels ACT (vector tiles, layers parcels)",
       "roles": [
@@ -286,7 +286,7 @@
       "file:checksum": "122046081a904e1eb4ce9e3b0f0a2d10cd12c26f266965aa3f29b06a3dbdb595a71d"
     },
     "tiles-nsw": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels NSW (vector tiles, layers parcels)",
       "roles": [
@@ -296,7 +296,7 @@
       "file:checksum": "1220059d8f5ca744184d31de55803947a52dd8ecd06d8a1fe9406e3da982f91a7481"
     },
     "tiles-qld": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels QLD (vector tiles, layers parcels)",
       "roles": [
@@ -306,7 +306,7 @@
       "file:checksum": "12206307dc2990fc3ea976b51ce9a4ca375021ba52e705ace56ec93d4699b4e6994c"
     },
     "tiles-tas": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels TAS (vector tiles, layers parcels)",
       "roles": [
@@ -316,7 +316,7 @@
       "file:checksum": "1220589fd98eafe8ca989171a619d3690035b86f9193843d1bf50b11541a407bb122"
     },
     "tiles-vic": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels VIC (vector tiles, layers parcels)",
       "roles": [
@@ -333,8 +333,8 @@
         "style",
         "default"
       ],
-      "file:size": 7094,
-      "file:checksum": "1220f5f0f7ffc97f61e7f87de65553ab0643c385dfc1b18a758f0f3caff69fd5604b"
+      "file:size": 7044,
+      "file:checksum": "1220ed42e335ab2197f3f3be02dfe0e188d0655a0d92dae55549cedd726132c57c05"
     },
     "geoparquet-items": {
       "href": "./items.parquet",
@@ -343,8 +343,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 32861,
-      "file:checksum": "122032c00666e8ba3636fa254fcb860b5c16195937eba75b37d594f8734de4f4649a"
+      "file:size": 32756,
+      "file:checksum": "1220203b9f25671a3b90ffaa7fa1711fa2e9c305bffee78c49e0684ea091ce365709"
     }
   }
 }

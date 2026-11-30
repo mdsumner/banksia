@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Australian Capital Territory (vector tiles)",
       "pmtiles:layers": ["parcels"]
@@ -247,7 +247,7 @@
       "file:checksum": "1220e56ee3946adaa2c75a713671506c6e221d668ad0244f27647899f78df650cc91"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Australian Capital Territory (vector tiles, layers parcels)",
       "roles": ["visual"],

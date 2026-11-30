@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Victoria (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -399,7 +399,7 @@
       "file:checksum": "1220a4ad34eee2448c865bce7fcf89162f179dafd3c26b874f83ce6cf971c3cf4bda"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Victoria (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

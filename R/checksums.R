@@ -27,7 +27,9 @@ OUTF   <- "manifest/checksums.csv"
 local_of <- function(p) file.path(DEST, p)
 
 con <- dbConnect(duckdb(shared_home = FALSE))
-invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; SET s3_region = 'us-west-2'; SET s3_url_style = 'path';"))
+## an explicit anonymous secret: otherwise DuckDB signs with any AWS_* key in the environment
+## (a Source Cooperative key, in CI and make dispatch), which the public bucket refuses
+invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; CREATE OR REPLACE SECRET anon (TYPE s3, PROVIDER config, KEY_ID '', SECRET '', SESSION_TOKEN '', REGION 'us-west-2', URL_STYLE 'path');"))
 ls <- dbGetQuery(con, sprintf("SELECT filename, size, strftime(last_modified, '%%Y-%%m-%%dT%%H:%%M:%%SZ') AS last_modified
                                FROM read_blob('%s/**')", S3))
 dbDisconnect(con, shutdown = TRUE)

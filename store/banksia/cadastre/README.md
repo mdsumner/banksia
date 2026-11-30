@@ -129,7 +129,7 @@ Set `AWS_NO_SIGN_REQUEST=YES` for anonymous S3 access with GDAL.
 
 ## Maps and catalogue
 
-- Map tiles: `pmtiles/cadastre/state=<STATE>/<id>.pmtiles` at the top of the store,
+- Map tiles: `pmtiles/cadastre/<id>.pmtiles` at the top of the store,
   one per state file, with the core view's columns: layers `parcels` from zoom 12.
   At zoom 12 parcels smaller than about 5 m (stacked strata lots, mostly) drop
   out of the tiles; from zoom 13 they are complete.

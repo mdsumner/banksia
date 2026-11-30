@@ -282,7 +282,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads ACT (vector tiles)",
       "pmtiles:layers": [
@@ -292,7 +292,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads NSW (vector tiles)",
       "pmtiles:layers": [
@@ -302,7 +302,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nt.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads NT (vector tiles)",
       "pmtiles:layers": [
@@ -312,7 +312,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads QLD (vector tiles)",
       "pmtiles:layers": [
@@ -322,7 +322,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/sa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads SA (vector tiles)",
       "pmtiles:layers": [
@@ -332,7 +332,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads TAS (vector tiles)",
       "pmtiles:layers": [
@@ -342,7 +342,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads VIC (vector tiles)",
       "pmtiles:layers": [
@@ -352,7 +352,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/wa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads WA (vector tiles)",
       "pmtiles:layers": [
@@ -393,7 +393,7 @@
       "file:checksum": "1220cc6fcde96b2232ec399cd76b65ee89bfd97cfd2ed5c62efa435f34cc22008964"
     },
     "tiles-act": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads ACT (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -403,7 +403,7 @@
       "file:checksum": "1220f894ae6dedc2c946d2fdc9ba0cb20b32457b562bcaf53cbe73c88c4e4b501291"
     },
     "tiles-nsw": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads NSW (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -413,7 +413,7 @@
       "file:checksum": "1220f072b6461b99f0915d9e134b9918a5e1e84c0cbb5d298a777c732a1cf0fa1f20"
     },
     "tiles-nt": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nt.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads NT (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -423,7 +423,7 @@
       "file:checksum": "122030bb7b19e0010a19f401606fec5bc37afdfd2f31c2c186a143ab51f5daa1c915"
     },
     "tiles-qld": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads QLD (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -433,7 +433,7 @@
       "file:checksum": "122049aa85af1bb16fa83eb1dbe38cf73f4a44958736a09d5b7a4e83aa12622e88fc"
     },
     "tiles-sa": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/sa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads SA (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -443,7 +443,7 @@
       "file:checksum": "1220be728df7e60bd7168a1f7a427d025edf07cb7c11eb0c7213d4013f291a5d0bab"
     },
     "tiles-tas": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads TAS (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -453,7 +453,7 @@
       "file:checksum": "1220decbec4ef6254248d2bf1fd4613bb35552b52d5c0f234651e9f2287559d503b4"
     },
     "tiles-vic": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads VIC (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -463,7 +463,7 @@
       "file:checksum": "1220e7c79b1a309fb149ed9a5291dc70eaa4851f67927fbae8e9e2f00e72e61c5b4b"
     },
     "tiles-wa": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/wa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads WA (vector tiles, layers roads_major, roads)",
       "roles": [
@@ -480,8 +480,8 @@
         "style",
         "default"
       ],
-      "file:size": 30280,
-      "file:checksum": "122040b3c0a217f3b4c3469196926de7ba4f6c02c287f0ed479ba026aec5e6d8c376"
+      "file:size": 30203,
+      "file:checksum": "122004a27d6923a16aa753045f667b6254a6c43afeb1ca088bb5046e4a9a77c1975d"
     },
     "geoparquet-items": {
       "href": "./items.parquet",
@@ -490,8 +490,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 36095,
-      "file:checksum": "12205d612ba9d556769b085b170b69498b5c48c34a21abbe057c2ac2e2f652d6a4ea"
+      "file:size": 35970,
+      "file:checksum": "1220124169fc7d57c93235b64ba121ac60b829ecc2eb795707e208f5a1b9821f55da"
     }
   }
 }

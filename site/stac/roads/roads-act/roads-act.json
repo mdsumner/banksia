@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Australian Capital Territory (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -171,7 +171,7 @@
       "file:checksum": "12201aa3ae9f4453b9d55add2511fc0c0b6466c4ab950beac38bc2e3ca86e0863f5e"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/act.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Australian Capital Territory (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

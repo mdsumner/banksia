@@ -34,27 +34,27 @@
   "sources": {
     "act": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/act.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "nsw": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/nsw.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "qld": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/qld.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "tas": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/tas.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "vic": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/vic.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     }
   },

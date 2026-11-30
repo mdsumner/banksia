@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: New South Wales (vector tiles)",
       "pmtiles:layers": ["parcels"]
@@ -219,7 +219,7 @@
       "file:checksum": "122054ed645acf55e7076c4ffeb9e1755a0d374fe2b332d53edb0c35fbe2b11768b3"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: New South Wales (vector tiles, layers parcels)",
       "roles": ["visual"],

@@ -103,7 +103,7 @@ GDAL, R and Python read these files the same way as the cadastre's; see
 
 ## Maps and catalogue
 
-- Map tiles: `pmtiles/roads/state=<STATE>/<id>.pmtiles` at the top of the store,
+- Map tiles: `pmtiles/roads/<id>.pmtiles` at the top of the store,
   one per state file, with the core view's columns: layers `roads_major` (motorway, highway, arterial) from zoom 5 and `roads` (every segment) from zoom 10.
   The STAC collection's style (`stac/roads/styles/default.json`) draws every
   state's tiles at once.

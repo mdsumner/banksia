@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Tasmania (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -211,7 +211,7 @@
       "file:checksum": "1220d50c3164a7dc601f38f8b868f75cefee245ff86a7524b60b33f775363deead1a"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Tasmania (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

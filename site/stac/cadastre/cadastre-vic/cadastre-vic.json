@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Victoria (vector tiles)",
       "pmtiles:layers": ["parcels"]
@@ -267,7 +267,7 @@
       "file:checksum": "122076b8d1a5b6b741319b44bf6049bf833038ac7a8550d5a5c0052bfad5603094db"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/vic.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Victoria (vector tiles, layers parcels)",
       "roles": ["visual"],

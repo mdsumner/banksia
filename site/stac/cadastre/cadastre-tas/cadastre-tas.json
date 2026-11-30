@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Tasmania (vector tiles)",
       "pmtiles:layers": ["parcels"]
@@ -183,7 +183,7 @@
       "file:checksum": "1220404b24f3d8ca52e1c7421b0ebe0c601f6c5a3bf168479061ffe9cc910a795a60"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/tas.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Tasmania (vector tiles, layers parcels)",
       "roles": ["visual"],

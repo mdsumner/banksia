@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nt.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Northern Territory (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -163,7 +163,7 @@
       "file:checksum": "122036b7e939af607da2c5850668d0ad2ac69f1b93fa4a9bda37c334bb76a3597814"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nt.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Northern Territory (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

@@ -143,9 +143,12 @@ each step redoing only what changed:
   national tileset would take hours.
 
 `refresh.yml` harvests the two datasets as parallel jobs, then rebuilds all of
-this and opens a PR. Like thelist-opendata's, it needs a long-lived Source
-Cooperative key: an hour-long key expires before NSW parcels are harvested.
-NT roads are refreshed by hand.
+this and opens a PR. It runs on a 12-hour key from the Source Cooperative CLI,
+which covers a run but not a month, so it is started by hand: `make dispatch`,
+on a machine logged in with `source-coop login`, sets a fresh key as the
+repository's secrets and starts the workflow, which checks the key before
+harvesting. A monthly schedule waits for a longer-lived credential (an IAM
+role). NT roads are refreshed by hand.
 
 ## CRS
 
@@ -219,7 +222,8 @@ the per-state files.
 - [x] Checksums, listing site, STAC (Portolan; one item per state file), thumbnails,
       PMTiles: the thelist-opendata treatment (its CLOUDIFY.md)
 - [x] Monthly refresh workflow (`refresh.yml`)
-- [ ] A long-lived Source Cooperative key, so the refresh can run unattended
+- [x] Refresh started by hand on a 12-hour key (`make dispatch`)
+- [ ] A longer-lived credential (an IAM role), so the refresh can run on a schedule
 - [ ] GitHub Pages enabled for the repository (Settings > Pages > GitHub Actions)
 
 ## Data licences and attribution

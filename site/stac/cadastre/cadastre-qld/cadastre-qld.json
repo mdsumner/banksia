@@ -44,12 +44,6 @@
       "title": "Land parcels"
     },
     {
-      "rel": "license",
-      "href": "https://creativecommons.org/licenses/by/4.0/",
-      "type": "text/html",
-      "title": "CC BY 4.0"
-    },
-    {
       "rel": "via",
       "href": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/MapServer/115",
       "type": "text/html",
@@ -60,6 +54,12 @@
       "href": "https://mdsumner.github.io/banksia/#cadastre%2Fstate%3DQLD%2Fqld.parquet",
       "type": "text/html",
       "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
     },
     {
       "rel": "pmtiles",

@@ -66,7 +66,7 @@ frame <- function(b) {
 }
 tr <- function() proj_trans_create("OGC:CRS84", ALBERS)
 
-## counts per pixel, as a matrix with rows from the top
+## counts per pixel (bbox centres: polygons and points), as a matrix with rows from the top
 count_centres <- function(it, fr) {
   con <- dbConnect(duckdb(shared_home = FALSE)); on.exit(dbDisconnect(con, shutdown = TRUE))
   invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs;"))
@@ -98,7 +98,7 @@ draw <- function(m, fr, f) {
 }
 draw_job <- function(j) {
   fr <- frame(j$bbox)
-  m <- Reduce(`+`, lapply(j$its, function(it) if (grepl("Polygon", it$geometry)) count_centres(it, fr) else burn_lines(it, fr)))
+  m <- Reduce(`+`, lapply(j$its, function(it) if (grepl("Polygon|Point", it$geometry)) count_centres(it, fr) else burn_lines(it, fr)))
   draw(m, fr, file.path(OUT, paste0(j$name, ".png")))
   j$name
 }

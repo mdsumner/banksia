@@ -28,6 +28,14 @@
 ##            description must hold the same names), then as 'file'. The table
 ##            carries no types: values are text, empty is NULL, and FID (the
 ##            export's row number) is an integer. NT's government-controlled roads.
+##   gnaf     G-NAF (Geoscape's national address file), 'dsn' the release zip
+##            (R/gnaf_download.R puts it at raw/gnaf/gnaf-gda2020.zip). One state's
+##            tables are unzipped and read with the types G-NAF's own
+##            create_tables_ansi.sql gives them, then flattened by G-NAF's own
+##            address_view.sql, run as it ships (one row per address with
+##            CONFIDENCE > -1; its column names), the default geocode as a point.
+##            The service count is the state's ADDRESS_DETAIL rows with
+##            CONFIDENCE > -1. Points stay points (not promoted to multi).
 ##
 ## CRS: 'request_crs' is what the server is asked for (outSR) or what the file
 ## holds ('native_crs' records what the service stores). Going from it to 7844 must be projection only (GDA2020 on both sides)
@@ -280,12 +288,19 @@ harvest_keyset <- function(s) {
 
 ## ---- a GDAL dataset read in place ------------------------------------------
 
-harvest_file <- function(s) {
-  ## ogr2ogr rather than gdal vector reproject, which cannot be given the operation
-  sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
-                  if (!is.na(s$ct)) c("-ct", s$ct),
-                  "-nlt", "CONVERT_TO_LINEAR", "-nlt", "PROMOTE_TO_MULTI",
-                  as.vector(rbind("-lco", lco)), out_path(s), s$dsn, if (!is.na(s$layer)) s$layer))
+harvest_file <- function(s, multi = TRUE) {
+  ## ogr2ogr rather than gdal vector reproject, which cannot be given the operation. Locally it
+  ## writes beside the output and renames on success: the Parquet driver cannot replace a layer
+  ## in an existing file (-overwrite fails on a rerun), and a failed run keeps the last good file
+  out <- out_path(s); local <- !startsWith(DEST, "/vsi")
+  to <- if (local) paste0(out, ".tmp") else out   # not *.parquet: globs over state=*/ must not see it
+  if (local) unlink(to)
+  st <- sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
+                        if (!is.na(s$ct)) c("-ct", s$ct),
+                        "-nlt", "CONVERT_TO_LINEAR", if (multi) c("-nlt", "PROMOTE_TO_MULTI"),
+                        as.vector(rbind("-lco", lco)), to, s$dsn, if (!is.na(s$layer)) s$layer))
+  if (local && !DRY) { if (st == 0L) file.rename(to, out) else unlink(to) }
+  st
 }
 
 ## ---- an ArcGIS KML export: fields in an HTML table per description ---------
@@ -311,13 +326,82 @@ harvest_kml <- function(s) {
   harvest_file(s)
 }
 
+## ---- G-NAF: one state's tables, flattened by G-NAF's own ADDRESS_VIEW ------
+
+GNAF_STATE_TABLES <- c("ADDRESS_DETAIL", "ADDRESS_DEFAULT_GEOCODE", "STREET_LOCALITY", "LOCALITY", "STATE")
+GNAF_AUT_TABLES <- c("FLAT_TYPE_AUT", "LEVEL_TYPE_AUT", "STREET_SUFFIX_AUT", "STREET_CLASS_AUT",
+                     "STREET_TYPE_AUT", "GEOCODE_TYPE_AUT", "GEOCODED_LEVEL_TYPE_AUT")
+
+## the zip's tables for this state, unzipped once per release (the stage folder is named for it)
+gnaf_stage <- function(s) {
+  zip <- normalizePath(s$dsn)
+  d <- file.path(stage_dir(s), sub("\\.zip$", "", basename(zip)))
+  dir.create(d, recursive = TRUE, showWarnings = FALSE)
+  want <- c(sprintf("*/Standard/%s_%s_psv.psv", s$state, GNAF_STATE_TABLES),
+            sprintf("*/Authority Code/Authority_Code_%s_psv.psv", GNAF_AUT_TABLES),
+            "*/create_tables_ansi.sql", "*/address_view.sql")
+  if (sh("unzip", c("-q", "-j", "-n", zip, want, "-d", d), quiet = TRUE) != 0L) stop("unzip failed: ", zip)
+  d
+}
+
+## CREATE TABLE <name> (<col> <type>, ...) -> per table, DuckDB types named by column (upper case,
+## as the files' headers): varchar/char text, date, numeric(p) integer, numeric(p,s) double
+gnaf_types <- function(sql) {
+  x <- paste(readLines(sql, warn = FALSE), collapse = "\n")
+  blocks <- regmatches(x, gregexpr("CREATE TABLE [A-Z_0-9]+ \\([^;]*\\);", x))[[1]]
+  setNames(lapply(blocks, function(b) {
+    m <- regmatches(b, gregexpr("\n\\s*[a-z_0-9]+ [a-z]+(\\([0-9]+(,[0-9]+)?\\))?", b))[[1]]
+    m <- trimws(m); col <- toupper(sub(" .*", "", m)); ty <- sub("^[a-z_0-9]+ ", "", m)
+    setNames(vapply(ty, function(t) {
+      if (grepl("^(varchar|char)", t)) "VARCHAR" else if (t == "date") "DATE"
+      else if (grepl("^numeric\\([0-9]+,[0-9]+\\)$", t)) "DOUBLE"
+      else if (grepl("^numeric\\([0-9]+\\)$", t)) if (as.integer(gsub("\\D", "", t)) > 9) "BIGINT" else "INTEGER"
+      else NA_character_
+    }, ""), col)
+  }), sub("CREATE TABLE ([A-Z_0-9]+).*", "\\1", blocks))
+}
+
+gnaf_con <- function(s) {
+  d <- gnaf_stage(s)
+  types <- gnaf_types(file.path(d, "create_tables_ansi.sql"))
+  con <- DBI::dbConnect(duckdb::duckdb())
+  for (t in c(GNAF_STATE_TABLES, GNAF_AUT_TABLES)) {
+    f <- file.path(d, if (t %in% GNAF_STATE_TABLES) sprintf("%s_%s_psv.psv", s$state, t) else sprintf("Authority_Code_%s_psv.psv", t))
+    ty <- types[[t]]
+    if (is.null(ty) || anyNA(ty)) stop(t, ": no usable definition in create_tables_ansi.sql")
+    head <- strsplit(readLines(f, n = 1L, warn = FALSE), "|", fixed = TRUE)[[1]]
+    if (!identical(toupper(head), names(ty))) stop(t, ": the file's columns differ from create_tables_ansi.sql")
+    DBI::dbExecute(con, sprintf("CREATE VIEW %s AS SELECT * FROM read_csv('%s', delim = '|', header = true, quote = '', columns = {%s})",
+                                t, f, paste(sprintf("'%s': '%s'", names(ty), ty), collapse = ", ")))
+  }
+  attr(con, "view") <- file.path(d, "address_view.sql")
+  con
+}
+
+gnaf_count <- function(s) {
+  con <- gnaf_con(s); on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
+  DBI::dbGetQuery(con, "SELECT count(*) AS n FROM ADDRESS_DETAIL WHERE CONFIDENCE > -1")$n
+}
+
+harvest_gnaf <- function(s) {
+  if (DRY) { message("would flatten ", s$state, " from ", s$dsn); return(0L) }
+  con <- gnaf_con(s); on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
+  DBI::dbExecute(con, paste(readLines(attr(con, "view"), warn = FALSE), collapse = "\n"))
+  DBI::dbExecute(con, "INSTALL spatial; LOAD spatial;")
+  tab <- file.path(stage_dir(s), "table.parquet")
+  DBI::dbExecute(con, sprintf("COPY (SELECT *, ST_Point(LONGITUDE, LATITUDE) AS geometry FROM ADDRESS_VIEW) TO '%s' (FORMAT parquet)", tab))
+  s$dsn <- tab; s$layer <- NA
+  harvest_file(s, multi = FALSE)
+}
+
 ## ---- run -------------------------------------------------------------------
 
 service_count <- function(s) {
   switch(s$route,
     arcgis = arcgis_count(s),
     wfs = wfs_count(s),
-    file = , kml = ogr_json(s$dsn, if (!is.na(s$layer)) s$layer)$featureCount[1])
+    file = , kml = ogr_json(s$dsn, if (!is.na(s$layer)) s$layer)$featureCount[1],
+    gnaf = gnaf_count(s))
 }
 
 harvest_one <- function(s) {
@@ -327,6 +411,7 @@ harvest_one <- function(s) {
     arcgis = , wfs = harvest_keyset(s),
     file = harvest_file(s),
     kml = harvest_kml(s),
+    gnaf = harvest_gnaf(s),
     stop("unknown route: ", s$route))
 }
 
@@ -350,6 +435,8 @@ log_row <- function(s, count, started, status) {
 
 for (i in seq_len(nrow(src))) {
   s <- src[i, ]
+  ## G-NAF: the log names the release file, not the link to it
+  if (s$route == "gnaf" && nzchar(Sys.readlink(s$dsn))) s$dsn <- file.path(dirname(s$dsn), Sys.readlink(s$dsn))
   started <- utc()
   message("== ", s$dataset, "/", s$id, " (", s$state, ", ", s$route, ")")
   count <- if (DRY) NA else tryCatch(service_count(s), error = function(e) NA)

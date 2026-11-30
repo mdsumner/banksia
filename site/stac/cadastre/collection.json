@@ -333,8 +333,8 @@
         "style",
         "default"
       ],
-      "file:size": 7044,
-      "file:checksum": "1220ed42e335ab2197f3f3be02dfe0e188d0655a0d92dae55549cedd726132c57c05"
+      "file:size": 7229,
+      "file:checksum": "1220af0bd5791d21431b5963876a0016ad794a50a4479e91edf7d5fb818cb614c932"
     },
     "geoparquet-items": {
       "href": "./items.parquet",
@@ -343,8 +343,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 32756,
-      "file:checksum": "1220203b9f25671a3b90ffaa7fa1711fa2e9c305bffee78c49e0684ea091ce365709"
+      "file:size": 32777,
+      "file:checksum": "1220767c974118b6c8164a857a8304d95c5c6df6a21c2ebcd810c706c019ae07054b"
     }
   }
 }

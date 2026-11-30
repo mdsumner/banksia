@@ -44,12 +44,6 @@
       "title": "Roads"
     },
     {
-      "rel": "license",
-      "href": "https://data.nt.gov.au/dataset/nt-government-controlled-roads",
-      "type": "text/html",
-      "title": "Creative Commons Attribution (no version stated; NT catalogue entry)"
-    },
-    {
       "rel": "via",
       "href": "https://nt.gov.au/__data/assets/file/0006/164958/nt-government-controlled-road-maps.zip",
       "type": "text/html",
@@ -60,6 +54,12 @@
       "href": "https://mdsumner.github.io/banksia/#roads%2Fstate%3DNT%2Fnt.parquet",
       "type": "text/html",
       "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.nt.gov.au/dataset/nt-government-controlled-roads",
+      "type": "text/html",
+      "title": "Creative Commons Attribution (no version stated; NT catalogue entry)"
     },
     {
       "rel": "pmtiles",

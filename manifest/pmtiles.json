@@ -1,4 +1,148 @@
 {
+  "addresses/ACT": {
+    "path": "pmtiles/addresses/act.pmtiles",
+    "dataset": "addresses",
+    "state": "ACT",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 10625364,
+    "sha256": "0ce89f50b077a14a492a0208f7ddb74a2ea2f697a19ffc2b76b2a76260025561",
+    "source": "addresses/state=ACT/act.parquet",
+    "source_sha256": "b8d8036543cd368ec2c70a8f755e6fe2820e3111dae4e71059ee23c0e9df78b0",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:02:27Z"
+  },
+  "addresses/NSW": {
+    "path": "pmtiles/addresses/nsw.pmtiles",
+    "dataset": "addresses",
+    "state": "NSW",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 260351639,
+    "sha256": "57fdfa7a83627d0f270c55e02f8480f4cf2cba6c6e151decf9579c747941468f",
+    "source": "addresses/state=NSW/nsw.parquet",
+    "source_sha256": "160c8cbdc1e109ee5dee26916b7ddb14c79f1994b280cfb709c0bb5e89a92730",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:15:20Z"
+  },
+  "addresses/NT": {
+    "path": "pmtiles/addresses/nt.pmtiles",
+    "dataset": "addresses",
+    "state": "NT",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 5933815,
+    "sha256": "ce02ee76152b1ec01d2d92507f7cd3a090c8b7c21dea7844b0ac0c7c7633685d",
+    "source": "addresses/state=NT/nt.parquet",
+    "source_sha256": "50b86b7a2c8271f09ec74a7035130e24cfe07d731f22cc30ec9d1a3edfe8595b",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:02:05Z"
+  },
+  "addresses/OT": {
+    "path": "pmtiles/addresses/ot.pmtiles",
+    "dataset": "addresses",
+    "state": "OT",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 210691,
+    "sha256": "9da8f612a0839488e17bbb5ba77216a30707cd749a342937b7149297f8c3ba77",
+    "source": "addresses/state=OT/ot.parquet",
+    "source_sha256": "81a4b3387f7586205894e4248f7d65f23a03bcfd49ce29effbb6a95a70382f89",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:01:46Z"
+  },
+  "addresses/QLD": {
+    "path": "pmtiles/addresses/qld.pmtiles",
+    "dataset": "addresses",
+    "state": "QLD",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 182881572,
+    "sha256": "4e1e720f195cf8007076d92b00895a256c7e14f767b4af13519dd9c22d7bb4ce",
+    "source": "addresses/state=QLD/qld.parquet",
+    "source_sha256": "c2dbfcd0786dcb963df88f77e2b994636b634ce4972f14a77fa3dc83de50853b",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:10:35Z"
+  },
+  "addresses/SA": {
+    "path": "pmtiles/addresses/sa.pmtiles",
+    "dataset": "addresses",
+    "state": "SA",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 72870640,
+    "sha256": "1aafca097bfd9e016a9800f43c5cf8a33de81699b8d84871cdc7be0dd6b82d80",
+    "source": "addresses/state=SA/sa.parquet",
+    "source_sha256": "3f77364c42108ab31fc1fc4e95875701d1a3fc4563da2137d256a17e61b2a402",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:05:07Z"
+  },
+  "addresses/TAS": {
+    "path": "pmtiles/addresses/tas.pmtiles",
+    "dataset": "addresses",
+    "state": "TAS",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 21790874,
+    "sha256": "0102e9301de42e1819ea9b7d6b2d6d7dab5b1f626f1d8487c7a4dfe63e98e831",
+    "source": "addresses/state=TAS/tas.parquet",
+    "source_sha256": "702476c99b9d03707afcf4f77895db32e3d9867de124d67a2abe8ae4619eb0eb",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:02:47Z"
+  },
+  "addresses/VIC": {
+    "path": "pmtiles/addresses/vic.pmtiles",
+    "dataset": "addresses",
+    "state": "VIC",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 231235062,
+    "sha256": "99e2c9f605eb36381d258d79be642625ebabaad95d6a8d9c5a13035afe08be02",
+    "source": "addresses/state=VIC/vic.parquet",
+    "source_sha256": "a959d64190716e87c3d92d4ab5eb12762c4f9bcd8494f205cf82b2a13ab209fb",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:13:01Z"
+  },
+  "addresses/WA": {
+    "path": "pmtiles/addresses/wa.pmtiles",
+    "dataset": "addresses",
+    "state": "WA",
+    "layers": ["addresses"],
+    "zooms": {
+      "addresses": [14, 15]
+    },
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 88140615,
+    "sha256": "b82630aeba9ba13a3b61b82ccccc0a10b1c0ade168a58fb0af75de36a0c58424",
+    "source": "addresses/state=WA/wa.parquet",
+    "source_sha256": "ea2a29a8b868955ff342642587ceaaf6f8d69b70fa8dc152718d06475ede6900",
+    "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
+    "built": "2026-11-30T20:06:13Z"
+  },
   "cadastre/ACT": {
     "path": "pmtiles/cadastre/act.pmtiles",
     "dataset": "cadastre",

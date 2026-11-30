@@ -43,7 +43,7 @@ CLASS_COLOURS <- c(motorway = "#7f0000", highway = "#b30000", arterial = "#d7301
                    collector = "#fc8d59", local = "#737373", access = "#969696", track = "#a6761d", path = "#1b9e77",
                    busway = "#7570b3", ferry = "#1f78b4", rail = "#252525", other = "#bdbdbd")
 STATE_COLOURS <- c(VIC = "#1b9e77", NSW = "#d95f02", QLD = "#7570b3", TAS = "#e7298a", ACT = "#66a61e",
-                   SA = "#e6ab02", WA = "#a6761d", NT = "#1f78b4")
+                   SA = "#e6ab02", WA = "#a6761d", NT = "#1f78b4", OT = "#666666")
 ATTRIBUTION <- "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
 
 DATASETS <- list(
@@ -54,7 +54,12 @@ DATASETS <- list(
                fields = c("state", "segment_id", "name", "class", "class_native"), classes = "roads_class.csv",
                layers = list(roads_major = list(minzoom = 5, maxzoom = 9,
                                                 where = sprintf("class IN (%s)", paste0("'", MAJOR, "'", collapse = ", "))),
-                             roads = list(minzoom = 10, maxzoom = 14, where = NULL))))
+                             roads = list(minzoom = 10, maxzoom = 14, where = NULL))),
+  ## points from zoom 14 (a z14 tile is about 2.4 km): a city's tile at z12 would hold too many to keep
+  addresses = list(view = "addresses_core.sql", name = "addresses_core", title = "Addresses",
+                   fields = c("state", "address_id", "address", "legal_parcel_id"),
+                   attribution = "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README",
+                   layers = list(addresses = list(minzoom = 14, maxzoom = 15, where = NULL))))
 
 ## the state files in the store (from the checksums: what is published)
 files <- sums$path[grepl("^[a-z]+/state=[A-Z]+/[a-z]+\\.parquet$", sums$path)]
@@ -118,7 +123,7 @@ build <- function(i) {
     "-dsco", "SIMPLIFICATION=2", "-dsco", "SIMPLIFICATION_MAX_ZOOM=1",
     "-dsco", "MAX_SIZE=2000000", "-dsco", "MAX_FEATURES=400000",
     "-dsco", shQuote(sprintf("NAME=%s, %s", ds$title, j$state)),
-    "-dsco", shQuote(sprintf("DESCRIPTION=%s. From %s/%s", ATTRIBUTION, PUBLIC, j$path)),
+    "-dsco", shQuote(sprintf("DESCRIPTION=%s. From %s/%s", ds$attribution %||% ATTRIBUTION, PUBLIC, j$path)),
     "-dsco", shQuote(paste0("TEMPORARY_DB=", normalizePath(stage), "/tmp.db"))),
     stdout = log, stderr = log)
   if (rc != 0L || !file.exists(out)) stop(j$key, ": ogr2ogr failed, see ", log)
@@ -137,7 +142,7 @@ match_on <- function(field, colours, fallback = "#bdbdbd")
 style_for <- function(dataset, tiles) {
   ds <- DATASETS[[dataset]]
   src <- setNames(lapply(tiles, function(t) list(type = "vector", url = paste0("pmtiles://", PUBLIC, "/", t$path),
-                                                  attribution = ATTRIBUTION)),
+                                                  attribution = ds$attribution %||% ATTRIBUTION)),
                   vapply(tiles, function(t) tolower(t$state), ""))
   layers <- unlist(lapply(names(src), function(s) {
     if (dataset == "cadastre") list(
@@ -145,6 +150,11 @@ style_for <- function(dataset, tiles) {
            paint = list(`fill-color` = match_on("state", STATE_COLOURS), `fill-opacity` = 0.25)),
       list(id = paste0(s, "-parcels-line"), type = "line", source = s, `source-layer` = "parcels",
            paint = list(`line-color` = "#1f4e45", `line-width` = list("interpolate", list("linear"), list("zoom"), 12, 0.2, 16, 1.2))))
+    else if (dataset == "addresses") list(
+      list(id = paste0(s, "-addresses"), type = "circle", source = s, `source-layer` = "addresses",
+           paint = list(`circle-color` = "#08519c", `circle-opacity` = 0.8, `circle-stroke-color` = "#ffffff",
+                        `circle-stroke-width` = list("interpolate", list("linear"), list("zoom"), 14, 0, 16, 0.6),
+                        `circle-radius` = list("interpolate", list("linear"), list("zoom"), 14, 1.2, 16, 3.5))))
     else lapply(c("roads_major", "roads"), function(ly) {
       major <- list("in", list("get", "class"), list("literal", c(MAJOR, "sub_arterial")))
       list(id = paste0(s, "-", ly), type = "line", source = s, `source-layer` = ly,
@@ -153,10 +163,11 @@ style_for <- function(dataset, tiles) {
                                             5, list("case", major, 1, 0.3), 14, list("case", major, 3.5, 1.2))))
     })
   }), recursive = FALSE)
-  legend <- if (dataset == "cadastre") STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))] else CLASS_COLOURS
-  list(version = 8, name = paste(ds$title, if (dataset == "cadastre") "by state" else "by class"),
+  legend <- switch(dataset, cadastre = STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))],
+                   addresses = c(address = "#08519c"), CLASS_COLOURS)
+  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = "by state", addresses = "(default geocode)", "by class")),
        metadata = list(legend = unname(Map(function(v, k) list(label = v, value = v, color = k), names(legend), unname(legend))),
-                       attribution = ATTRIBUTION),
+                       attribution = ds$attribution %||% ATTRIBUTION),
        sources = src, layers = unname(layers))
 }
 

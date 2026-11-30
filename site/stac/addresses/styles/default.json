@@ -1,0 +1,396 @@
+{
+  "version": 8,
+  "name": "Addresses (default geocode)",
+  "metadata": {
+    "legend": [
+      {
+        "label": "address",
+        "value": "address",
+        "color": "#08519c"
+      }
+    ],
+    "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+  },
+  "sources": {
+    "act": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/act.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "nsw": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nsw.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "nt": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nt.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "ot": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/ot.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "qld": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/qld.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "sa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/sa.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "tas": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/tas.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "vic": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/vic.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    },
+    "wa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/addresses/wa.pmtiles",
+      "attribution": "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README"
+    }
+  },
+  "layers": [
+    {
+      "id": "act-addresses",
+      "type": "circle",
+      "source": "act",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "nsw-addresses",
+      "type": "circle",
+      "source": "nsw",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "nt-addresses",
+      "type": "circle",
+      "source": "nt",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "ot-addresses",
+      "type": "circle",
+      "source": "ot",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "qld-addresses",
+      "type": "circle",
+      "source": "qld",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "sa-addresses",
+      "type": "circle",
+      "source": "sa",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "tas-addresses",
+      "type": "circle",
+      "source": "tas",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "vic-addresses",
+      "type": "circle",
+      "source": "vic",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "wa-addresses",
+      "type": "circle",
+      "source": "wa",
+      "source-layer": "addresses",
+      "paint": {
+        "circle-color": "#08519c",
+        "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1.2,
+          16,
+          3.5
+        ]
+      }
+    }
+  ]
+}

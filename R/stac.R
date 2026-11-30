@@ -38,19 +38,32 @@ EXT <- c(portolan = "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.jso
          table = "https://stac-extensions.github.io/table/v1.2.0/schema.json",
          wml = "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json")
 ROOT_TITLE <- "Australian Open Spatial Data (banksia)"
+## keyed by licence; spdx is what STAC's license field gets ("other" for a licence without an SPDX id)
 LICENCES <- list(
-  "CC-BY-4.0" = list(url = "https://creativecommons.org/licenses/by/4.0/", title = "CC BY 4.0"),
-  "CC-BY-3.0-AU" = list(url = "https://creativecommons.org/licenses/by/3.0/au/", title = "CC BY 3.0 AU"),
+  "CC-BY-4.0" = list(spdx = "CC-BY-4.0", links = list(list(url = "https://creativecommons.org/licenses/by/4.0/", title = "CC BY 4.0"))),
+  "CC-BY-3.0-AU" = list(spdx = "CC-BY-3.0-AU", links = list(list(url = "https://creativecommons.org/licenses/by/3.0/au/", title = "CC BY 3.0 AU"))),
   ## NT's catalogue says only "Creative Commons Attribution", with no version
-  "other" = list(url = "https://data.nt.gov.au/dataset/nt-government-controlled-roads", title = "Creative Commons Attribution (no version stated; NT catalogue entry)"))
-spdx <- function(licence) if (grepl("^CC BY 4\\.0", licence)) "CC-BY-4.0" else if (grepl("^CC BY 3\\.0 AU", licence)) "CC-BY-3.0-AU" else "other"
+  "NT-CC-BY" = list(spdx = "other", links = list(list(url = "https://data.nt.gov.au/dataset/nt-government-controlled-roads",
+                                                      title = "Creative Commons Attribution (no version stated; NT catalogue entry)"))),
+  ## CC BY 4.0's text plus a use restriction on mailing: not CC-BY-4.0 itself
+  "G-NAF" = list(spdx = "other", links = list(
+    list(url = "https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/09f74802-08b1-4214-a6ea-3591b2753d30/download/20160226-eula-open-g-naf.pdf",
+         title = "Open G-NAF End User Licence Agreement (CC BY 4.0 with a use restriction)", type = "application/pdf"),
+    list(url = "https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/9a8f6baa-f790-49a0-84b1-3cb39a6a1b88/download/fact-sheet-open-g-naf-use-restriction.pdf",
+         title = "Open G-NAF use restriction (fact sheet)", type = "application/pdf"))))
+lic_key <- function(licence) {
+  if (grepl("^Open G-NAF", licence)) "G-NAF" else if (grepl("^CC BY 4\\.0", licence)) "CC-BY-4.0"
+  else if (grepl("^CC BY 3\\.0 AU", licence)) "CC-BY-3.0-AU" else "NT-CC-BY"
+}
+spdx <- function(licence) LICENCES[[lic_key(licence)]]$spdx
 CUSTODIANS <- list(
   cadastre = c(VIC = "State of Victoria (Department of Transport and Planning)", NSW = "State of New South Wales (Spatial Services, Department of Customer Service)",
                QLD = "State of Queensland", TAS = "State of Tasmania (Land Tasmania, theLIST)", ACT = "Australian Capital Territory"),
   roads = c(VIC = "State of Victoria (Department of Transport and Planning)", NSW = "State of New South Wales (Spatial Services, Department of Customer Service)",
             QLD = "State of Queensland", SA = "Government of South Australia (Department for Infrastructure and Transport)",
             WA = "Main Roads Western Australia", TAS = "State of Tasmania (Land Tasmania, theLIST)", ACT = "Australian Capital Territory",
-            NT = "Northern Territory Government (Department of Logistics and Infrastructure)"))
+            NT = "Northern Territory Government (Department of Logistics and Infrastructure)"),
+  addresses = setNames(rep("Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia", 9), c("ACT", "NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA")))
 
 ## ---- inputs --------------------------------------------------------------------------------
 cat_json <- fromJSON("site/catalog.json", simplifyVector = FALSE)
@@ -83,7 +96,7 @@ file_asset <- function(path, type, title, roles) list(href = paste0(ASSET_BASE, 
                                                       `file:size` = size[[path]], `file:checksum` = paste0("1220", sha[[path]]))
 local_asset <- function(f, href, type, title, roles) list(href = href, type = type, title = title, roles = I(roles),
                                                           `file:size` = file.size(f), `file:checksum` = paste0("1220", digest_sha256(f)))
-licence_link <- function(id) link("license", LICENCES[[id]]$url, "text/html", LICENCES[[id]]$title)
+licence_links <- function(key) lapply(LICENCES[[key]]$links, function(l) link("license", l$url, l$type %||% "text/html", l$title))
 tiles_of <- function(it) pmt[[paste0(it$dataset, "/", it$state)]]
 tiles_asset <- function(t, title) list(href = paste0(ASSET_BASE, "/", t$path), type = "application/vnd.pmtiles",
   title = sprintf("%s (vector tiles, layers %s)", title, paste(unlist(t$layers), collapse = ", ")), roles = I("visual"),
@@ -129,9 +142,9 @@ make_item <- function(it, ds_title) {
     links = links(list(link("root", "../../catalog.json", "application/json", ROOT_TITLE),
                        link("parent", "../collection.json", "application/json", ds_title),
                        link("collection", "../collection.json", "application/json", ds_title),
-                       licence_link(lic),
                        link("via", s$url, "text/html", sprintf("Source: %s (%s)", CUSTODIANS[[it$dataset]][[it$state]], s$route)),
                        link("alternate", site_link(it$path), "text/html", "Listing with read-in-place examples")),
+                  licence_links(lic_key(s$licence)),
                   if (!is.null(t)) list(tiles_link(t, it$title))),
     assets = assets, collection = it$dataset))
 }
@@ -142,7 +155,8 @@ make_collection <- function(d) {
   its <- Filter(function(it) it$dataset == d$id, items)
   its <- its[order(vapply(its, `[[`, "", "state"))]
   item_objs <- lapply(its, make_item, ds_title = d$title)
-  lics <- unique(vapply(its, function(it) spdx(it$source$licence), ""))
+  lkeys <- unique(vapply(its, function(it) lic_key(it$source$licence), ""))
+  lics <- unique(vapply(lkeys, function(k) LICENCES[[k]]$spdx, ""))
   harvested <- vapply(its, function(it) it$source$harvested, "")
   states <- vapply(its, `[[`, "", "state")
   providers <- c(lapply(states, function(st) list(name = CUSTODIANS[[d$id]][[st]], roles = I(c("producer", "licensor")),
@@ -156,6 +170,9 @@ make_collection <- function(d) {
   assets$core_view <- file_asset(view, "application/sql", sprintf("DuckDB view: the same core columns for every state (%s)", basename(view)), "metadata")
   if (!is.null(d$classes)) { cl <- sub(paste0("^", ASSET_BASE, "/"), "", d$classes)
     assets$class_crosswalk <- file_asset(cl, "text/csv", "Road class crosswalk: each state's class to banksia's common class", "metadata") }
+  if (!is.null(d$parcel_link)) { pl <- sub(paste0("^", ASSET_BASE, "/"), "", d$parcel_link)
+    assets$parcel_link <- file_asset(pl, "application/sql",
+      "DuckDB macro and views linking each address to its land parcels (cadastre) by G-NAF's LEGAL_PARCEL_ID", "metadata") }
   thumb <- file.path(THUMBS, paste0(d$id, ".png"))
   if (file.exists(thumb)) assets$thumbnail <- local_asset(thumb, "./thumbnail.png", "image/png", paste(d$title, "(preview)"), "thumbnail")
   tiles <- Filter(Negate(is.null), lapply(its, tiles_of))
@@ -169,7 +186,9 @@ make_collection <- function(d) {
   desc <- gsub("\\s+", " ", paste(d$description,
     sprintf("%s %s in %d files (%s): one item per state file, each with its own columns.", fmt_int(d$rows), d$noun, length(its), paste(states, collapse = ", ")),
     sprintf("The `core_view` asset is a DuckDB view giving every state the same columns%s.", if (!is.null(d$classes)) ", with a common road class from the `class_crosswalk` asset" else ""),
-    sprintf("Licences: %s; attribute each custodian (see the README).", paste(unique(vapply(its, function(it) it$source$licence, "")), collapse = "; "))))
+    if (!is.null(d$parcel_link)) "The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place." else "",
+    sprintf("Licences: %s; attribute each %s (see the README).", paste(unique(vapply(its, function(it) it$source$licence, "")), collapse = "; "),
+            if (d$id == "addresses") "use as G-NAF's licence asks" else "custodian")))
   col <- list(type = "Collection", stac_version = STAC_VERSION,
               stac_extensions = I(unname(EXT[c("portolan", "file", if (has_style) "wml")])),
               id = d$id, title = d$title, description = desc,
@@ -183,7 +202,7 @@ make_collection <- function(d) {
                      link("parent", "../catalog.json", "application/json", ROOT_TITLE),
                      link("describedby", "./README.md", "text/markdown", paste(d$title, "documentation")),
                      link("agents", "./AGENTS.md", "text/markdown", "Guidance for agents")),
-                lapply(lics, licence_link),
+                unlist(lapply(lkeys, licence_links), recursive = FALSE),
                 lapply(its, function(it) link("via", it$source$url, "text/html",
                                               sprintf("Source, %s: %s", it$state, CUSTODIANS[[d$id]][[it$state]]))),
                 list(link("alternate", paste0(SITE, "?d=", d$id), "text/html", "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)")),
@@ -206,6 +225,10 @@ agents_for <- function(cl) {
             d$view, if (!is.null(d$classes)) " and `classes` to the `class_crosswalk` asset" else ""),
     if (d$id == "roads") "- `class` in the core view is banksia's crosswalk, not a custodian's; VIC is classed only for its codes 0-2." else "",
     if (d$id == "cadastre") "- WA, SA and NT do not publish their cadastre under an open licence: they are not here." else "",
+    if (d$id == "addresses") paste("- G-NAF is one national product (Geoscape Australia), not the states': every file has the same columns,",
+                                   "G-NAF's own ADDRESS_VIEW. OT is its Other Territories (Jervis Bay, Christmas and Cocos Islands).") else "",
+    if (d$id == "addresses") sprintf("- Addresses to parcels: the `parcel_link` asset (%s); set `addresses` and `cadastre` to the two dataset folders, then `address_parcel('<STATE>')` (a table macro reading only that state's files) or the view `address_parcel_all`.", d$parcel_link) else "",
+    if (d$id == "addresses") "- Licence: CC BY 4.0 with one restriction: no compiling addresses for sending mail unless each is verified from another source. Pass it on." else "",
     "- Attribution is required: each item's description names its custodian and licence.")
 }
 

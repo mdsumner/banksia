@@ -1,0 +1,1478 @@
+{
+  "version": 8,
+  "name": "Roads by class",
+  "metadata": {
+    "legend": [
+      {
+        "label": "motorway",
+        "value": "motorway",
+        "color": "#7f0000"
+      },
+      {
+        "label": "highway",
+        "value": "highway",
+        "color": "#b30000"
+      },
+      {
+        "label": "arterial",
+        "value": "arterial",
+        "color": "#d7301f"
+      },
+      {
+        "label": "sub_arterial",
+        "value": "sub_arterial",
+        "color": "#ef6548"
+      },
+      {
+        "label": "collector",
+        "value": "collector",
+        "color": "#fc8d59"
+      },
+      {
+        "label": "local",
+        "value": "local",
+        "color": "#737373"
+      },
+      {
+        "label": "access",
+        "value": "access",
+        "color": "#969696"
+      },
+      {
+        "label": "track",
+        "value": "track",
+        "color": "#a6761d"
+      },
+      {
+        "label": "path",
+        "value": "path",
+        "color": "#1b9e77"
+      },
+      {
+        "label": "busway",
+        "value": "busway",
+        "color": "#7570b3"
+      },
+      {
+        "label": "ferry",
+        "value": "ferry",
+        "color": "#1f78b4"
+      },
+      {
+        "label": "rail",
+        "value": "rail",
+        "color": "#252525"
+      },
+      {
+        "label": "other",
+        "value": "other",
+        "color": "#bdbdbd"
+      }
+    ],
+    "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+  },
+  "sources": {
+    "act": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "nsw": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "nt": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "qld": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "sa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "tas": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "vic": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "wa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    }
+  },
+  "layers": [
+    {
+      "id": "act-roads_major",
+      "type": "line",
+      "source": "act",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "act-roads",
+      "type": "line",
+      "source": "act",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nsw-roads_major",
+      "type": "line",
+      "source": "nsw",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nsw-roads",
+      "type": "line",
+      "source": "nsw",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nt-roads_major",
+      "type": "line",
+      "source": "nt",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nt-roads",
+      "type": "line",
+      "source": "nt",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "qld-roads_major",
+      "type": "line",
+      "source": "qld",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "qld-roads",
+      "type": "line",
+      "source": "qld",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sa-roads_major",
+      "type": "line",
+      "source": "sa",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sa-roads",
+      "type": "line",
+      "source": "sa",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tas-roads_major",
+      "type": "line",
+      "source": "tas",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tas-roads",
+      "type": "line",
+      "source": "tas",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vic-roads_major",
+      "type": "line",
+      "source": "vic",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vic-roads",
+      "type": "line",
+      "source": "vic",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wa-roads_major",
+      "type": "line",
+      "source": "wa",
+      "source-layer": "roads_major",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wa-roads",
+      "type": "line",
+      "source": "wa",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "motorway",
+          "#7f0000",
+          "highway",
+          "#b30000",
+          "arterial",
+          "#d7301f",
+          "sub_arterial",
+          "#ef6548",
+          "collector",
+          "#fc8d59",
+          "local",
+          "#737373",
+          "access",
+          "#969696",
+          "track",
+          "#a6761d",
+          "path",
+          "#1b9e77",
+          "busway",
+          "#7570b3",
+          "ferry",
+          "#1f78b4",
+          "rail",
+          "#252525",
+          "other",
+          "#bdbdbd",
+          "#bdbdbd"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            1,
+            0.3
+          ],
+          14,
+          [
+            "case",
+            [
+              "in",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "literal",
+                ["motorway", "highway", "arterial", "sub_arterial"]
+              ]
+            ],
+            3.5,
+            1.2
+          ]
+        ]
+      }
+    }
+  ]
+}

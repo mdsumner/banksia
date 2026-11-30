@@ -1,0 +1,183 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "roads-act",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [148.763625, -35.892988],
+        [149.397237, -35.892988],
+        [149.397237, -35.139561],
+        [148.763625, -35.139561],
+        [148.763625, -35.892988]
+      ]
+    ]
+  },
+  "bbox": [148.763625, -35.892988, 149.397237, -35.139561],
+  "properties": {
+    "title": "Roads: Australian Capital Territory",
+    "description": "Roads: Australian Capital Territory: 46,456 segments, harvested 2026-11-30 from https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ROAD_CENTRELINES/FeatureServer/0 (matching, the service's own count; no repeated `OBJECTID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7855 (GDA2020). Licence: CC BY 4.0 Australian Capital Territory.",
+    "datetime": "2026-11-30T07:59:14Z",
+    "updated": "2026-11-30T07:59:14Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Roads"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Roads"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ROAD_CENTRELINES/FeatureServer/0",
+      "type": "text/html",
+      "title": "Source: Australian Capital Territory (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#roads%2Fstate%3DACT%2Fact.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads: Australian Capital Territory (vector tiles)",
+      "pmtiles:layers": ["roads_major", "roads"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/roads/state=ACT/act.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "act.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 7415709,
+      "file:checksum": "1220477099fc82ed7709d2a627e6a3dc610c30e7a8bc44ab00d49c43cf814ab9828b",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [148.763625, -35.892988, 149.397237, -35.139561],
+      "table:row_count": 46456,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int32"
+        },
+        {
+          "name": "ID",
+          "type": "int32"
+        },
+        {
+          "name": "ROAD_ID",
+          "type": "int32"
+        },
+        {
+          "name": "ROAD_NAME",
+          "type": "string"
+        },
+        {
+          "name": "HIERARCHY_ID",
+          "type": "string"
+        },
+        {
+          "name": "HIERARCHY",
+          "type": "string"
+        },
+        {
+          "name": "DIVISION_NAME",
+          "type": "string"
+        },
+        {
+          "name": "DIVISION_CODE",
+          "type": "int16"
+        },
+        {
+          "name": "DIVISION_SHORT",
+          "type": "string"
+        },
+        {
+          "name": "DISTRICT_NAME",
+          "type": "string"
+        },
+        {
+          "name": "DISTRICT_CODE",
+          "type": "int16"
+        },
+        {
+          "name": "DISTRICT_SHORT",
+          "type": "string"
+        },
+        {
+          "name": "NAME_CURRENT_LIFECYCLE_STAGE",
+          "type": "string"
+        },
+        {
+          "name": "ROAD_LIFECYCLE_STAGE",
+          "type": "string"
+        },
+        {
+          "name": "CL_LIFECYLE_STAGE",
+          "type": "string"
+        },
+        {
+          "name": "GlobalID",
+          "type": "string"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Roads: Australian Capital Territory (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 18109,
+      "file:checksum": "12201aa3ae9f4453b9d55add2511fc0c0b6466c4ab950beac38bc2e3ca86e0863f5e"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads: Australian Capital Territory (vector tiles, layers roads_major, roads)",
+      "roles": ["visual"],
+      "file:size": 4916126,
+      "file:checksum": "1220f894ae6dedc2c946d2fdc9ba0cb20b32457b562bcaf53cbe73c88c4e4b501291"
+    }
+  },
+  "collection": "roads"
+}

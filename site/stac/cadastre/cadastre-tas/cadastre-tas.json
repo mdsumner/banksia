@@ -1,0 +1,195 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "cadastre-tas",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [143.818173, -43.86114],
+        [148.482222, -43.86114],
+        [148.482222, -39.191964],
+        [143.818173, -39.191964],
+        [143.818173, -43.86114]
+      ]
+    ]
+  },
+  "bbox": [143.818173, -43.86114, 148.482222, -39.191964],
+  "properties": {
+    "title": "Land parcels: Tasmania",
+    "description": "Land parcels: Tasmania: 433,845 parcels, harvested 2026-11-30 from https://data.source.coop/mdsumner/thelist-opendata/geoparquet/list_parcels/statewide/list_parcels_statewide.parquet (matching, the service's own count; no repeated `CID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), moved from EPSG:28355 to GDA2020 by EPSG:8447 (the ICSM conformal + distortion grid), named explicitly. Licence: CC BY 3.0 AU (Land Tasmania).",
+    "datetime": "2026-11-30T05:52:06Z",
+    "updated": "2026-11-30T05:52:06Z",
+    "license": "CC-BY-3.0-AU",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/3.0/au/",
+      "type": "text/html",
+      "title": "CC BY 3.0 AU"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/mdsumner/thelist-opendata/geoparquet/list_parcels/statewide/list_parcels_statewide.parquet",
+      "type": "text/html",
+      "title": "Source: State of Tasmania (Land Tasmania, theLIST) (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#cadastre%2Fstate%3DTAS%2Ftas.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Tasmania (vector tiles)",
+      "pmtiles:layers": ["parcels"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/cadastre/state=TAS/tas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "tas.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 177031695,
+      "file:checksum": "1220c21a724694e5a596d86ba04b0963845ecb9bc431ac31af28fbfcc226881079d1",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [143.818173, -43.86114, 148.482222, -39.191964],
+      "table:row_count": 433845,
+      "table:columns": [
+        {
+          "name": "CID",
+          "type": "int32"
+        },
+        {
+          "name": "VOLUME",
+          "type": "string"
+        },
+        {
+          "name": "FOLIO",
+          "type": "int16"
+        },
+        {
+          "name": "PID",
+          "type": "int32"
+        },
+        {
+          "name": "POT_PID",
+          "type": "int32"
+        },
+        {
+          "name": "LPI",
+          "type": "string"
+        },
+        {
+          "name": "CAD_TYPE1",
+          "type": "string"
+        },
+        {
+          "name": "CAD_TYPE2",
+          "type": "string"
+        },
+        {
+          "name": "TENURE_TY",
+          "type": "string"
+        },
+        {
+          "name": "FEAT_NAME",
+          "type": "string"
+        },
+        {
+          "name": "STRATA_LEV",
+          "type": "string"
+        },
+        {
+          "name": "COMP_AREA",
+          "type": "double"
+        },
+        {
+          "name": "MEAS_AREA",
+          "type": "double"
+        },
+        {
+          "name": "UFI",
+          "type": "string"
+        },
+        {
+          "name": "FMP",
+          "type": "string"
+        },
+        {
+          "name": "CREATED_ON",
+          "type": "string"
+        },
+        {
+          "name": "LIST_GUID",
+          "type": "string"
+        },
+        {
+          "name": "SHAPE_Length",
+          "type": "double"
+        },
+        {
+          "name": "SHAPE_Area",
+          "type": "double"
+        },
+        {
+          "name": "lga",
+          "type": "string"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Land parcels: Tasmania (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 28813,
+      "file:checksum": "1220404b24f3d8ca52e1c7421b0ebe0c601f6c5a3bf168479061ffe9cc910a795a60"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Tasmania (vector tiles, layers parcels)",
+      "roles": ["visual"],
+      "file:size": 118377532,
+      "file:checksum": "1220589fd98eafe8ca989171a619d3690035b86f9193843d1bf50b11541a407bb122"
+    }
+  },
+  "collection": "cadastre"
+}

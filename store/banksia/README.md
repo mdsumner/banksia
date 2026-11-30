@@ -1,0 +1,62 @@
+# Australian Open Spatial Data (banksia)
+
+Openly licensed spatial data from Australia's state and territory custodians,
+harvested from their public services into cloud-native formats you can read
+in place with DuckDB, GDAL, R or Python. Where the states publish the same
+kind of data, it is joined into one national dataset. Datasets are added one
+at a time as candidates are identified; each has its own folder and README.
+
+Code that built this: https://github.com/mdsumner/banksia (MIT). The data
+belongs to its custodians and keeps their licences; each dataset's README
+lists them and the attribution they ask for.
+
+## Datasets
+
+| Folder | Dataset | Coverage | Licence |
+|---|---|---|---|
+| [`cadastre/`](cadastre/README.md) | Land parcels | VIC, NSW, QLD, ACT, TAS: about 12 million parcels (WA, SA and NT are not openly licensed) | CC BY 4.0; TAS CC BY 3.0 AU |
+| [`roads/`](roads/README.md) | Road networks | VIC, NSW, QLD, SA, WA, TAS, ACT, and the NT Government's own roads: about 4.2 million segments | CC BY 4.0; TAS CC BY 3.0 AU; NT CC BY |
+
+    <dataset>/README.md      what it is, where it came from, how to read it, licences
+    <dataset>/...            the data, laid out as that README describes
+    manifest/harvest.csv     one row per harvest of every source: when, from which
+                             service, the service's own count, rows written,
+                             distinct keys, CRS handling, file size
+    pmtiles/<dataset>/state=<STATE>/<id>.pmtiles
+                             map tiles of each state file (the core view's columns),
+                             for MapLibre and the Portolan Browser
+    stac/catalog.json        a STAC catalogue (Portolan profile): one collection per
+                             dataset, one item per state file, with sizes, checksums,
+                             columns, thumbnails and map styles;
+                             stac/collections.parquet lists every asset in one table
+
+A listing with copy-ready examples for every file: https://mdsumner.github.io/banksia/.
+On a map: https://browser.portolan-sdi.org/#/external/data.source.coop/mdsumner/banksia/stac/catalog.json
+
+## Conventions
+
+- Straight from the custodian: each source is read from its public service or
+  bulk file by GDAL, with the custodian's own field names and types. What a
+  harvest does beyond that is written in the dataset's README.
+- A national dataset has one CRS, GDA2020 (EPSG:7844 for vector data). Every
+  GDA94 to GDA2020 step uses a named transformation, not a library default.
+- Vector data is GeoParquet 1.1 with rows sorted by bounding box and a bbox
+  covering column, so spatial filters read only the row groups they need.
+- Every harvest is logged against the service's own count in
+  `manifest/harvest.csv`.
+- There is no object versioning: a refresh overwrites in place, and the log
+  dates every file.
+
+## Reading
+
+    https://data.source.coop/mdsumner/banksia/<path>                (HTTPS, CORS open, range requests)
+    s3://us-west-2.opendata.source.coop/mdsumner/banksia/<path>     (anonymous S3)
+
+- GDAL: `/vsicurl/https://...`, or `/vsis3/us-west-2.opendata.source.coop/...`
+  with `AWS_NO_SIGN_REQUEST=YES`.
+- DuckDB over S3: first `SET s3_region = 'us-west-2'; SET s3_url_style = 'path';`.
+  The dots in the bucket name break virtual-host style TLS.
+
+Examples for each tool are in each dataset's README.
+
+No custodian endorses this collection or any use of it.

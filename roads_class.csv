@@ -1,0 +1,91 @@
+state,native,class,source
+VIC,0,motorway,Vicmap road class 0 Freeway
+VIC,1,highway,Vicmap road class 1 Highway
+VIC,2,arterial,Vicmap road class 2 Arterial
+NSW,1,motorway,functionhierarchy 1 Motorway
+NSW,2,highway,functionhierarchy 2 PrimaryRoad
+NSW,3,arterial,functionhierarchy 3 ArterialRoad
+NSW,4,sub_arterial,functionhierarchy 4 SubArterialRoad
+NSW,5,collector,functionhierarchy 5 DistributorRoad
+NSW,6,local,functionhierarchy 6 LocalRoad
+NSW,7,access,functionhierarchy 7 UrbanServiceLane
+NSW,8,track,functionhierarchy 8 Track-Vehicular
+NSW,9,path,functionhierarchy 9 Path
+NSW,10,busway,functionhierarchy 10 DedicatedBusWay
+NSW,11,access,functionhierarchy 11 AccessWay
+QLD,Motorway,motorway,class
+QLD,Highway,highway,class
+QLD,Secondary,arterial,class
+QLD,Connector,collector,class
+QLD,Local,local,class
+QLD,Restricted,access,class
+QLD,Track,track,class
+QLD,Walkway,path,class
+QLD,Bikeway,path,class
+QLD,Mall,path,class
+QLD,Busway,busway,class
+QLD,Ferry,ferry,class
+SA,FREE,motorway,class FREE (freeway)
+SA,HWY,highway,class HWY
+SA,ART,arterial,class ART
+SA,SUBA,sub_arterial,class SUBA
+SA,COLL,collector,class COLL
+SA,LOCL,local,class LOCL
+SA,TRK2,track,class TRK2 (2WD track)
+SA,TRK4,track,class TRK4 (4WD track)
+SA,BUS,busway,class BUS
+SA,UND,other,class UND
+WA,State Road,highway,NETWORK_TYPE (state roads: highways and main roads)
+WA,Local Road,local,NETWORK_TYPE (local government roads of every hierarchy)
+WA,Main Roads Controlled Path,path,NETWORK_TYPE
+WA,Miscellaneous Road,other,NETWORK_TYPE
+WA,Proposed Road,other,NETWORK_TYPE
+WA,Crossover,other,NETWORK_TYPE
+TAS,National/State Highway,highway,TRAN_CLASS
+TAS,Arterial Road,arterial,TRAN_CLASS
+TAS,Sub Arterial Road,sub_arterial,TRAN_CLASS
+TAS,Collector Road,collector,TRAN_CLASS
+TAS,Local Road,local,TRAN_CLASS
+TAS,Access Road,access,TRAN_CLASS
+TAS,Vehicular Track,track,TRAN_CLASS
+TAS,Walking,path,TRAN_CLASS
+TAS,Bike,path,TRAN_CLASS
+TAS,Shared Use Bike/Walking,path,TRAN_CLASS
+TAS,Shared Use Track,path,TRAN_CLASS
+TAS,Horse Trail,path,TRAN_CLASS
+TAS,AS2156 Track Class 1 (PWS),path,TRAN_CLASS
+TAS,AS2156 Track Class 2 (PWS),path,TRAN_CLASS
+TAS,AS2156 Track Class 3 (PWS),path,TRAN_CLASS
+TAS,AS2156 Track Class 4 (PWS),path,TRAN_CLASS
+TAS,AS2156 Track Class 5 (PWS),path,TRAN_CLASS
+TAS,AS2156 Track Class 6 (PWS),path,TRAN_CLASS
+TAS,Mall,path,TRAN_CLASS
+TAS,Arcade,path,TRAN_CLASS
+TAS,Ferry,ferry,TRAN_CLASS
+TAS,Railway,rail,TRAN_CLASS
+TAS,Railway Siding,rail,TRAN_CLASS
+TAS,Tramway,rail,TRAN_CLASS
+TAS,Not Applicable,other,TRAN_CLASS
+ACT,HIGHWAYS,highway,HIERARCHY
+ACT,URBAN ARTERIAL,arterial,HIERARCHY
+ACT,RURAL ARTERIAL,arterial,HIERARCHY
+ACT,URBAN DISTRIBUTOR,collector,HIERARCHY
+ACT,RURAL DISTRIBUTOR,collector,HIERARCHY
+ACT,URBAN RESIDENTIAL 1,local,HIERARCHY
+ACT,URBAN RESIDENTIAL 2,local,HIERARCHY
+ACT,URBAN RESIDENTIAL 3,local,HIERARCHY
+ACT,RURAL RESIDENTIAL,local,HIERARCHY
+ACT,RURAL SPECIAL PURPOSE,other,HIERARCHY
+ACT,URBAN EXCLUSIVE USE,other,HIERARCHY
+NT,RURAL - NATIONAL HIGHWAY,highway,CATEGORY
+NT,PASTORAL - NATIONAL HIGHWAY,highway,CATEGORY
+NT,RURAL - STATE ARTERIAL,arterial,CATEGORY
+NT,PASTORAL - STATE ARTERIAL,arterial,CATEGORY
+NT,URBAN - PRIMARY ARTERIAL,arterial,CATEGORY
+NT,URBAN - SUB ARTERIAL,sub_arterial,CATEGORY
+NT,RURAL - SECONDARY,sub_arterial,CATEGORY
+NT,PASTORAL - SECONDARY,sub_arterial,CATEGORY
+NT,URBAN - COLLECTOR,collector,CATEGORY
+NT,URBAN - LOCAL,local,CATEGORY
+NT,RURAL - LOCAL,local,CATEGORY
+NT,PASTORAL - LOCAL,local,CATEGORY

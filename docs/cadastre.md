@@ -22,6 +22,44 @@ National: Geoscape Cadastre is commercial. GA's "National Base Land Parcels"
 (from Geoscape) is restricted to Commonwealth users. There is no free national
 aggregation.
 
+## Rechecked 2026-11-30
+
+Live counts: VIC 4,314,247 (WFS numberMatched), QLD 3,755,360, NSW 3,358,006,
+ACT 139,923, NT 83,157 (not harvested). TAS 433,845 from thelist-opendata's
+statewide parcels.
+
+What the services store, from each layer's `sourceSpatialReference`, and so
+what banksia asks for:
+
+| State | Stored in | Asked for | GDA94 to GDA2020 by |
+|---|---|---|---|
+| VIC | EPSG:7844 | 7844 (WFS native) | none needed |
+| QLD | EPSG:7844 (the map is 3857) | outSR=7844, the stored coordinates | none needed |
+| NSW | EPSG:4283 (GDA94) | outSR=7844 | the server; equals the ICSM conformal + distortion grid (EPSG:8447) to 0.0 mm at the sampled points, the conformal-only grid is 37 mm off |
+| ACT | EPSG:7855 | 7855, projected to 7844 by PROJ | none needed |
+| TAS | EPSG:28355 (GDA94 / MGA55) | the file | banksia, explicitly by EPSG:8447 |
+
+Asked for GDA94 to GDA2020 with no operation named, PROJ picks the
+7-parameter Helmert (EPSG:8048, stated accuracy 0.01 m) over the grids
+(0.05 m), so the operation has to be given (`ct` in sources.csv). Tasmania's
+parcels are all inside the grid (no Macquarie Island parcels in LIST_PARCELS).
+In Hobart the Helmert and the grid differ by 7 mm.
+
+Paging. GDAL's ESRIJSON driver pages with `resultOffset`. On NSW a 100-row
+page at offset 2,000,000 took 24 s, and the same page by keyset
+(`objectid > 2000000 ORDER BY objectid`) 0.36 s; offset 0 took 0.23 s. So
+deep offsets cost about 100 times as much, and the whole layer by offset
+(about 33,600 pages) would take days. banksia keyset-pages every ArcGIS
+source on its object id, which also rules out the duplicates and gaps that
+offset paging can give when the layer changes during a harvest. QLD pages of
+4000 are about 4.6 MB.
+
+Tasmania now comes from
+`https://data.source.coop/mdsumner/thelist-opendata/geoparquet/list_parcels/statewide/list_parcels_statewide.parquet`
+(137 MB, 20 Nov 2026): the 29 LGA zips with the 276 parcels that LIST clips at
+LGA boundaries rejoined, one row per LIST_GUID (and per CID), with an `lga`
+column. The per-LGA route counted those parcels once per piece (434,126 rows).
+
 ## Tasmania
 
 - Source: https://listdata.thelist.tas.gov.au/opendata/data/ product LIST_PARCELS,

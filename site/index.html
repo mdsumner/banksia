@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australian Open Spatial Data (banksia)</title>
+<meta name="description" content="Openly licensed spatial data from Australia's state and territory custodians as GeoParquet (GDA2020), one national dataset per kind, read in place with DuckDB, GDAL, R, Python or QGIS.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1>Australian Open Spatial Data <span class="accent">(banksia)</span></h1>
+    <p class="lede">Openly licensed spatial data from Australia's state and territory custodians,
+      harvested from their public services into GeoParquet (GDA2020) on
+      <a href="https://source.coop/mdsumner/banksia">Source Cooperative</a>. Where the states publish
+      the same kind of data it is one national dataset, one file per state. Nothing to download first:
+      read any of it in place over HTTPS or S3, with DuckDB, GDAL, R, Python or QGIS.</p>
+    <p class="also">Also a <a href="stac/catalog.json">STAC catalogue</a> (Portolan profile):
+      <a href="https://browser.portolan-sdi.org/#/external/mdsumner.github.io/banksia/stac/catalog.json">browse it on a map in the Portolan Browser</a>.</p>
+    <p class="stats" id="stats" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="datasets" id="datasets" aria-label="Datasets"></section>
+
+  <section class="controls" aria-label="Filter files">
+    <label class="search">
+      <span class="visually-hidden">Search</span>
+      <input id="q" type="search" placeholder="Search states, columns, sources" autocomplete="off">
+    </label>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Dataset" id="ds"></div>
+      <label class="sort">State
+        <select id="state"><option value="">All</option></select>
+      </label>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="title">Name</option>
+          <option value="rows">Rows</option>
+          <option value="bytes">Size</option>
+          <option value="harvested">Harvested</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <div class="list" role="list" id="list" aria-label="State files">
+    <p class="empty">Loading the catalogue...</p>
+  </div>
+</main>
+
+<footer class="wrap site">
+  <p><strong>Attribution.</strong> The data belongs to its custodians and keeps their licences:
+    CC BY 4.0 (VIC, NSW, QLD, SA, WA, ACT), CC BY 3.0 AU (TAS), and Creative Commons Attribution with
+    no version stated (NT). Each file's details name its custodian and licence; attribute them when you
+    use or share it. No custodian endorses this collection.</p>
+  <p><strong>What was done.</strong> Each source is read from its public service or file by GDAL, paged
+    by key, with the custodian's own field names and types, and checked against the service's own count.
+    Everything is GDA2020 (EPSG:7844); where a source was GDA94 it was moved by EPSG:8447 (the ICSM
+    conformal + distortion grid), named explicitly. Details in each dataset's README.</p>
+  <p class="meta" id="meta"></p>
+  <p class="meta">Code: <a href="https://github.com/mdsumner/banksia">mdsumner/banksia</a> (MIT), after
+    <a href="https://github.com/hypertidy/thelist-opendata">hypertidy/thelist-opendata</a>. State outlines:
+    Natural Earth (public domain).</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "cadastre-act",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [148.762797, -35.920515],
+        [149.399291, -35.920515],
+        [149.399291, -35.124403],
+        [148.762797, -35.124403],
+        [148.762797, -35.920515]
+      ]
+    ]
+  },
+  "bbox": [148.762797, -35.920515, 149.399291, -35.124403],
+  "properties": {
+    "title": "Land parcels: Australian Capital Territory",
+    "description": "Land parcels: Australian Capital Territory: 139,923 parcels, harvested 2026-11-30 from https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_BLOCK_5_view/FeatureServer/0 (matching, the service's own count; no repeated `OBJECTID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7855 (GDA2020). Licence: CC BY 4.0 Australian Capital Territory.",
+    "datetime": "2026-11-30T05:56:32Z",
+    "updated": "2026-11-30T05:56:32Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_BLOCK_5_view/FeatureServer/0",
+      "type": "text/html",
+      "title": "Source: Australian Capital Territory (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#cadastre%2Fstate%3DACT%2Fact.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Australian Capital Territory (vector tiles)",
+      "pmtiles:layers": ["parcels"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/cadastre/state=ACT/act.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "act.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 24548062,
+      "file:checksum": "12209291350e5bc15f89a0ae4b4f019513f08476856970f66770b6adb2557de02d45",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [148.762797, -35.920515, 149.399291, -35.124403],
+      "table:row_count": 139923,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int32"
+        },
+        {
+          "name": "ID",
+          "type": "double"
+        },
+        {
+          "name": "BLOCK_DERIVED_AREA",
+          "type": "string"
+        },
+        {
+          "name": "BLOCK_LEASED_AREA",
+          "type": "string"
+        },
+        {
+          "name": "BLOCK_KEY",
+          "type": "double"
+        },
+        {
+          "name": "BLOCK_NUMBER",
+          "type": "int32"
+        },
+        {
+          "name": "SECTION_NUMBER",
+          "type": "int32"
+        },
+        {
+          "name": "CURRENT_LIFECYCLE_STAGE",
+          "type": "string"
+        },
+        {
+          "name": "ADDRESSES",
+          "type": "string"
+        },
+        {
+          "name": "PLAN_NUMBERS",
+          "type": "string"
+        },
+        {
+          "name": "VOLUME_FOLIO",
+          "type": "string"
+        },
+        {
+          "name": "LAND_USE_POLICY_ZONES",
+          "type": "string"
+        },
+        {
+          "name": "OVERLAY_PROVISION_ZONES",
+          "type": "string"
+        },
+        {
+          "name": "NEW_TERRITORY_PLAN",
+          "type": "string"
+        },
+        {
+          "name": "WATER_FLAG",
+          "type": "string"
+        },
+        {
+          "name": "STRATUM_DATUM_ID",
+          "type": "string"
+        },
+        {
+          "name": "DIVISION_CODE",
+          "type": "int16"
+        },
+        {
+          "name": "DIVISION_NAME",
+          "type": "string"
+        },
+        {
+          "name": "DIVISION_SHORT",
+          "type": "string"
+        },
+        {
+          "name": "DISTRICT_CODE",
+          "type": "int16"
+        },
+        {
+          "name": "DISTRICT_NAME",
+          "type": "string"
+        },
+        {
+          "name": "DISTRICT_SHORT",
+          "type": "string"
+        },
+        {
+          "name": "LAST_UPDATE",
+          "type": "datetime"
+        },
+        {
+          "name": "GROUND_LEVEL",
+          "type": "double"
+        },
+        {
+          "name": "STRATUM_LOWEST_LEVEL",
+          "type": "double"
+        },
+        {
+          "name": "STRATUM_HIGHEST_LEVEL",
+          "type": "double"
+        },
+        {
+          "name": "TYPE",
+          "type": "string"
+        },
+        {
+          "name": "BLOCK_TYPE_ID",
+          "type": "string"
+        },
+        {
+          "name": "SENSITIVE_FLAG",
+          "type": "string"
+        },
+        {
+          "name": "TRANSITION_FLAG",
+          "type": "string"
+        },
+        {
+          "name": "BLOCK_SECTION",
+          "type": "string"
+        },
+        {
+          "name": "AP_NUMBER",
+          "type": "string"
+        },
+        {
+          "name": "DEPOSITED_PLAN_NO",
+          "type": "string"
+        },
+        {
+          "name": "GlobalID",
+          "type": "string"
+        },
+        {
+          "name": "Shape__Area",
+          "type": "double"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Land parcels: Australian Capital Territory (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 5794,
+      "file:checksum": "1220e56ee3946adaa2c75a713671506c6e221d668ad0244f27647899f78df650cc91"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Australian Capital Territory (vector tiles, layers parcels)",
+      "roles": ["visual"],
+      "file:size": 16650668,
+      "file:checksum": "122046081a904e1eb4ce9e3b0f0a2d10cd12c26f266965aa3f29b06a3dbdb595a71d"
+    }
+  },
+  "collection": "cadastre"
+}

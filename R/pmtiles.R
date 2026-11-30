@@ -1,0 +1,172 @@
+#!/usr/bin/env Rscript
+## pmtiles.R
+## PMTiles map tiles for every state file of every dataset, so MapLibre clients
+## (and the Portolan Browser, which draws a GeoParquet directly only up to 10,000
+## features and 50 MB) can show them.
+##
+##   <DEST>/pmtiles/<dataset>/state=<STATE>/<id>.pmtiles   one tileset per state file
+##   stac-styles/<dataset>.json      MapLibre GL style (v8): every state's tileset as a
+##                                   source, drawn alike, with a legend in its metadata
+##   manifest/pmtiles.json           per tileset: layers, zooms, fields, size, sha256, and
+##                                   the sha256 of the GeoParquet it was built from
+##                                   (rebuilt only when that or the tile config changes)
+##
+## The tiles carry the core view's columns, not the custodians' fields, so every
+## state's tiles have the same names and one style draws them all: DuckDB writes
+## one state of the view (core_schema.sql, roads_core.sql) to a staging Parquet,
+## then GDAL's PMTiles (MVT) writer tiles it in Web Mercator, simplified at low
+## zooms. Per-state tilesets build in parallel; a single national one would take
+## hours. Roads have two layers: the major classes from zoom 5, every segment
+## from zoom 10. Parcels start at zoom 12, where the densest tiles stay well
+## under the writer's per-tile feature limit; at zoom 12 parcels smaller than
+## about 5 m (stacked strata lots) collapse and drop out, so the tiles are
+## complete from zoom 13 (central Melbourne, 2 km box: 44,024 of 76,040
+## parcels at z12, 76,003 at z13).
+##
+##   Rscript R/pmtiles.R               # TILES=regex on <dataset>/<STATE>; CORES=13; DRY=1 lists
+## (after thelist-opendata's R/24_pmtiles.R)
+
+suppressPackageStartupMessages({ library(jsonlite); library(duckdb); library(parallel) })
+
+PUBLIC <- Sys.getenv("PUBLIC", "https://data.source.coop/mdsumner/banksia")
+S3     <- Sys.getenv("S3", "s3://us-west-2.opendata.source.coop/mdsumner/banksia")
+DEST   <- Sys.getenv("DEST", "out")
+STAGE  <- file.path(Sys.getenv("STAGE", "stage"), "pmtiles")
+CORES  <- as.integer(Sys.getenv("CORES", "13"))
+MANF   <- "manifest/pmtiles.json"
+STYLES <- "stac-styles"
+sums <- read.csv("manifest/checksums.csv", colClasses = "character"); sha <- setNames(sums$sha256, sums$path)
+
+## classes drawn from zoom 5 (roads_major); every class from zoom 10 (roads)
+MAJOR <- c("motorway", "highway", "arterial")
+CLASS_COLOURS <- c(motorway = "#7f0000", highway = "#b30000", arterial = "#d7301f", sub_arterial = "#ef6548",
+                   collector = "#fc8d59", local = "#737373", access = "#969696", track = "#a6761d", path = "#1b9e77",
+                   busway = "#7570b3", ferry = "#1f78b4", rail = "#252525", other = "#bdbdbd")
+STATE_COLOURS <- c(VIC = "#1b9e77", NSW = "#d95f02", QLD = "#7570b3", TAS = "#e7298a", ACT = "#66a61e",
+                   SA = "#e6ab02", WA = "#a6761d", NT = "#1f78b4")
+ATTRIBUTION <- "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+
+DATASETS <- list(
+  cadastre = list(view = "core_schema.sql", name = "cadastre_core", title = "Land parcels",
+                  fields = c("state", "parcel_id", "lotplan"),
+                  layers = list(parcels = list(minzoom = 12, maxzoom = 15, where = NULL))),
+  roads = list(view = "roads_core.sql", name = "roads_core", title = "Roads",
+               fields = c("state", "segment_id", "name", "class", "class_native"), classes = "roads_class.csv",
+               layers = list(roads_major = list(minzoom = 5, maxzoom = 9,
+                                                where = sprintf("class IN (%s)", paste0("'", MAJOR, "'", collapse = ", "))),
+                             roads = list(minzoom = 10, maxzoom = 14, where = NULL))))
+
+## the state files in the store (from the checksums: what is published)
+files <- sums$path[grepl("^[a-z]+/state=[A-Z]+/[a-z]+\\.parquet$", sums$path)]
+jobs <- data.frame(path = files, dataset = sub("/.*", "", files), state = sub(".*state=([A-Z]+)/.*", "\\1", files),
+                   id = sub("\\.parquet$", "", basename(files)))
+jobs <- jobs[jobs$dataset %in% names(DATASETS), ]
+jobs$key <- paste0(jobs$dataset, "/", jobs$state)
+if (nzchar(Sys.getenv("TILES"))) jobs <- jobs[grepl(Sys.getenv("TILES"), jobs$key), ]
+man <- if (file.exists(MANF)) fromJSON(MANF, simplifyVector = FALSE) else list()
+
+md5_of <- function(x) { f <- tempfile(); writeLines(as.character(toJSON(x, auto_unbox = TRUE)), f); h <- unname(tools::md5sum(f)); unlink(f); h }
+sha_file <- function(f) sub(" .*", "", system(sprintf("sha256sum %s", shQuote(f)), intern = TRUE))
+remote_size <- function(url) {                     # Content-Length from a HEAD request; NA if unreachable
+  h <- tryCatch(curlGetHeaders(url), error = function(e) character())
+  cl <- grep("^content-length:", h, ignore.case = TRUE, value = TRUE)
+  if (length(cl)) as.numeric(trimws(sub("^[^:]*:", "", cl[length(cl)]))) else NA_real_
+}
+tile_path <- function(j) sprintf("pmtiles/%s/state=%s/%s.pmtiles", j$dataset, j$state, j$id)
+
+build <- function(i) {
+  j <- jobs[i, ]; ds <- DATASETS[[j$dataset]]
+  rel <- tile_path(j); out <- file.path(DEST, rel)
+  cfg_md5 <- md5_of(ds[c("fields", "layers")])
+  prev <- man[[j$key]]
+  have <- file.exists(out) || (!is.null(prev$bytes) && identical(remote_size(paste0(PUBLIC, "/", rel)), as.numeric(prev$bytes)))
+  if (!is.null(prev) && identical(prev$source_sha256, sha[[j$path]]) && identical(prev$tiles_md5, cfg_md5) && have) return(prev)
+  if (Sys.getenv("DRY") == "1") { message("would build ", rel); return(prev) }
+  t0 <- Sys.time()
+  stage <- file.path(STAGE, j$dataset, j$state); dir.create(stage, recursive = TRUE, showWarnings = FALSE)
+  ## one staging Parquet per layer, from the core view over the local file (the same bytes as the
+  ## store's, checked by size), or over the store itself when there is no local copy (CI)
+  con <- dbConnect(duckdb(shared_home = FALSE)); on.exit(dbDisconnect(con, shutdown = TRUE), add = TRUE)
+  loc <- file.path(DEST, j$path)
+  local_ok <- file.exists(loc) && identical(as.numeric(file.size(loc)), as.numeric(sums$bytes[match(j$path, sums$path)]))
+  if (!local_ok) invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; SET s3_region = 'us-west-2'; SET s3_url_style = 'path';"))
+  invisible(dbExecute(con, sprintf("SET VARIABLE dest = '%s/%s'", if (local_ok) DEST else S3, j$dataset)))
+  if (!is.null(ds$classes)) invisible(dbExecute(con, sprintf("SET VARIABLE classes = '%s'", ds$classes)))
+  invisible(dbExecute(con, paste(readLines(ds$view), collapse = "\n")))
+  for (ly in names(ds$layers)) {
+    w <- ds$layers[[ly]]$where
+    invisible(dbExecute(con, sprintf("COPY (SELECT %s, geometry FROM %s WHERE state = '%s'%s) TO '%s' (FORMAT parquet)",
+      paste(ds$fields, collapse = ", "), ds$name, j$state, if (is.null(w)) "" else paste(" AND", w),
+      file.path(stage, paste0(ly, ".parquet")))))
+  }
+  ## a VRT naming each layer; CONF gives each its zooms
+  vrt <- file.path(stage, "layers.vrt")
+  writeLines(c("<OGRVRTDataSource>", vapply(names(ds$layers), function(ly) sprintf(
+    "  <OGRVRTLayer name=\"%s\"><SrcDataSource>%s</SrcDataSource><SrcLayer>%s</SrcLayer><LayerSRS>EPSG:7844</LayerSRS></OGRVRTLayer>",
+    ly, normalizePath(file.path(stage, paste0(ly, ".parquet"))), ly), ""), "</OGRVRTDataSource>"), vrt)
+  conf <- toJSON(lapply(ds$layers, function(l) list(minzoom = l$minzoom, maxzoom = l$maxzoom)), auto_unbox = TRUE)
+  zooms <- range(unlist(lapply(ds$layers, function(l) c(l$minzoom, l$maxzoom))))
+  dir.create(dirname(out), recursive = TRUE, showWarnings = FALSE); unlink(out)
+  log <- file.path(stage, "gdal.log")
+  rc <- system2("ogr2ogr", c("-f", "PMTiles", shQuote(out), shQuote(vrt),
+    "-dsco", sprintf("MINZOOM=%d", zooms[1]), "-dsco", sprintf("MAXZOOM=%d", zooms[2]),
+    "-dsco", shQuote(paste0("CONF=", conf)),
+    "-dsco", "SIMPLIFICATION=2", "-dsco", "SIMPLIFICATION_MAX_ZOOM=1",
+    "-dsco", "MAX_SIZE=2000000", "-dsco", "MAX_FEATURES=400000",
+    "-dsco", shQuote(sprintf("NAME=%s, %s", ds$title, j$state)),
+    "-dsco", shQuote(sprintf("DESCRIPTION=%s. From %s/%s", ATTRIBUTION, PUBLIC, j$path)),
+    "-dsco", shQuote(paste0("TEMPORARY_DB=", normalizePath(stage), "/tmp.db"))),
+    stdout = log, stderr = log)
+  if (rc != 0L || !file.exists(out)) stop(j$key, ": ogr2ogr failed, see ", log)
+  unlink(list.files(stage, "\\.(parquet|db)$", full.names = TRUE))
+  message(j$key, ": ", round(file.size(out) / 1e6, 1), " MB in ", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), " min")
+  list(path = rel, dataset = j$dataset, state = j$state, layers = I(names(ds$layers)),
+       zooms = lapply(ds$layers, function(l) c(l$minzoom, l$maxzoom)), fields = I(ds$fields),
+       bytes = file.size(out), sha256 = sha_file(out), source = j$path, source_sha256 = sha[[j$path]],
+       tiles_md5 = cfg_md5, built = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
+}
+
+## ---- styles: every state's tileset as a source, drawn alike ---------------------------------------
+match_on <- function(field, colours, fallback = "#bdbdbd")
+  c(list("match", list("get", field)), unlist(Map(function(v, k) list(v, k), names(colours), unname(colours)),
+                                              recursive = FALSE, use.names = FALSE), list(fallback))
+style_for <- function(dataset, tiles) {
+  ds <- DATASETS[[dataset]]
+  src <- setNames(lapply(tiles, function(t) list(type = "vector", url = paste0("pmtiles://", PUBLIC, "/", t$path),
+                                                  attribution = ATTRIBUTION)),
+                  vapply(tiles, function(t) tolower(t$state), ""))
+  layers <- unlist(lapply(names(src), function(s) {
+    if (dataset == "cadastre") list(
+      list(id = paste0(s, "-parcels-fill"), type = "fill", source = s, `source-layer` = "parcels",
+           paint = list(`fill-color` = match_on("state", STATE_COLOURS), `fill-opacity` = 0.25)),
+      list(id = paste0(s, "-parcels-line"), type = "line", source = s, `source-layer` = "parcels",
+           paint = list(`line-color` = "#1f4e45", `line-width` = list("interpolate", list("linear"), list("zoom"), 12, 0.2, 16, 1.2))))
+    else lapply(c("roads_major", "roads"), function(ly) {
+      major <- list("in", list("get", "class"), list("literal", c(MAJOR, "sub_arterial")))
+      list(id = paste0(s, "-", ly), type = "line", source = s, `source-layer` = ly,
+           paint = list(`line-color` = match_on("class", CLASS_COLOURS),
+                        `line-width` = list("interpolate", list("linear"), list("zoom"),
+                                            5, list("case", major, 1, 0.3), 14, list("case", major, 3.5, 1.2))))
+    })
+  }), recursive = FALSE)
+  legend <- if (dataset == "cadastre") STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))] else CLASS_COLOURS
+  list(version = 8, name = paste(ds$title, if (dataset == "cadastre") "by state" else "by class"),
+       metadata = list(legend = unname(Map(function(v, k) list(label = v, value = v, color = k), names(legend), unname(legend))),
+                       attribution = ATTRIBUTION),
+       sources = src, layers = unname(layers))
+}
+
+if (Sys.getenv("DRY") == "1") { invisible(lapply(seq_len(nrow(jobs)), build)); quit(save = "no") }
+res <- mclapply(seq_len(nrow(jobs)), function(i) tryCatch(build(i), error = function(e) { message(conditionMessage(e)); NULL }),
+                mc.cores = CORES, mc.preschedule = FALSE)
+names(res) <- jobs$key
+for (k in jobs$key) if (!is.null(res[[k]])) man[[k]] <- res[[k]]
+man <- man[order(names(man))]
+writeLines(toJSON(man, auto_unbox = TRUE, pretty = TRUE, null = "null"), MANF)
+dir.create(STYLES, showWarnings = FALSE)
+for (d in unique(vapply(man, `[[`, "", "dataset"))) {
+  tiles <- Filter(function(t) t$dataset == d, man)
+  writeLines(toJSON(style_for(d, tiles), auto_unbox = TRUE, pretty = TRUE), file.path(STYLES, paste0(d, ".json")))
+}
+failed <- setdiff(jobs$key, names(Filter(Negate(is.null), res)))
+message("tilesets in ", MANF, ": ", length(man), if (length(failed)) paste0("; failed: ", paste(failed, collapse = ", ")) else "")

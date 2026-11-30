@@ -1,0 +1,279 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "cadastre-vic",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [140.962128, -39.186119],
+        [150.03431, -39.186119],
+        [150.03431, -33.981269],
+        [140.962128, -33.981269],
+        [140.962128, -39.186119]
+      ]
+    ]
+  },
+  "bbox": [140.962128, -39.186119, 150.03431, -33.981269],
+  "properties": {
+    "title": "Land parcels: Victoria",
+    "description": "Land parcels: Victoria: 4,314,247 parcels, harvested 2026-11-30 from https://opendata.maps.vic.gov.au/geoserver/wfs (matching, the service's own count; no repeated `parcel_pfi`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 State of Victoria (DTP).",
+    "datetime": "2026-11-30T06:38:36Z",
+    "updated": "2026-11-30T06:38:36Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata.maps.vic.gov.au/geoserver/wfs",
+      "type": "text/html",
+      "title": "Source: State of Victoria (Department of Transport and Planning) (wfs)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#cadastre%2Fstate%3DVIC%2Fvic.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Victoria (vector tiles)",
+      "pmtiles:layers": ["parcels"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/cadastre/state=VIC/vic.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "vic.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 601353776,
+      "file:checksum": "1220ac5d3fa59863123085deb8c19c73d5afdecf60d23632803010a061cb8c6bdb4f",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [140.962128, -39.186119, 150.03431, -33.981269],
+      "table:row_count": 4314247,
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "parcel_pfi",
+          "type": "string"
+        },
+        {
+          "name": "parcel_spi",
+          "type": "string"
+        },
+        {
+          "name": "parcel_spi_code",
+          "type": "int32"
+        },
+        {
+          "name": "parcel_desc_type",
+          "type": "string"
+        },
+        {
+          "name": "parcel_multi",
+          "type": "string"
+        },
+        {
+          "name": "parcel_road",
+          "type": "string"
+        },
+        {
+          "name": "parcel_lga_code",
+          "type": "string"
+        },
+        {
+          "name": "parcel_plan_number",
+          "type": "string"
+        },
+        {
+          "name": "parcel_lot_number",
+          "type": "string"
+        },
+        {
+          "name": "parcel_accessory_lot",
+          "type": "string"
+        },
+        {
+          "name": "parcel_allotment",
+          "type": "string"
+        },
+        {
+          "name": "parcel_sec",
+          "type": "string"
+        },
+        {
+          "name": "parcel_block",
+          "type": "string"
+        },
+        {
+          "name": "parcel_portion",
+          "type": "string"
+        },
+        {
+          "name": "parcel_subdivision",
+          "type": "string"
+        },
+        {
+          "name": "parcel_crown_status",
+          "type": "string"
+        },
+        {
+          "name": "parcel_parish_code",
+          "type": "string"
+        },
+        {
+          "name": "parcel_township_code",
+          "type": "string"
+        },
+        {
+          "name": "parcel_p_number",
+          "type": "string"
+        },
+        {
+          "name": "parcel_further_description",
+          "type": "string"
+        },
+        {
+          "name": "parcel_part",
+          "type": "string"
+        },
+        {
+          "name": "parcel_crefno",
+          "type": "string"
+        },
+        {
+          "name": "parcel_status",
+          "type": "string"
+        },
+        {
+          "name": "parcel_reg_date",
+          "type": "date"
+        },
+        {
+          "name": "parcel_id",
+          "type": "string"
+        },
+        {
+          "name": "parcel_pfi_created",
+          "type": "datetime"
+        },
+        {
+          "name": "parcel_ufi",
+          "type": "int32"
+        },
+        {
+          "name": "parcel_ufi_created",
+          "type": "datetime"
+        },
+        {
+          "name": "parcel_ufi_old",
+          "type": "int32"
+        },
+        {
+          "name": "parcel_task_id",
+          "type": "int32"
+        },
+        {
+          "name": "parv_pfi",
+          "type": "string"
+        },
+        {
+          "name": "parv_centroid_pfi",
+          "type": "string"
+        },
+        {
+          "name": "parv_z_level",
+          "type": "string"
+        },
+        {
+          "name": "parv_horiz_pos_uncertainty",
+          "type": "double"
+        },
+        {
+          "name": "parv_pfi_created",
+          "type": "datetime"
+        },
+        {
+          "name": "parv_ufi",
+          "type": "int32"
+        },
+        {
+          "name": "parv_ufi_created",
+          "type": "datetime"
+        },
+        {
+          "name": "parv_ufi_old",
+          "type": "int32"
+        },
+        {
+          "name": "parv_task_id",
+          "type": "int32"
+        },
+        {
+          "name": "vdpid",
+          "type": "int32"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Land parcels: Victoria (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 42209,
+      "file:checksum": "122076b8d1a5b6b741319b44bf6049bf833038ac7a8550d5a5c0052bfad5603094db"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Victoria (vector tiles, layers parcels)",
+      "roles": ["visual"],
+      "file:size": 589510906,
+      "file:checksum": "1220b1c9d134383bac6102597066c6ba9c58ddb5876a7ad0ef171b62d5b964dd065c"
+    }
+  },
+  "collection": "cadastre"
+}

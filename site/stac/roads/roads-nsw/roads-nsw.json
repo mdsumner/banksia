@@ -1,0 +1,247 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "roads-nsw",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [140.983857, -37.504297],
+        [159.097911, -37.504297],
+        [159.097911, -28.156027],
+        [140.983857, -28.156027],
+        [140.983857, -37.504297]
+      ]
+    ]
+  },
+  "bbox": [140.983857, -37.504297, 159.097911, -28.156027],
+  "properties": {
+    "title": "Roads: New South Wales",
+    "description": "Roads: New South Wales: 1,375,931 segments, harvested 2026-11-30 from https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme_multiCRS/FeatureServer/5 (matching, the service's own count; no repeated `objectid`). Custodian's own fields; GDA2020 geographic (EPSG:7844), stored by the custodian in EPSG:4283; its service's EPSG:7844 output was checked against EPSG:8447. Licence: CC BY 4.0 State of NSW (Spatial Services).",
+    "datetime": "2026-11-30T08:03:26Z",
+    "updated": "2026-11-30T08:03:26Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Roads"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Roads"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme_multiCRS/FeatureServer/5",
+      "type": "text/html",
+      "title": "Source: State of New South Wales (Spatial Services, Department of Customer Service) (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#roads%2Fstate%3DNSW%2Fnsw.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads: New South Wales (vector tiles)",
+      "pmtiles:layers": ["roads_major", "roads"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/roads/state=NSW/nsw.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "nsw.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 415792977,
+      "file:checksum": "1220b992fcd64ede1becf67fa310babe5a0ba0af06f2b21c93a7dea15a5aa8251ef4",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [140.983857, -37.504297, 159.097911, -28.156027],
+      "table:row_count": 1375931,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int32"
+        },
+        {
+          "name": "topoid",
+          "type": "int32"
+        },
+        {
+          "name": "createdate",
+          "type": "datetime"
+        },
+        {
+          "name": "objectmoddate",
+          "type": "datetime"
+        },
+        {
+          "name": "featuremoddate",
+          "type": "datetime"
+        },
+        {
+          "name": "classsubtype",
+          "type": "int32"
+        },
+        {
+          "name": "featurereliabilitydate",
+          "type": "datetime"
+        },
+        {
+          "name": "attributereliabilitydate",
+          "type": "datetime"
+        },
+        {
+          "name": "capturesourcecode",
+          "type": "int16"
+        },
+        {
+          "name": "capturemethodcode",
+          "type": "int16"
+        },
+        {
+          "name": "planimetricaccuracy",
+          "type": "float"
+        },
+        {
+          "name": "verticalaccuracy",
+          "type": "float"
+        },
+        {
+          "name": "operationalstatus",
+          "type": "int16"
+        },
+        {
+          "name": "roadnameoid",
+          "type": "int32"
+        },
+        {
+          "name": "roadnamebase",
+          "type": "string"
+        },
+        {
+          "name": "roadnametype",
+          "type": "string"
+        },
+        {
+          "name": "roadnamesuffix",
+          "type": "string"
+        },
+        {
+          "name": "functionhierarchy",
+          "type": "int16"
+        },
+        {
+          "name": "roadontype",
+          "type": "int16"
+        },
+        {
+          "name": "surface",
+          "type": "int16"
+        },
+        {
+          "name": "lanecount",
+          "type": "int16"
+        },
+        {
+          "name": "roadnameextentoid",
+          "type": "int32"
+        },
+        {
+          "name": "relevance",
+          "type": "int16"
+        },
+        {
+          "name": "startdate",
+          "type": "datetime"
+        },
+        {
+          "name": "enddate",
+          "type": "datetime"
+        },
+        {
+          "name": "lastupdate",
+          "type": "datetime"
+        },
+        {
+          "name": "msoid",
+          "type": "int32"
+        },
+        {
+          "name": "centroidid",
+          "type": "int32"
+        },
+        {
+          "name": "shapeuuid",
+          "type": "string"
+        },
+        {
+          "name": "changetype",
+          "type": "string"
+        },
+        {
+          "name": "processstate",
+          "type": "string"
+        },
+        {
+          "name": "urbanity",
+          "type": "string"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Roads: New South Wales (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 28115,
+      "file:checksum": "1220aece9bcb23278465cf562ed81b49ed5adeb14a23f44fe69e58c992aafb9af830"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads: New South Wales (vector tiles, layers roads_major, roads)",
+      "roles": ["visual"],
+      "file:size": 255924366,
+      "file:checksum": "1220f072b6461b99f0915d9e134b9918a5e1e84c0cbb5d298a777c732a1cf0fa1f20"
+    }
+  },
+  "collection": "roads"
+}

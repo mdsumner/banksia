@@ -16,8 +16,11 @@ collection carries the DuckDB core view that gives every state the same
 columns (and, for roads, the class crosswalk it uses).
 
 It lives in the store at
-https://data.source.coop/mdsumner/banksia/stac/catalog.json, with a copy at
-https://mdsumner.github.io/banksia/stac/catalog.json.
+https://data.source.coop/mdsumner/banksia/stac/catalog.json: use that one. The
+listing site carries a copy for its own pages, but GitHub Pages gzips
+.parquet files on the way to a browser and then reports the compressed length,
+so browser Parquet readers (the Portolan Browser's among them) read the wrong
+bytes for the footer there.
 
 Asset hrefs are absolute HTTPS URLs into the store, so every file can be read in
 place (HTTP range requests, CORS open). Each data asset carries its size,

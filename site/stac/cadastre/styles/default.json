@@ -1,0 +1,338 @@
+{
+  "version": 8,
+  "name": "Land parcels by state",
+  "metadata": {
+    "legend": [
+      {
+        "label": "VIC",
+        "value": "VIC",
+        "color": "#1b9e77"
+      },
+      {
+        "label": "NSW",
+        "value": "NSW",
+        "color": "#d95f02"
+      },
+      {
+        "label": "QLD",
+        "value": "QLD",
+        "color": "#7570b3"
+      },
+      {
+        "label": "TAS",
+        "value": "TAS",
+        "color": "#e7298a"
+      },
+      {
+        "label": "ACT",
+        "value": "ACT",
+        "color": "#66a61e"
+      }
+    ],
+    "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+  },
+  "sources": {
+    "act": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "nsw": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "qld": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "tas": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "vic": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    }
+  },
+  "layers": [
+    {
+      "id": "act-parcels-fill",
+      "type": "fill",
+      "source": "act",
+      "source-layer": "parcels",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.25
+      }
+    },
+    {
+      "id": "act-parcels-line",
+      "type": "line",
+      "source": "act",
+      "source-layer": "parcels",
+      "paint": {
+        "line-color": "#1f4e45",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.2,
+          16,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "nsw-parcels-fill",
+      "type": "fill",
+      "source": "nsw",
+      "source-layer": "parcels",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.25
+      }
+    },
+    {
+      "id": "nsw-parcels-line",
+      "type": "line",
+      "source": "nsw",
+      "source-layer": "parcels",
+      "paint": {
+        "line-color": "#1f4e45",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.2,
+          16,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "qld-parcels-fill",
+      "type": "fill",
+      "source": "qld",
+      "source-layer": "parcels",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.25
+      }
+    },
+    {
+      "id": "qld-parcels-line",
+      "type": "line",
+      "source": "qld",
+      "source-layer": "parcels",
+      "paint": {
+        "line-color": "#1f4e45",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.2,
+          16,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "tas-parcels-fill",
+      "type": "fill",
+      "source": "tas",
+      "source-layer": "parcels",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.25
+      }
+    },
+    {
+      "id": "tas-parcels-line",
+      "type": "line",
+      "source": "tas",
+      "source-layer": "parcels",
+      "paint": {
+        "line-color": "#1f4e45",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.2,
+          16,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "vic-parcels-fill",
+      "type": "fill",
+      "source": "vic",
+      "source-layer": "parcels",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.25
+      }
+    },
+    {
+      "id": "vic-parcels-line",
+      "type": "line",
+      "source": "vic",
+      "source-layer": "parcels",
+      "paint": {
+        "line-color": "#1f4e45",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.2,
+          16,
+          1.2
+        ]
+      }
+    }
+  ]
+}

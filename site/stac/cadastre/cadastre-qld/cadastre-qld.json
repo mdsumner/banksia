@@ -1,0 +1,247 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "cadastre-qld",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [137.502684, -29.503991],
+        [154.001082, -29.503991],
+        [154.001082, -8.475047],
+        [137.502684, -8.475047],
+        [137.502684, -29.503991]
+      ]
+    ]
+  },
+  "bbox": [137.502684, -29.503991, 154.001082, -8.475047],
+  "properties": {
+    "title": "Land parcels: Queensland",
+    "description": "Land parcels: Queensland: 3,755,358 parcels, harvested 2026-11-30 from https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/MapServer/115 (matching, the service's own count; no repeated `objectid`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 State of Queensland.",
+    "datetime": "2026-11-30T06:08:33Z",
+    "updated": "2026-11-30T06:08:33Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/MapServer/115",
+      "type": "text/html",
+      "title": "Source: State of Queensland (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#cadastre%2Fstate%3DQLD%2Fqld.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Queensland (vector tiles)",
+      "pmtiles:layers": ["parcels"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/cadastre/state=QLD/qld.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "qld.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 435788864,
+      "file:checksum": "12209529d8c44e3f8b83b6c4e949dae0c878f604ec4fa5d68b763d8916b7f0a1f1f9",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [137.502684, -29.503991, 154.001082, -8.475047],
+      "table:row_count": 3755358,
+      "table:columns": [
+        {
+          "name": "source",
+          "type": "string"
+        },
+        {
+          "name": "lot",
+          "type": "string"
+        },
+        {
+          "name": "plan",
+          "type": "string"
+        },
+        {
+          "name": "lotplan",
+          "type": "string"
+        },
+        {
+          "name": "tenure",
+          "type": "string"
+        },
+        {
+          "name": "tenure_code",
+          "type": "string"
+        },
+        {
+          "name": "statedarea",
+          "type": "double"
+        },
+        {
+          "name": "statedareaunit",
+          "type": "string"
+        },
+        {
+          "name": "excl_area",
+          "type": "double"
+        },
+        {
+          "name": "lot_volume",
+          "type": "double"
+        },
+        {
+          "name": "feat_name",
+          "type": "string"
+        },
+        {
+          "name": "alias_name",
+          "type": "string"
+        },
+        {
+          "name": "cms_no",
+          "type": "string"
+        },
+        {
+          "name": "acc_code_desc",
+          "type": "string"
+        },
+        {
+          "name": "acc_method",
+          "type": "string"
+        },
+        {
+          "name": "acc_value",
+          "type": "string"
+        },
+        {
+          "name": "surv_ind",
+          "type": "string"
+        },
+        {
+          "name": "is_base",
+          "type": "string"
+        },
+        {
+          "name": "is_multi",
+          "type": "string"
+        },
+        {
+          "name": "is_volumetric",
+          "type": "string"
+        },
+        {
+          "name": "parcel_state",
+          "type": "string"
+        },
+        {
+          "name": "locality",
+          "type": "string"
+        },
+        {
+          "name": "locality_code",
+          "type": "double"
+        },
+        {
+          "name": "lga",
+          "type": "string"
+        },
+        {
+          "name": "lga_code",
+          "type": "double"
+        },
+        {
+          "name": "strata_typ",
+          "type": "string"
+        },
+        {
+          "name": "is_cp",
+          "type": "string"
+        },
+        {
+          "name": "totalstrata",
+          "type": "int32"
+        },
+        {
+          "name": "horzstrata",
+          "type": "int32"
+        },
+        {
+          "name": "vertstrata",
+          "type": "int32"
+        },
+        {
+          "name": "uniqueid",
+          "type": "int32"
+        },
+        {
+          "name": "last_edited_date",
+          "type": "datetime"
+        },
+        {
+          "name": "objectid",
+          "type": "int32"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Land parcels: Queensland (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 38162,
+      "file:checksum": "12202cc8c083697c57c45b147199cab020a4981ced77fdf9bbcd09889d5852d79615"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: Queensland (vector tiles, layers parcels)",
+      "roles": ["visual"],
+      "file:size": 685738185,
+      "file:checksum": "12206307dc2990fc3ea976b51ce9a4ca375021ba52e705ace56ec93d4699b4e6994c"
+    }
+  },
+  "collection": "cadastre"
+}

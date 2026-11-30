@@ -51,13 +51,21 @@ endpoint, field list and quirk found along the way.
                          key, workers, stored and requested CRS, explicit transformation, licence
     R/harvest.R          sources.csv -> out/cadastre/state=XX/<id>.parquet (native fields kept)
     R/verify_store.R     checks the published files from the public side
+    R/checksums.R        manifest/checksums.csv: sha256 of every file in the store
+    R/catalog.R          site/catalog.json: the store's files, footers and provenance
+    R/thumbnails.R       stac-thumbs/: a PNG per dataset and per state file
+    R/pmtiles.R          out/pmtiles/: map tiles per state file; stac-styles/: a MapLibre style per dataset
+    R/stac.R             site/stac/: the STAC catalogue (Portolan profile); R/stac_index.R its flat index
+    site/                the listing site (GitHub Pages): index.html, app.js, catalog.json, stac/
     core_schema.sql      DuckDB view cadastre_core over all states
     roads_core.sql       DuckDB view roads_core over all states; roads_class.csv its class crosswalk
     manifest/harvest.csv one row per harvest: service count, rows, distinct keys, CRS handling
     docs/cadastre.md     cadastre survey of all eight jurisdictions (endpoints, counts, licences)
     docs/roads.md        roads survey of all eight jurisdictions
     store/banksia/       the store's READMEs: the collection, and one per dataset
-    Makefile             harvest, publish, verify
+    Makefile             harvest, publish, verify; checksums, catalog, thumbnails, pmtiles,
+                         stac, check, publish-stac (make derived runs them in order)
+    .github/workflows/   pages.yml (the listing site), refresh.yml (monthly, see below)
 
 Output is hive-partitioned, one file per state, laid out as the store will be:
 
@@ -105,6 +113,39 @@ Then query everything at once:
 
     duckdb -c "SET VARIABLE dest='out/cadastre'; .read core_schema.sql;
                SELECT state, count(*) FROM cadastre_core GROUP BY ALL"
+
+## Listing, catalogue, thumbnails and tiles
+
+After a harvest is published, everything else is derived from what is in the
+store, in the order of thelist-opendata's
+[CLOUDIFY.md](https://github.com/hypertidy/thelist-opendata/blob/main/CLOUDIFY.md),
+each step redoing only what changed:
+
+    make checksums catalog thumbnails pmtiles   # sha256s, site/catalog.json, PNGs, PMTiles
+    make publish                                # the tiles go up before the catalogue links them
+    make stac check publish-stac verify         # STAC, portolan check, into the store, verified
+
+- **Listing site** (`site/`, GitHub Pages): one card per dataset, one row per
+  state file with its columns, provenance and copy-ready examples (DuckDB,
+  GDAL, R, Python, QGIS) using a 10 km window at the state's capital.
+- **STAC** (`site/stac/`, also in the store at `stac/`): one collection per
+  dataset, one item per state file. Not Portolan's partition extension: a
+  partitioned collection must share one Parquet schema (rule PTL-DAT-014), and
+  each state keeps its custodian's fields. The core view (and the roads class
+  crosswalk) are collection assets. Validated with `portolan check` (portolan-cli).
+- **Thumbnails**: parcels as a count of bbox centres per pixel (no geometry
+  read), roads as their lines (controlledburn), in GDA2020 Albers (EPSG:9473)
+  over Natural Earth's state outlines.
+- **PMTiles**: one tileset per state file, from the core view (so every state
+  has the same fields and one style draws all of them). Parcels from zoom 12;
+  roads in two layers, the major classes from zoom 5 and every segment from
+  zoom 10. Built in parallel (about 25 minutes for VIC parcels); a single
+  national tileset would take hours.
+
+`refresh.yml` harvests the two datasets as parallel jobs, then rebuilds all of
+this and opens a PR. Like thelist-opendata's, it needs a long-lived Source
+Cooperative key: an hour-long key expires before NSW parcels are harvested.
+NT roads are refreshed by hand.
 
 ## CRS
 
@@ -175,9 +216,11 @@ the per-state files.
 - [x] Publish to Source Cooperative (`mdsumner/banksia`), verify from the public side
 - [x] Roads: seven open networks and NT's government-controlled roads (2026-11-30)
 - [ ] VIC road classes 3 and up: Vicmap's TRROADCLASS table is a DataShare order (parked)
-- [ ] Listing site, checksums, STAC (one collection, Portolan partition extension),
-      thumbnail, PMTiles: the thelist-opendata treatment (its CLOUDIFY.md)
-- [ ] Monthly refresh workflow
+- [x] Checksums, listing site, STAC (Portolan; one item per state file), thumbnails,
+      PMTiles: the thelist-opendata treatment (its CLOUDIFY.md)
+- [x] Monthly refresh workflow (`refresh.yml`)
+- [ ] A long-lived Source Cooperative key, so the refresh can run unattended
+- [ ] GitHub Pages enabled for the repository (Settings > Pages > GitHub Actions)
 
 ## Data licences and attribution
 

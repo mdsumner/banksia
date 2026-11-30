@@ -5,6 +5,9 @@ stage/
 raw/
 *.parquet
 *.geojson
+# but the STAC catalogue's flat index and item mirrors, served by Pages
+!site/stac/collections.parquet
+!site/stac/*/items.parquet
 
 # R / editor
 .Rhistory

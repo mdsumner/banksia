@@ -1,0 +1,411 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "roads-vic",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [140.069101, -39.134255],
+        [150.061178, -39.134255],
+        [150.061178, -32.999987],
+        [140.069101, -32.999987],
+        [140.069101, -39.134255]
+      ]
+    ]
+  },
+  "bbox": [140.069101, -39.134255, 150.061178, -32.999987],
+  "properties": {
+    "title": "Roads: Victoria",
+    "description": "Roads: Victoria: 1,275,318 segments, harvested 2026-11-30 from https://opendata.maps.vic.gov.au/geoserver/wfs (matching, the service's own count; no repeated `pfi`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 State of Victoria (DTP).",
+    "datetime": "2026-11-30T08:16:39Z",
+    "updated": "2026-11-30T08:16:39Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Roads"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Roads"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata.maps.vic.gov.au/geoserver/wfs",
+      "type": "text/html",
+      "title": "Source: State of Victoria (Department of Transport and Planning) (wfs)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#roads%2Fstate%3DVIC%2Fvic.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads: Victoria (vector tiles)",
+      "pmtiles:layers": ["roads_major", "roads"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/roads/state=VIC/vic.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "vic.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 168391821,
+      "file:checksum": "1220581e7a1bae8d20fb869d08bda70d663afef34db2c7b5b708e80ff99101e882cd",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [140.069101, -39.134255, 150.061178, -32.999987],
+      "table:row_count": 1275318,
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "ufi",
+          "type": "int32"
+        },
+        {
+          "name": "pfi",
+          "type": "int32"
+        },
+        {
+          "name": "feature_type_code",
+          "type": "string"
+        },
+        {
+          "name": "named_feature_id",
+          "type": "int32"
+        },
+        {
+          "name": "ezi_road_name",
+          "type": "string"
+        },
+        {
+          "name": "ezi_road_name_label",
+          "type": "string"
+        },
+        {
+          "name": "road_name",
+          "type": "string"
+        },
+        {
+          "name": "road_type",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use",
+          "type": "string"
+        },
+        {
+          "name": "road_name_1",
+          "type": "string"
+        },
+        {
+          "name": "road_type_1",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix_1",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use_1",
+          "type": "string"
+        },
+        {
+          "name": "road_name_2",
+          "type": "string"
+        },
+        {
+          "name": "road_type_2",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix_2",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use_2",
+          "type": "string"
+        },
+        {
+          "name": "road_name_3",
+          "type": "string"
+        },
+        {
+          "name": "road_type_3",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix_3",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use_3",
+          "type": "string"
+        },
+        {
+          "name": "road_name_4",
+          "type": "string"
+        },
+        {
+          "name": "road_type_4",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix_4",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use_4",
+          "type": "string"
+        },
+        {
+          "name": "road_name_5",
+          "type": "string"
+        },
+        {
+          "name": "road_type_5",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix_5",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use_5",
+          "type": "string"
+        },
+        {
+          "name": "road_name_6",
+          "type": "string"
+        },
+        {
+          "name": "road_type_6",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix_6",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use_6",
+          "type": "string"
+        },
+        {
+          "name": "road_name_7",
+          "type": "string"
+        },
+        {
+          "name": "road_type_7",
+          "type": "string"
+        },
+        {
+          "name": "road_suffix_7",
+          "type": "string"
+        },
+        {
+          "name": "road_name_use_7",
+          "type": "string"
+        },
+        {
+          "name": "left_locality",
+          "type": "string"
+        },
+        {
+          "name": "right_locality",
+          "type": "string"
+        },
+        {
+          "name": "class_code",
+          "type": "int32"
+        },
+        {
+          "name": "direction_code",
+          "type": "string"
+        },
+        {
+          "name": "route_no",
+          "type": "string"
+        },
+        {
+          "name": "structure_name",
+          "type": "string"
+        },
+        {
+          "name": "height_limit",
+          "type": "double"
+        },
+        {
+          "name": "restrictions",
+          "type": "string"
+        },
+        {
+          "name": "physical_condition",
+          "type": "string"
+        },
+        {
+          "name": "construction_type",
+          "type": "string"
+        },
+        {
+          "name": "road_seal",
+          "type": "string"
+        },
+        {
+          "name": "div_rd",
+          "type": "string"
+        },
+        {
+          "name": "road_status",
+          "type": "string"
+        },
+        {
+          "name": "vehicular_access",
+          "type": "string"
+        },
+        {
+          "name": "seasonal_open_date",
+          "type": "date"
+        },
+        {
+          "name": "seasonal_close_date",
+          "type": "date"
+        },
+        {
+          "name": "load_limit",
+          "type": "double"
+        },
+        {
+          "name": "load_limit_assess_date",
+          "type": "date"
+        },
+        {
+          "name": "construction_material",
+          "type": "string"
+        },
+        {
+          "name": "length_m",
+          "type": "double"
+        },
+        {
+          "name": "width_m",
+          "type": "double"
+        },
+        {
+          "name": "deck_area",
+          "type": "double"
+        },
+        {
+          "name": "responsible_auth_code",
+          "type": "string"
+        },
+        {
+          "name": "responsible_auth_code_1",
+          "type": "string"
+        },
+        {
+          "name": "coordinating_auth_code",
+          "type": "string"
+        },
+        {
+          "name": "coordinating_auth_code_1",
+          "type": "string"
+        },
+        {
+          "name": "urban",
+          "type": "string"
+        },
+        {
+          "name": "nre_route",
+          "type": "string"
+        },
+        {
+          "name": "from_ufi",
+          "type": "int32"
+        },
+        {
+          "name": "to_ufi",
+          "type": "int32"
+        },
+        {
+          "name": "feature_quality_id",
+          "type": "int32"
+        },
+        {
+          "name": "task_id",
+          "type": "int32"
+        },
+        {
+          "name": "create_date_pfi",
+          "type": "datetime"
+        },
+        {
+          "name": "superceded_pfi",
+          "type": "int32"
+        },
+        {
+          "name": "create_date_ufi",
+          "type": "datetime"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Roads: Victoria (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 48709,
+      "file:checksum": "1220a4ad34eee2448c865bce7fcf89162f179dafd3c26b874f83ce6cf971c3cf4bda"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads: Victoria (vector tiles, layers roads_major, roads)",
+      "roles": ["visual"],
+      "file:size": 198334043,
+      "file:checksum": "1220e7c79b1a309fb149ed9a5291dc70eaa4851f67927fbae8e9e2f00e72e61c5b4b"
+    }
+  },
+  "collection": "roads"
+}

@@ -1,0 +1,497 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "roads",
+  "title": "Roads",
+  "description": "Road networks from every state and territory that publishes one openly (the NT Government's own roads only), one GeoParquet per state with the custodian's own fields, GDA2020. 4,191,041 segments in 8 files (ACT, NSW, NT, QLD, SA, TAS, VIC, WA): one item per state file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns, with a common road class from the `class_crosswalk` asset. Licences: CC BY 4.0 Australian Capital Territory; CC BY 4.0 State of NSW (Spatial Services); CC BY (version not stated) Northern Territory Government (Logistics and Infrastructure); CC BY 4.0 State of Queensland; CC BY 4.0 Government of South Australia (DIT); CC BY 3.0 AU (Land Tasmania); CC BY 4.0 State of Victoria (DTP); CC BY 4.0 Main Roads Western Australia; attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "roads",
+    "segments",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "NT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "other",
+  "providers": [
+    {
+      "name": "Australian Capital Territory",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ROAD_CENTRELINES/FeatureServer/0",
+      "description": "Custodian of the ACT data (CC BY 4.0 Australian Capital Territory)."
+    },
+    {
+      "name": "State of New South Wales (Spatial Services, Department of Customer Service)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme_multiCRS/FeatureServer/5",
+      "description": "Custodian of the NSW data (CC BY 4.0 State of NSW (Spatial Services))."
+    },
+    {
+      "name": "Northern Territory Government (Department of Logistics and Infrastructure)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://nt.gov.au/__data/assets/file/0006/164958/nt-government-controlled-road-maps.zip",
+      "description": "Custodian of the NT data (CC BY (version not stated) Northern Territory Government (Logistics and Infrastructure))."
+    },
+    {
+      "name": "State of Queensland",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Transportation/RoadsAndTracks/MapServer/10",
+      "description": "Custodian of the QLD data (CC BY 4.0 State of Queensland)."
+    },
+    {
+      "name": "Government of South Australia (Department for Infrastructure and Transport)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.dptiapps.com.au/dataportal/Roads_geojson.zip",
+      "description": "Custodian of the SA data (CC BY 4.0 Government of South Australia (DIT))."
+    },
+    {
+      "name": "State of Tasmania (Land Tasmania, theLIST)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.source.coop/mdsumner/thelist-opendata/geoparquet/list_transport_segments/statewide/list_transport_segments_statewide.parquet",
+      "description": "Custodian of the TAS data (CC BY 3.0 AU (Land Tasmania))."
+    },
+    {
+      "name": "State of Victoria (Department of Transport and Planning)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://opendata.maps.vic.gov.au/geoserver/wfs",
+      "description": "Custodian of the VIC data (CC BY 4.0 State of Victoria (DTP))."
+    },
+    {
+      "name": "Main Roads Western Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/17",
+      "description": "Custodian of the WA data (CC BY 4.0 Main Roads Western Australia)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          96.818338,
+          -43.657117,
+          159.097911,
+          -9.229505
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-30T07:57:11Z",
+          "2026-11-30T10:26:44Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-11-30T10:26:44Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Roads documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.nt.gov.au/dataset/nt-government-controlled-roads",
+      "type": "text/html",
+      "title": "Creative Commons Attribution (no version stated; NT catalogue entry)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/3.0/au/",
+      "type": "text/html",
+      "title": "CC BY 3.0 AU"
+    },
+    {
+      "rel": "via",
+      "href": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ROAD_CENTRELINES/FeatureServer/0",
+      "type": "text/html",
+      "title": "Source, ACT: Australian Capital Territory"
+    },
+    {
+      "rel": "via",
+      "href": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme_multiCRS/FeatureServer/5",
+      "type": "text/html",
+      "title": "Source, NSW: State of New South Wales (Spatial Services, Department of Customer Service)"
+    },
+    {
+      "rel": "via",
+      "href": "https://nt.gov.au/__data/assets/file/0006/164958/nt-government-controlled-road-maps.zip",
+      "type": "text/html",
+      "title": "Source, NT: Northern Territory Government (Department of Logistics and Infrastructure)"
+    },
+    {
+      "rel": "via",
+      "href": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Transportation/RoadsAndTracks/MapServer/10",
+      "type": "text/html",
+      "title": "Source, QLD: State of Queensland"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dptiapps.com.au/dataportal/Roads_geojson.zip",
+      "type": "text/html",
+      "title": "Source, SA: Government of South Australia (Department for Infrastructure and Transport)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/mdsumner/thelist-opendata/geoparquet/list_transport_segments/statewide/list_transport_segments_statewide.parquet",
+      "type": "text/html",
+      "title": "Source, TAS: State of Tasmania (Land Tasmania, theLIST)"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata.maps.vic.gov.au/geoserver/wfs",
+      "type": "text/html",
+      "title": "Source, VIC: State of Victoria (Department of Transport and Planning)"
+    },
+    {
+      "rel": "via",
+      "href": "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/17",
+      "type": "text/html",
+      "title": "Source, WA: Main Roads Western Australia"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=roads",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-act/roads-act.json",
+      "type": "application/geo+json",
+      "title": "Roads: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-nsw/roads-nsw.json",
+      "type": "application/geo+json",
+      "title": "Roads: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-nt/roads-nt.json",
+      "type": "application/geo+json",
+      "title": "Roads: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-qld/roads-qld.json",
+      "type": "application/geo+json",
+      "title": "Roads: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-sa/roads-sa.json",
+      "type": "application/geo+json",
+      "title": "Roads: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-tas/roads-tas.json",
+      "type": "application/geo+json",
+      "title": "Roads: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-vic/roads-vic.json",
+      "type": "application/geo+json",
+      "title": "Roads: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./roads-wa/roads-wa.json",
+      "type": "application/geo+json",
+      "title": "Roads: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads ACT (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads NSW (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads NT (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads QLD (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads SA (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads TAS (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads VIC (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads WA (vector tiles)",
+      "pmtiles:layers": [
+        "roads_major",
+        "roads"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/roads/roads_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (roads_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 3585,
+      "file:checksum": "1220343ce820b20c2738383f2e73126ee1578a9fb21b7936b82c3b0e629acb0b195b"
+    },
+    "class_crosswalk": {
+      "href": "https://data.source.coop/mdsumner/banksia/roads/roads_class.csv",
+      "type": "text/csv",
+      "title": "Road class crosswalk: each state's class to banksia's common class",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 3435,
+      "file:checksum": "122015d984559abdac89d5f1b44109300b2990cc99d4cad376ddaf04ee3f8cdda8e4"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Roads (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 46426,
+      "file:checksum": "1220cc6fcde96b2232ec399cd76b65ee89bfd97cfd2ed5c62efa435f34cc22008964"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads ACT (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4916126,
+      "file:checksum": "1220f894ae6dedc2c946d2fdc9ba0cb20b32457b562bcaf53cbe73c88c4e4b501291"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads NSW (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 255924366,
+      "file:checksum": "1220f072b6461b99f0915d9e134b9918a5e1e84c0cbb5d298a777c732a1cf0fa1f20"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads NT (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5636652,
+      "file:checksum": "122030bb7b19e0010a19f401606fec5bc37afdfd2f31c2c186a143ab51f5daa1c915"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads QLD (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 111498891,
+      "file:checksum": "122049aa85af1bb16fa83eb1dbe38cf73f4a44958736a09d5b7a4e83aa12622e88fc"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads SA (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 90397516,
+      "file:checksum": "1220be728df7e60bd7168a1f7a427d025edf07cb7c11eb0c7213d4013f291a5d0bab"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads TAS (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 45551091,
+      "file:checksum": "1220decbec4ef6254248d2bf1fd4613bb35552b52d5c0f234651e9f2287559d503b4"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads VIC (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 198334043,
+      "file:checksum": "1220e7c79b1a309fb149ed9a5291dc70eaa4851f67927fbae8e9e2f00e72e61c5b4b"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Roads WA (vector tiles, layers roads_major, roads)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 46641071,
+      "file:checksum": "1220ec9d3a2a0ff5e3671191314ce6af76f27e4d0d11e27b16aba2e764df9b81ecfd"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Roads by class",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 30280,
+      "file:checksum": "122040b3c0a217f3b4c3469196926de7ba4f6c02c287f0ed479ba026aec5e6d8c376"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 36095,
+      "file:checksum": "12205d612ba9d556769b085b170b69498b5c48c34a21abbe057c2ac2e2f652d6a4ea"
+    }
+  }
+}

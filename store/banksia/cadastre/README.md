@@ -127,6 +127,18 @@ Set `AWS_NO_SIGN_REQUEST=YES` for anonymous S3 access with GDAL.
 - There is no object versioning here: a refresh overwrites in place. The
   harvest date of every file is in `manifest/harvest.csv`.
 
+## Maps and catalogue
+
+- Map tiles: `pmtiles/cadastre/state=<STATE>/<id>.pmtiles` at the top of the store,
+  one per state file, with the core view's columns: layers `parcels` from zoom 12.
+  At zoom 12 parcels smaller than about 5 m (stacked strata lots, mostly) drop
+  out of the tiles; from zoom 13 they are complete.
+  The STAC collection's style (`stac/cadastre/styles/default.json`) draws every
+  state's tiles at once.
+- STAC: `stac/cadastre/collection.json`, one item per state file with its columns,
+  row count, size and sha256.
+- Listing with examples for every file: https://mdsumner.github.io/banksia/?d=cadastre
+
 ## Licences and attribution
 
 Attribute the custodian of each state you use:

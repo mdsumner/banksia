@@ -1,0 +1,350 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "cadastre",
+  "title": "Land parcels",
+  "description": "Cadastral land parcels from every state and territory that publishes them openly, one GeoParquet per state with the custodian's own fields, GDA2020. 12,001,379 parcels in 5 files (ACT, NSW, QLD, TAS, VIC): one item per state file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Australian Capital Territory; CC BY 4.0 State of NSW (Spatial Services); CC BY 4.0 State of Queensland; CC BY 3.0 AU (Land Tasmania); CC BY 4.0 State of Victoria (DTP); attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "cadastre",
+    "parcels",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "QLD",
+    "TAS",
+    "VIC"
+  ],
+  "license": "other",
+  "providers": [
+    {
+      "name": "Australian Capital Territory",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_BLOCK_5_view/FeatureServer/0",
+      "description": "Custodian of the ACT data (CC BY 4.0 Australian Capital Territory)."
+    },
+    {
+      "name": "State of New South Wales (Spatial Services, Department of Customer Service)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme_multiCRS/FeatureServer/8",
+      "description": "Custodian of the NSW data (CC BY 4.0 State of NSW (Spatial Services))."
+    },
+    {
+      "name": "State of Queensland",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/MapServer/115",
+      "description": "Custodian of the QLD data (CC BY 4.0 State of Queensland)."
+    },
+    {
+      "name": "State of Tasmania (Land Tasmania, theLIST)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.source.coop/mdsumner/thelist-opendata/geoparquet/list_parcels/statewide/list_parcels_statewide.parquet",
+      "description": "Custodian of the TAS data (CC BY 3.0 AU (Land Tasmania))."
+    },
+    {
+      "name": "State of Victoria (Department of Transport and Planning)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://opendata.maps.vic.gov.au/geoserver/wfs",
+      "description": "Custodian of the VIC data (CC BY 4.0 State of Victoria (DTP))."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          137.502684,
+          -43.86114,
+          159.084572,
+          -8.475047
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-30T05:52:06Z",
+          "2026-11-30T07:52:51Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-11-30T07:52:51Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Land parcels documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/3.0/au/",
+      "type": "text/html",
+      "title": "CC BY 3.0 AU"
+    },
+    {
+      "rel": "via",
+      "href": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_BLOCK_5_view/FeatureServer/0",
+      "type": "text/html",
+      "title": "Source, ACT: Australian Capital Territory"
+    },
+    {
+      "rel": "via",
+      "href": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme_multiCRS/FeatureServer/8",
+      "type": "text/html",
+      "title": "Source, NSW: State of New South Wales (Spatial Services, Department of Customer Service)"
+    },
+    {
+      "rel": "via",
+      "href": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/MapServer/115",
+      "type": "text/html",
+      "title": "Source, QLD: State of Queensland"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/mdsumner/thelist-opendata/geoparquet/list_parcels/statewide/list_parcels_statewide.parquet",
+      "type": "text/html",
+      "title": "Source, TAS: State of Tasmania (Land Tasmania, theLIST)"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata.maps.vic.gov.au/geoserver/wfs",
+      "type": "text/html",
+      "title": "Source, VIC: State of Victoria (Department of Transport and Planning)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=cadastre",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./cadastre-act/cadastre-act.json",
+      "type": "application/geo+json",
+      "title": "Land parcels: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./cadastre-nsw/cadastre-nsw.json",
+      "type": "application/geo+json",
+      "title": "Land parcels: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./cadastre-qld/cadastre-qld.json",
+      "type": "application/geo+json",
+      "title": "Land parcels: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./cadastre-tas/cadastre-tas.json",
+      "type": "application/geo+json",
+      "title": "Land parcels: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./cadastre-vic/cadastre-vic.json",
+      "type": "application/geo+json",
+      "title": "Land parcels: Victoria"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels ACT (vector tiles)",
+      "pmtiles:layers": [
+        "parcels"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels NSW (vector tiles)",
+      "pmtiles:layers": [
+        "parcels"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels QLD (vector tiles)",
+      "pmtiles:layers": [
+        "parcels"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels TAS (vector tiles)",
+      "pmtiles:layers": [
+        "parcels"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels VIC (vector tiles)",
+      "pmtiles:layers": [
+        "parcels"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/cadastre/core_schema.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (core_schema.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 3573,
+      "file:checksum": "1220c6afa93de4ac7dde5722ac9c2fc9d353040efc672132a17b50c20ca6b41e6f60"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Land parcels (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 32594,
+      "file:checksum": "12200f4d3cd96905f81ffd345988d9712a1335d13e82d44f5eb575a2af314213d12c"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=ACT/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels ACT (vector tiles, layers parcels)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 16650668,
+      "file:checksum": "122046081a904e1eb4ce9e3b0f0a2d10cd12c26f266965aa3f29b06a3dbdb595a71d"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels NSW (vector tiles, layers parcels)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 672356541,
+      "file:checksum": "1220059d8f5ca744184d31de55803947a52dd8ecd06d8a1fe9406e3da982f91a7481"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels QLD (vector tiles, layers parcels)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 685738185,
+      "file:checksum": "12206307dc2990fc3ea976b51ce9a4ca375021ba52e705ace56ec93d4699b4e6994c"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=TAS/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels TAS (vector tiles, layers parcels)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 118377532,
+      "file:checksum": "1220589fd98eafe8ca989171a619d3690035b86f9193843d1bf50b11541a407bb122"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=VIC/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels VIC (vector tiles, layers parcels)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 589510906,
+      "file:checksum": "1220b1c9d134383bac6102597066c6ba9c58ddb5876a7ad0ef171b62d5b964dd065c"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Land parcels by state",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 7094,
+      "file:checksum": "1220f5f0f7ffc97f61e7f87de65553ab0643c385dfc1b18a758f0f3caff69fd5604b"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 32861,
+      "file:checksum": "122032c00666e8ba3636fa254fcb860b5c16195937eba75b37d594f8734de4f4649a"
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "cadastre/ACT": {
+    "path": "pmtiles/cadastre/state=ACT/act.pmtiles",
+    "dataset": "cadastre",
+    "state": "ACT",
+    "layers": [
+      "parcels"
+    ],
+    "zooms": {
+      "parcels": [
+        12,
+        15
+      ]
+    },
+    "fields": [
+      "state",
+      "parcel_id",
+      "lotplan"
+    ],
+    "bytes": 16650668,
+    "sha256": "46081a904e1eb4ce9e3b0f0a2d10cd12c26f266965aa3f29b06a3dbdb595a71d",
+    "source": "cadastre/state=ACT/act.parquet",
+    "source_sha256": "9291350e5bc15f89a0ae4b4f019513f08476856970f66770b6adb2557de02d45",
+    "tiles_md5": "5379f5738fa89faaefca3eb2722fe383",
+    "built": "2026-11-30T16:53:33Z"
+  },
+  "cadastre/NSW": {
+    "path": "pmtiles/cadastre/state=NSW/nsw.pmtiles",
+    "dataset": "cadastre",
+    "state": "NSW",
+    "layers": ["parcels"],
+    "zooms": {
+      "parcels": [12, 15]
+    },
+    "fields": ["state", "parcel_id", "lotplan"],
+    "bytes": 672356541,
+    "sha256": "059d8f5ca744184d31de55803947a52dd8ecd06d8a1fe9406e3da982f91a7481",
+    "source": "cadastre/state=NSW/nsw.parquet",
+    "source_sha256": "fd9323040891a83b23bf4d990401c87d8f86e043459e2b6fc3ee235722f0bf84",
+    "tiles_md5": "5379f5738fa89faaefca3eb2722fe383",
+    "built": "2026-11-30T17:24:17Z"
+  },
+  "cadastre/QLD": {
+    "path": "pmtiles/cadastre/state=QLD/qld.pmtiles",
+    "dataset": "cadastre",
+    "state": "QLD",
+    "layers": ["parcels"],
+    "zooms": {
+      "parcels": [12, 15]
+    },
+    "fields": ["state", "parcel_id", "lotplan"],
+    "bytes": 685738185,
+    "sha256": "6307dc2990fc3ea976b51ce9a4ca375021ba52e705ace56ec93d4699b4e6994c",
+    "source": "cadastre/state=QLD/qld.parquet",
+    "source_sha256": "9529d8c44e3f8b83b6c4e949dae0c878f604ec4fa5d68b763d8916b7f0a1f1f9",
+    "tiles_md5": "5379f5738fa89faaefca3eb2722fe383",
+    "built": "2026-11-30T17:31:33Z"
+  },
+  "cadastre/TAS": {
+    "path": "pmtiles/cadastre/state=TAS/tas.pmtiles",
+    "dataset": "cadastre",
+    "state": "TAS",
+    "layers": ["parcels"],
+    "zooms": {
+      "parcels": [12, 15]
+    },
+    "fields": ["state", "parcel_id", "lotplan"],
+    "bytes": 118377532,
+    "sha256": "589fd98eafe8ca989171a619d3690035b86f9193843d1bf50b11541a407bb122",
+    "source": "cadastre/state=TAS/tas.parquet",
+    "source_sha256": "c21a724694e5a596d86ba04b0963845ecb9bc431ac31af28fbfcc226881079d1",
+    "tiles_md5": "5379f5738fa89faaefca3eb2722fe383",
+    "built": "2026-11-30T16:58:38Z"
+  },
+  "cadastre/VIC": {
+    "path": "pmtiles/cadastre/state=VIC/vic.pmtiles",
+    "dataset": "cadastre",
+    "state": "VIC",
+    "layers": ["parcels"],
+    "zooms": {
+      "parcels": [12, 15]
+    },
+    "fields": ["state", "parcel_id", "lotplan"],
+    "bytes": 589510906,
+    "sha256": "b1c9d134383bac6102597066c6ba9c58ddb5876a7ad0ef171b62d5b964dd065c",
+    "source": "cadastre/state=VIC/vic.parquet",
+    "source_sha256": "ac5d3fa59863123085deb8c19c73d5afdecf60d23632803010a061cb8c6bdb4f",
+    "tiles_md5": "5379f5738fa89faaefca3eb2722fe383",
+    "built": "2026-11-30T17:27:44Z"
+  },
+  "roads/ACT": {
+    "path": "pmtiles/roads/state=ACT/act.pmtiles",
+    "dataset": "roads",
+    "state": "ACT",
+    "layers": ["roads_major", "roads"],
+    "zooms": {
+      "roads_major": [5, 9],
+      "roads": [10, 14]
+    },
+    "fields": ["state", "segment_id", "name", "class", "class_native"],
+    "bytes": 4916126,
+    "sha256": "f894ae6dedc2c946d2fdc9ba0cb20b32457b562bcaf53cbe73c88c4e4b501291",
+    "source": "roads/state=ACT/act.parquet",
+    "source_sha256": "477099fc82ed7709d2a627e6a3dc610c30e7a8bc44ab00d49c43cf814ab9828b",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T16:54:20Z"
+  },
+  "roads/NSW": {
+    "path": "pmtiles/roads/state=NSW/nsw.pmtiles",
+    "dataset": "roads",
+    "state": "NSW",
+    "layers": ["roads_major", "roads"],
+    "zooms": {
+      "roads_major": [5, 9],
+      "roads": [10, 14]
+    },
+    "fields": ["state", "segment_id", "name", "class", "class_native"],
+    "bytes": 255924366,
+    "sha256": "f072b6461b99f0915d9e134b9918a5e1e84c0cbb5d298a777c732a1cf0fa1f20",
+    "source": "roads/state=NSW/nsw.parquet",
+    "source_sha256": "b992fcd64ede1becf67fa310babe5a0ba0af06f2b21c93a7dea15a5aa8251ef4",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T17:08:30Z"
+  },
+  "roads/NT": {
+    "path": "pmtiles/roads/state=NT/nt.pmtiles",
+    "dataset": "roads",
+    "state": "NT",
+    "layers": [
+      "roads_major",
+      "roads"
+    ],
+    "zooms": {
+      "roads_major": [
+        5,
+        9
+      ],
+      "roads": [
+        10,
+        14
+      ]
+    },
+    "fields": [
+      "state",
+      "segment_id",
+      "name",
+      "class",
+      "class_native"
+    ],
+    "bytes": 5636652,
+    "sha256": "30bb7b19e0010a19f401606fec5bc37afdfd2f31c2c186a143ab51f5daa1c915",
+    "source": "roads/state=NT/nt.parquet",
+    "source_sha256": "69235a65b7d8b1fde6cfc8d81691852e2fc70a1831e23df0870702f85d6e02b0",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T16:52:55Z"
+  },
+  "roads/QLD": {
+    "path": "pmtiles/roads/state=QLD/qld.pmtiles",
+    "dataset": "roads",
+    "state": "QLD",
+    "layers": ["roads_major", "roads"],
+    "zooms": {
+      "roads_major": [5, 9],
+      "roads": [10, 14]
+    },
+    "fields": ["state", "segment_id", "name", "class", "class_native"],
+    "bytes": 111498891,
+    "sha256": "49aa85af1bb16fa83eb1dbe38cf73f4a44958736a09d5b7a4e83aa12622e88fc",
+    "source": "roads/state=QLD/qld.parquet",
+    "source_sha256": "74ac3e3aa8a383a7724043e01550c8f490d7293d2dd40a1667672f94b25e69c3",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T17:00:40Z"
+  },
+  "roads/SA": {
+    "path": "pmtiles/roads/state=SA/sa.pmtiles",
+    "dataset": "roads",
+    "state": "SA",
+    "layers": ["roads_major", "roads"],
+    "zooms": {
+      "roads_major": [5, 9],
+      "roads": [10, 14]
+    },
+    "fields": ["state", "segment_id", "name", "class", "class_native"],
+    "bytes": 90397516,
+    "sha256": "be728df7e60bd7168a1f7a427d025edf07cb7c11eb0c7213d4013f291a5d0bab",
+    "source": "roads/state=SA/sa.parquet",
+    "source_sha256": "9aa7c4d1d429834b9d8c1ca22273c49ee1d3985b063897eac344a0097c3ab5e2",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T16:59:22Z"
+  },
+  "roads/TAS": {
+    "path": "pmtiles/roads/state=TAS/tas.pmtiles",
+    "dataset": "roads",
+    "state": "TAS",
+    "layers": ["roads_major", "roads"],
+    "zooms": {
+      "roads_major": [5, 9],
+      "roads": [10, 14]
+    },
+    "fields": ["state", "segment_id", "name", "class", "class_native"],
+    "bytes": 45551091,
+    "sha256": "decbec4ef6254248d2bf1fd4613bb35552b52d5c0f234651e9f2287559d503b4",
+    "source": "roads/state=TAS/tas.parquet",
+    "source_sha256": "6f427edf5e9ab72d03e976b88628dce452f93b377265c8142fbb7e37c8807f4b",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T16:57:05Z"
+  },
+  "roads/VIC": {
+    "path": "pmtiles/roads/state=VIC/vic.pmtiles",
+    "dataset": "roads",
+    "state": "VIC",
+    "layers": ["roads_major", "roads"],
+    "zooms": {
+      "roads_major": [5, 9],
+      "roads": [10, 14]
+    },
+    "fields": ["state", "segment_id", "name", "class", "class_native"],
+    "bytes": 198334043,
+    "sha256": "e7c79b1a309fb149ed9a5291dc70eaa4851f67927fbae8e9e2f00e72e61c5b4b",
+    "source": "roads/state=VIC/vic.parquet",
+    "source_sha256": "581e7a1bae8d20fb869d08bda70d663afef34db2c7b5b708e80ff99101e882cd",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T17:06:59Z"
+  },
+  "roads/WA": {
+    "path": "pmtiles/roads/state=WA/wa.pmtiles",
+    "dataset": "roads",
+    "state": "WA",
+    "layers": ["roads_major", "roads"],
+    "zooms": {
+      "roads_major": [5, 9],
+      "roads": [10, 14]
+    },
+    "fields": ["state", "segment_id", "name", "class", "class_native"],
+    "bytes": 46641071,
+    "sha256": "ec9d3a2a0ff5e3671191314ce6af76f27e4d0d11e27b16aba2e764df9b81ecfd",
+    "source": "roads/state=WA/wa.parquet",
+    "source_sha256": "6713a738c326ec69f62b02baf44eb3dc4a608ff599b7db7f5dced7c9822ee605",
+    "tiles_md5": "d8d39c35effca26303894d11c561ba83",
+    "built": "2026-11-30T16:56:26Z"
+  }
+}

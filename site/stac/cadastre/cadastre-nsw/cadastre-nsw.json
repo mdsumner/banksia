@@ -1,0 +1,231 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "cadastre-nsw",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [140.99932, -37.440724],
+        [159.084572, -37.440724],
+        [159.084572, -28.157008],
+        [140.99932, -28.157008],
+        [140.99932, -37.440724]
+      ]
+    ]
+  },
+  "bbox": [140.99932, -37.440724, 159.084572, -28.157008],
+  "properties": {
+    "title": "Land parcels: New South Wales",
+    "description": "Land parcels: New South Wales: 3,358,006 parcels, harvested 2026-11-30 from https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme_multiCRS/FeatureServer/8 (matching, the service's own count; no repeated `objectid`). Custodian's own fields; GDA2020 geographic (EPSG:7844), stored by the custodian in EPSG:4283; its service's EPSG:7844 output was checked against EPSG:8447. Licence: CC BY 4.0 State of NSW (Spatial Services).",
+    "datetime": "2026-11-30T07:52:51Z",
+    "updated": "2026-11-30T07:52:51Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Land parcels"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme_multiCRS/FeatureServer/8",
+      "type": "text/html",
+      "title": "Source: State of New South Wales (Spatial Services, Department of Customer Service) (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#cadastre%2Fstate%3DNSW%2Fnsw.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: New South Wales (vector tiles)",
+      "pmtiles:layers": ["parcels"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/cadastre/state=NSW/nsw.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "nsw.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 817335152,
+      "file:checksum": "1220fd9323040891a83b23bf4d990401c87d8f86e043459e2b6fc3ee235722f0bf84",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [140.99932, -37.440724, 159.084572, -28.157008],
+      "table:row_count": 3358006,
+      "table:columns": [
+        {
+          "name": "cadid",
+          "type": "int32"
+        },
+        {
+          "name": "createdate",
+          "type": "datetime"
+        },
+        {
+          "name": "modifieddate",
+          "type": "datetime"
+        },
+        {
+          "name": "controllingauthorityoid",
+          "type": "int32"
+        },
+        {
+          "name": "planoid",
+          "type": "int32"
+        },
+        {
+          "name": "plannumber",
+          "type": "int32"
+        },
+        {
+          "name": "planlabel",
+          "type": "string"
+        },
+        {
+          "name": "itstitlestatus",
+          "type": "int16"
+        },
+        {
+          "name": "itslotid",
+          "type": "int32"
+        },
+        {
+          "name": "stratumlevel",
+          "type": "int16"
+        },
+        {
+          "name": "hasstratum",
+          "type": "int16"
+        },
+        {
+          "name": "classsubtype",
+          "type": "int32"
+        },
+        {
+          "name": "lotnumber",
+          "type": "string"
+        },
+        {
+          "name": "sectionnumber",
+          "type": "string"
+        },
+        {
+          "name": "planlotarea",
+          "type": "double"
+        },
+        {
+          "name": "planlotareaunits",
+          "type": "string"
+        },
+        {
+          "name": "startdate",
+          "type": "datetime"
+        },
+        {
+          "name": "enddate",
+          "type": "datetime"
+        },
+        {
+          "name": "lastupdate",
+          "type": "datetime"
+        },
+        {
+          "name": "msoid",
+          "type": "int32"
+        },
+        {
+          "name": "centroidid",
+          "type": "int32"
+        },
+        {
+          "name": "shapeuuid",
+          "type": "string"
+        },
+        {
+          "name": "changetype",
+          "type": "string"
+        },
+        {
+          "name": "processstate",
+          "type": "string"
+        },
+        {
+          "name": "urbanity",
+          "type": "string"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "double"
+        },
+        {
+          "name": "Shape__Area",
+          "type": "double"
+        },
+        {
+          "name": "OBJECTID",
+          "type": "int32"
+        },
+        {
+          "name": "lotidstring",
+          "type": "string"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Land parcels: New South Wales (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 32697,
+      "file:checksum": "122054ed645acf55e7076c4ffeb9e1755a0d374fe2b332d53edb0c35fbe2b11768b3"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=NSW/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Land parcels: New South Wales (vector tiles, layers parcels)",
+      "roles": ["visual"],
+      "file:size": 672356541,
+      "file:checksum": "1220059d8f5ca744184d31de55803947a52dd8ecd06d8a1fe9406e3da982f91a7481"
+    }
+  },
+  "collection": "cadastre"
+}

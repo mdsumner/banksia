@@ -1,0 +1,148 @@
+# Monthly refresh of banksia on Source Cooperative.
+#
+#   harvest (one job per dataset, in parallel) -> sync each dataset to the store
+#     -> merge the harvest logs -> checksums, catalogue, thumbnails, PMTiles
+#     -> tiles to the store -> STAC, validated -> catalogue to the store -> verify
+#     -> PR with the updated manifest, site and catalogue
+#
+# A full harvest takes about 3.5 hours in sequence (NSW parcels alone about 2,
+# at 100 features a request), so the datasets run as parallel jobs. Each starts
+# from an empty harvest log and hands its rows to the last job, which appends
+# them to the store's log: two jobs never write the log at once.
+#
+# NT roads are not harvested here: the file sits behind a browser check and is
+# downloaded by hand (see docs/roads.md). The NT file in the store stays as is.
+#
+# Credentials: a Source Cooperative key with write access to mdsumner/banksia,
+# as repository secrets. Unsolved, as for thelist-opendata: Source Cooperative
+# keys issued to a person last about an hour, shorter than a harvest, so until
+# a long-lived key is available this runs by hand (workflow_dispatch) with
+# fresh secrets, or not at all.
+#   SOURCE_COOP_ACCESS_KEY_ID
+#   SOURCE_COOP_SECRET_ACCESS_KEY
+#   SOURCE_COOP_SESSION_TOKEN   (leave unset if the key is long-lived)
+
+name: refresh
+
+on:
+  schedule:
+    - cron: "41 2 2 * *"   # 02:41 UTC on the 2nd of each month (thelist-opendata refreshes on the 1st; TAS reads it)
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Regex on <dataset>/<id> to restrict the harvest (blank = every open source but NT)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+env:
+  PUBLIC: https://data.source.coop/mdsumner/banksia
+  PROFILE: ""                       # the Makefile then uses the AWS_* environment
+  ENDPOINT: https://data.source.coop
+  AWS_DEFAULT_REGION: us-west-2
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    container: ghcr.io/hypertidy/gdal-r-python-extras:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dataset: cadastre
+            id: "^cadastre/"
+          - dataset: roads
+            id: "^roads/(vic|nsw|qld|sa|wa|tas|act)$"
+    env:
+      ID: ${{ github.event.inputs.only || matrix.id }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.SOURCE_COOP_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SOURCE_COOP_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.SOURCE_COOP_SESSION_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          gdal --version
+          pip install --quiet awscli
+          Rscript -e 'for (p in c("jsonlite", "duckdb", "DBI")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")'
+
+      - name: Harvest
+        run: |
+          rm -f manifest/harvest.csv            # this job's rows only; merged into the store's log later
+          if echo "$ID" | grep -q "${{ matrix.dataset }}"; then Rscript R/harvest.R; fi
+
+      - name: Sync this dataset to the store
+        run: |
+          if [ -d "out/${{ matrix.dataset }}" ]; then
+            aws --endpoint-url "$ENDPOINT" s3 sync --only-show-errors "out/${{ matrix.dataset }}/" "s3://mdsumner/banksia/${{ matrix.dataset }}/"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ matrix.dataset }}
+          path: manifest/harvest.csv
+          if-no-files-found: ignore
+
+  derived:
+    needs: harvest
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    container: ghcr.io/hypertidy/gdal-r-python-extras:latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.SOURCE_COOP_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SOURCE_COOP_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.SOURCE_COOP_SESSION_TOKEN }}
+      CORES: "4"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          pip install --quiet awscli portolan-cli
+          Rscript -e 'for (p in c("jsonlite", "duckdb", "DBI", "gdalraster", "geos", "wk", "PROJ")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")'
+          Rscript -e 'install.packages("controlledburn", repos = c("https://hypertidy.r-universe.dev", "https://cloud.r-project.org"))'
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: log-*
+          path: logs
+
+      - name: Merge the harvest logs into the store's
+        run: |
+          curl -fsSL -o manifest/harvest.csv "$PUBLIC/manifest/harvest.csv"
+          for f in logs/*/harvest.csv; do [ -f "$f" ] && tail -n +2 "$f" >> manifest/harvest.csv; done
+          aws --endpoint-url "$ENDPOINT" s3 cp --only-show-errors manifest/harvest.csv s3://mdsumner/banksia/manifest/harvest.csv
+
+      - name: Checksums, catalogue, thumbnails and tiles (only what changed is redone)
+        run: make checksums catalog thumbnails pmtiles
+
+      - name: Tiles to the store, then the STAC catalogue that links them
+        run: |
+          if [ -d out/pmtiles ]; then aws --endpoint-url "$ENDPOINT" s3 sync --only-show-errors --exclude '*.tmp.mbtiles' out/pmtiles/ s3://mdsumner/banksia/pmtiles/; fi
+          make checksums stac check publish-stac
+
+      - name: Open a PR with the updated manifest, site and catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- manifest site; then echo "nothing changed"; exit 0; fi
+          b="refresh/$(date -u +%Y-%m-%d)"
+          git checkout -b "$b"
+          git add manifest site stac-thumbs stac-styles
+          git commit -m "Refresh $(date -u +%Y-%m-%d)"
+          git push -u origin "$b"
+          gh pr create --title "Refresh $(date -u +%Y-%m-%d)" \
+            --body "Automated monthly refresh. Data, tiles and the STAC catalogue are already in the store; merging updates the listing site and its catalogue copy."

@@ -22,6 +22,16 @@ lists them and the attribution they ask for.
     manifest/harvest.csv     one row per harvest of every source: when, from which
                              service, the service's own count, rows written,
                              distinct keys, CRS handling, file size
+    pmtiles/<dataset>/state=<STATE>/<id>.pmtiles
+                             map tiles of each state file (the core view's columns),
+                             for MapLibre and the Portolan Browser
+    stac/catalog.json        a STAC catalogue (Portolan profile): one collection per
+                             dataset, one item per state file, with sizes, checksums,
+                             columns, thumbnails and map styles;
+                             stac/collections.parquet lists every asset in one table
+
+A listing with copy-ready examples for every file: https://mdsumner.github.io/banksia/.
+On a map: https://browser.portolan-sdi.org/#/external/data.source.coop/mdsumner/banksia/stac/catalog.json
 
 ## Conventions
 

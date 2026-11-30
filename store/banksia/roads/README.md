@@ -101,6 +101,16 @@ GDAL, R and Python read these files the same way as the cadastre's; see
 - Paging was by key (object id, or `pfi` for VIC), never by offset. SA, TAS
   and NT were read from files in one pass.
 
+## Maps and catalogue
+
+- Map tiles: `pmtiles/roads/state=<STATE>/<id>.pmtiles` at the top of the store,
+  one per state file, with the core view's columns: layers `roads_major` (motorway, highway, arterial) from zoom 5 and `roads` (every segment) from zoom 10.
+  The STAC collection's style (`stac/roads/styles/default.json`) draws every
+  state's tiles at once.
+- STAC: `stac/roads/collection.json`, one item per state file with its columns,
+  row count, size and sha256.
+- Listing with examples for every file: https://mdsumner.github.io/banksia/?d=roads
+
 ## Licences and attribution
 
 - VIC: © State of Victoria (Department of Transport and Planning), CC BY 4.0

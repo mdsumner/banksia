@@ -14,19 +14,23 @@
 # downloaded by hand (see docs/roads.md). The NT file in the store stays as is.
 #
 # Credentials: a Source Cooperative key with write access to mdsumner/banksia,
-# as repository secrets. Unsolved, as for thelist-opendata: Source Cooperative
-# keys issued to a person last about an hour, shorter than a harvest, so until
-# a long-lived key is available this runs by hand (workflow_dispatch) with
-# fresh secrets, or not at all.
+# as repository secrets and one variable:
 #   SOURCE_COOP_ACCESS_KEY_ID
 #   SOURCE_COOP_SECRET_ACCESS_KEY
-#   SOURCE_COOP_SESSION_TOKEN   (leave unset if the key is long-lived)
+#   SOURCE_COOP_SESSION_TOKEN     (leave unset if the key is long-lived)
+#   vars.SOURCE_COOP_KEY_EXPIRES  (ISO 8601; unset skips the time-left check)
+# Keys from the Source Cooperative CLI last 12 hours: enough for a run (an
+# estimated 5 hours, at most 10 by the jobs' timeouts) but not from one month to
+# the next. So a refresh starts from a machine logged in with the CLI:
+# `make dispatch` mints a fresh key, sets the secrets and the variable, and
+# starts this workflow, whose first job checks the key before any harvest.
+# There is no schedule until a longer-lived credential (an IAM role) exists;
+# then add, under `on:`,
+#   schedule: [{cron: "41 2 2 * *"}]   # the 2nd; thelist-opendata runs on the 1st and TAS reads it
 
 name: refresh
 
 on:
-  schedule:
-    - cron: "41 2 2 * *"   # 02:41 UTC on the 2nd of each month (thelist-opendata refreshes on the 1st; TAS reads it)
   workflow_dispatch:
     inputs:
       only:
@@ -49,7 +53,27 @@ env:
   AWS_DEFAULT_REGION: us-west-2
 
 jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.SOURCE_COOP_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SOURCE_COOP_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.SOURCE_COOP_SESSION_TOKEN }}
+      EXPIRES: ${{ vars.SOURCE_COOP_KEY_EXPIRES }}
+    steps:
+      - name: The key opens the store and outlasts a run (a 10-hour ceiling, the two jobs' timeouts)
+        run: |
+          aws --endpoint-url "$ENDPOINT" s3 ls s3://mdsumner/banksia/manifest/ > /dev/null \
+            || { echo "::error::the key does not open the store: run make dispatch for a fresh one"; exit 1; }
+          if [ -n "$EXPIRES" ]; then
+            left=$(( ($(date -d "$EXPIRES" +%s) - $(date +%s)) / 3600 ))
+            echo "the key expires $EXPIRES, in ${left} hours"
+            [ "$left" -ge 10 ] || { echo "::error::the key expires in under 10 hours: run make dispatch for a fresh one"; exit 1; }
+          fi
+
   harvest:
+    needs: key
     runs-on: ubuntu-latest
     timeout-minutes: 300
     container: ghcr.io/hypertidy/gdal-r-python-extras:latest
@@ -93,8 +117,8 @@ jobs:
           if-no-files-found: ignore
 
   derived:
-    needs: harvest
-    if: always()
+    needs: [key, harvest]
+    if: always() && needs.key.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     container: ghcr.io/hypertidy/gdal-r-python-extras:latest

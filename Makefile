@@ -1,7 +1,9 @@
-.PHONY: harvest publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived
+.PHONY: harvest publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived dispatch
 ## the store: Source Cooperative's S3 endpoint, bucket = account, prefix = product.
 ## Credentials from an aws profile (PROFILE, default banksia) whose endpoint_url
-## is https://data.source.coop; Source Cooperative keys last about an hour.
+## is https://data.source.coop. Keys from the Source Cooperative CLI last 12 hours:
+## `source-coop creds --format aws-credentials --profile banksia` prints a current one
+## (minted if the last has expired) as a profile for ~/.aws/credentials.
 ## PROFILE= (empty) uses the AWS_* environment instead, with ENDPOINT (as in CI).
 PROFILE ?= banksia
 ENDPOINT ?= https://data.source.coop
@@ -45,3 +47,16 @@ publish-stac: ; $(AWS) sync --only-show-errors site/stac/ $(BUCKET)/stac/
 derived: checksums catalog thumbnails pmtiles
 	$(MAKE) publish checksums
 	$(MAKE) stac check publish-stac verify
+
+## start the refresh workflow (.github/workflows/refresh.yml) with a fresh 12-hour key:
+## the Source Cooperative CLI mints it from its cached login (`source-coop login` once),
+## and it goes into the repository's secrets, its expiry into a variable. ONLY= restricts
+## the harvest by a regex on <dataset>/<id>, e.g. make dispatch ONLY='^roads/act$'
+dispatch:
+	@c=$$(source-coop creds --format credential-process) && \
+	for k in AccessKeyId:SOURCE_COOP_ACCESS_KEY_ID SecretAccessKey:SOURCE_COOP_SECRET_ACCESS_KEY \
+	         SessionToken:SOURCE_COOP_SESSION_TOKEN; do \
+	  printf '%s' "$$c" | jq -j ".$${k%%:*}" | gh secret set $${k#*:} || exit 1; done && \
+	e=$$(printf '%s' "$$c" | jq -r .Expiration) && gh variable set SOURCE_COOP_KEY_EXPIRES --body "$$e" && \
+	echo "secrets set; the key expires $$e" && \
+	gh workflow run refresh.yml -f only='$(ONLY)' && echo "started: gh run watch, or gh run list --workflow refresh.yml"

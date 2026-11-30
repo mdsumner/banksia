@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: New South Wales (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -235,7 +235,7 @@
       "file:checksum": "1220aece9bcb23278465cf562ed81b49ed5adeb14a23f44fe69e58c992aafb9af830"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: New South Wales (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

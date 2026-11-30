@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/wa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Western Australia (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -199,7 +199,7 @@
       "file:checksum": "1220c8867eb826553390f69be34aef89d00f079cb7daec2596d72bd54365edcc9b28"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/wa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Western Australia (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

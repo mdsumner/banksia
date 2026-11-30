@@ -4,15 +4,15 @@
   "versions": [
     {
       "version": "1.0.0",
-      "created": "2026-11-30T17:43:32.606878Z",
+      "created": "2026-11-30T19:15:55.502089Z",
       "breaking": false,
       "assets": {
         "items.parquet": {
-          "sha256": "5d612ba9d556769b085b170b69498b5c48c34a21abbe057c2ac2e2f652d6a4ea",
-          "size_bytes": 36095,
+          "sha256": "124169fc7d57c93235b64ba121ac60b829ecc2eb795707e208f5a1b9821f55da",
+          "size_bytes": 35970,
           "href": "roads/items.parquet",
-          "mtime": 1796060612.6021745,
-          "source_fingerprint": "7a0ea11dbc2c3894bccaa66d9d4885ae6e24e620bea85c235aa2541963b331ac"
+          "mtime": 1796066155.4981792,
+          "source_fingerprint": "8395a854a880d52da8f0df60d9e9df1e4ec10b881df7893bc19c6f221266d096"
         }
       },
       "changes": [

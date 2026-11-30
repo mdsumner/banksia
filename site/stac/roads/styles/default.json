@@ -74,42 +74,42 @@
   "sources": {
     "act": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=ACT/act.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/act.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "nsw": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NSW/nsw.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/nsw.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "nt": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=NT/nt.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/nt.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "qld": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/qld.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "sa": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/sa.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "tas": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=TAS/tas.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/tas.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "vic": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=VIC/vic.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/vic.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
     "wa": {
       "type": "vector",
-      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=WA/wa.pmtiles",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/roads/wa.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     }
   },

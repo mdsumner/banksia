@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Queensland (vector tiles)",
       "pmtiles:layers": ["parcels"]
@@ -235,7 +235,7 @@
       "file:checksum": "12202cc8c083697c57c45b147199cab020a4981ced77fdf9bbcd09889d5852d79615"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/cadastre/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Land parcels: Queensland (vector tiles, layers parcels)",
       "roles": ["visual"],

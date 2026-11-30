@@ -42,7 +42,9 @@ window_at <- function(st) {
 }
 
 con <- dbConnect(duckdb(shared_home = FALSE))
-invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; SET s3_region = 'us-west-2'; SET s3_url_style = 'path';
+## an explicit anonymous secret: otherwise DuckDB signs with any AWS_* key in the environment
+## (a Source Cooperative key, in CI and make dispatch), which the public bucket refuses
+invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; CREATE OR REPLACE SECRET anon (TYPE s3, PROVIDER config, KEY_ID '', SECRET '', SESSION_TOKEN '', REGION 'us-west-2', URL_STYLE 'path');
                           SET enable_geoparquet_conversion = false;"))
 rel <- function(x) sub(paste0("^", S3, "/"), "", x)
 

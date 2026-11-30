@@ -4,7 +4,7 @@
 ## (and the Portolan Browser, which draws a GeoParquet directly only up to 10,000
 ## features and 50 MB) can show them.
 ##
-##   <DEST>/pmtiles/<dataset>/state=<STATE>/<id>.pmtiles   one tileset per state file
+##   <DEST>/pmtiles/<dataset>/<id>.pmtiles   one tileset per state file
 ##   stac-styles/<dataset>.json      MapLibre GL style (v8): every state's tileset as a
 ##                                   source, drawn alike, with a legend in its metadata
 ##   manifest/pmtiles.json           per tileset: layers, zooms, fields, size, sha256, and
@@ -72,7 +72,9 @@ remote_size <- function(url) {                     # Content-Length from a HEAD 
   cl <- grep("^content-length:", h, ignore.case = TRUE, value = TRUE)
   if (length(cl)) as.numeric(trimws(sub("^[^:]*:", "", cl[length(cl)]))) else NA_real_
 }
-tile_path <- function(j) sprintf("pmtiles/%s/state=%s/%s.pmtiles", j$dataset, j$state, j$id)
+## no hive folder for tiles: nothing reads them as partitions, and an "=" in the URL breaks
+## viewers that pass it on unencoded (pmtiles.io's ?url= cuts it at the "=")
+tile_path <- function(j) sprintf("pmtiles/%s/%s.pmtiles", j$dataset, j$id)
 
 build <- function(i) {
   j <- jobs[i, ]; ds <- DATASETS[[j$dataset]]
@@ -80,7 +82,7 @@ build <- function(i) {
   cfg_md5 <- md5_of(ds[c("fields", "layers")])
   prev <- man[[j$key]]
   have <- file.exists(out) || (!is.null(prev$bytes) && identical(remote_size(paste0(PUBLIC, "/", rel)), as.numeric(prev$bytes)))
-  if (!is.null(prev) && identical(prev$source_sha256, sha[[j$path]]) && identical(prev$tiles_md5, cfg_md5) && have) return(prev)
+  if (!is.null(prev) && identical(prev$source_sha256, sha[[j$path]]) && identical(prev$tiles_md5, cfg_md5) && have) { prev$path <- rel; return(prev) }
   if (Sys.getenv("DRY") == "1") { message("would build ", rel); return(prev) }
   t0 <- Sys.time()
   stage <- file.path(STAGE, j$dataset, j$state); dir.create(stage, recursive = TRUE, showWarnings = FALSE)
@@ -89,7 +91,9 @@ build <- function(i) {
   con <- dbConnect(duckdb(shared_home = FALSE)); on.exit(dbDisconnect(con, shutdown = TRUE), add = TRUE)
   loc <- file.path(DEST, j$path)
   local_ok <- file.exists(loc) && identical(as.numeric(file.size(loc)), as.numeric(sums$bytes[match(j$path, sums$path)]))
-  if (!local_ok) invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; SET s3_region = 'us-west-2'; SET s3_url_style = 'path';"))
+  ## an explicit anonymous secret: otherwise DuckDB signs with any AWS_* key in the environment
+  ## (a Source Cooperative key, in CI and make dispatch), which the public bucket refuses
+  if (!local_ok) invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; CREATE OR REPLACE SECRET anon (TYPE s3, PROVIDER config, KEY_ID '', SECRET '', SESSION_TOKEN '', REGION 'us-west-2', URL_STYLE 'path');"))
   invisible(dbExecute(con, sprintf("SET VARIABLE dest = '%s/%s'", if (local_ok) DEST else S3, j$dataset)))
   if (!is.null(ds$classes)) invisible(dbExecute(con, sprintf("SET VARIABLE classes = '%s'", ds$classes)))
   invisible(dbExecute(con, paste(readLines(ds$view), collapse = "\n")))

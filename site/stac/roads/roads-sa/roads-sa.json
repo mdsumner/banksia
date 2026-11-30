@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/sa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: South Australia (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -243,7 +243,7 @@
       "file:checksum": "1220630d693402aaa3f8096f915331d221d2a66d78637c9ba9cd4230e582d4ac11b6"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=SA/sa.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/sa.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: South Australia (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

@@ -63,7 +63,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Queensland (vector tiles)",
       "pmtiles:layers": ["roads_major", "roads"]
@@ -291,7 +291,7 @@
       "file:checksum": "12206d50475ae8ecfc6c14a3bb53bb89f7158ed44be30a05f0681b8275b4c419c6e9"
     },
     "tiles": {
-      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/state=QLD/qld.pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/roads/qld.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Roads: Queensland (vector tiles, layers roads_major, roads)",
       "roles": ["visual"],

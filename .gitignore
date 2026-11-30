@@ -1,6 +1,8 @@
 # harvested data and harvest state
 out/
 cursor/
+stage/
+raw/
 *.parquet
 *.geojson
 

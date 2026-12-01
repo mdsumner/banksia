@@ -24,7 +24,9 @@
 ##            each field to the type the service declares (DescribeFeatureType).
 ##   file     a GDAL dataset read in place in one pass, 'dsn' a GDAL path
 ##            (/vsicurl/, /vsizip//vsicurl/): Tas from thelist-opendata's
-##            statewide files, the SA roads zip. 'request_crs' is given to GDAL
+##            statewide files, the SA roads zip; or a local copy: localities
+##            and LGAs from Geoscape's Administrative Boundaries, which
+##            R/ab_download.R copies out of the current release into raw/ab/. 'request_crs' is given to GDAL
 ##            as the source CRS, since some files carry none (GeoJSON reports
 ##            WGS 84 whatever it holds). 'sort' fid: a source with no key of
 ##            its own keeps its row number as column fid (SA planning zones);

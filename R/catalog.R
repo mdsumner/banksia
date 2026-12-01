@@ -41,7 +41,17 @@ DATASETS <- list(
                description = paste("Planning scheme zones from every state and territory that publishes them openly and statewide,",
                                    "one GeoParquet per state with the custodian's own fields, GDA2020, and from the Queensland",
                                    "councils that publish theirs (Queensland has no statewide zoning), one GeoParquet per council;",
-                                   "each zone also in a common group (residential, commercial, industrial, rural, conservation, ...).")))
+                                   "each zone also in a common group (residential, commercial, industrial, rural, conservation, ...).")),
+  localities = list(title = "Suburbs and localities", noun = "locality polygons", view = "localities/localities_core.sql",
+                    view_name = "localities_core",
+                    description = paste("Every gazetted locality (suburb or town) in Australia, from Geoscape's Administrative Boundaries,",
+                                        "one GeoParquet per state with Geoscape's own fields, GDA2020; each locality's id is G-NAF's",
+                                        "LOCALITY_PID, so addresses join to their locality without geometry.")),
+  lgas = list(title = "Local government areas", noun = "LGA polygons", view = "lgas/lgas_core.sql", view_name = "lgas_core",
+              links = "lgas/lga_locality.csv",
+              description = paste("Every local government area (council) in Australia, and the unincorporated areas, from Geoscape's",
+                                  "Administrative Boundaries, one GeoParquet per state with Geoscape's own fields, GDA2020; with",
+                                  "the links between LGAs and localities.")))
 STATE_NAMES <- c(VIC = "Victoria", NSW = "New South Wales", QLD = "Queensland", SA = "South Australia",
                  WA = "Western Australia", TAS = "Tasmania", ACT = "Australian Capital Territory", NT = "Northern Territory",
                  OT = "Other Territories")
@@ -54,9 +64,12 @@ CAPITALS <- list(VIC = c(144.963, -37.814), NSW = c(151.207, -33.868), QLD = c(1
 AREA_PLACES <- list(brisbane = list("Brisbane", c(153.026, -27.470)), goldcoast = list("Southport", c(153.400, -27.967)),
                     moretonbay = list("Strathpine", c(152.990, -27.305)), logan = list("Springwood", c(153.130, -27.613)),
                     sunshinecoast = list("Maroochydore", c(153.090, -26.655)), townsville = list("Townsville", c(146.817, -19.259)),
-                    bundaberg = list("Bundaberg", c(152.348, -24.866)), rockhampton = list("Rockhampton", c(150.511, -23.378)))
-window_at <- function(st, id = NA) {
-  p <- if (!is.null(AREA_PLACES[[id]])) AREA_PLACES[[id]][[2]] else CAPITALS[[st]]
+                    bundaberg = list("Bundaberg", c(152.348, -24.866)), rockhampton = list("Rockhampton", c(150.511, -23.378)),
+                    ## keyed <dataset>/<id> for one dataset's file: Jervis Bay has no LGA
+                    `lgas/ot` = list("Christmas Island", c(105.672, -10.425)))
+place_of <- function(dataset, id) AREA_PLACES[[paste0(dataset, "/", id)]] %||% AREA_PLACES[[id]]
+window_at <- function(st, place = NULL) {
+  p <- if (!is.null(place)) place[[2]] else CAPITALS[[st]]
   dy <- 0.045; dx <- round(dy / cos(p[2] * pi / 180), 3)
   round(c(p[1] - dx, p[2] - dy, p[1] + dx, p[2] + dy), 3)
 }
@@ -142,8 +155,9 @@ items <- lapply(seq_len(nrow(ls)), function(i) {
     it$bbox <- round(unlist(gc$bbox), 6)
     it$bbox_albers <- bbox_albers(it$bbox)
   }
-  it$window <- window_at(r$state, r$id)
-  it$place <- if (!is.null(AREA_PLACES[[r$id]])) AREA_PLACES[[r$id]][[1]] else NA
+  pl <- place_of(r$dataset, r$id)
+  it$window <- window_at(r$state, pl)
+  it$place <- if (!is.null(pl)) pl[[1]] else NA
   it$source <- provenance(r$dataset, r$id)
   it
 })
@@ -163,6 +177,7 @@ datasets <- lapply(names(DATASETS), function(d) {
        readme = paste0(PUBLIC, "/", d, "/README.md"), view = paste0(PUBLIC, "/", ds$view), view_name = ds$view_name,
        classes = if (!is.null(ds$classes)) paste0(PUBLIC, "/", ds$classes),
        parcel_link = if (!is.null(ds$parcel_link)) paste0(PUBLIC, "/", ds$parcel_link),
+       links = if (!is.null(ds$links)) paste0(PUBLIC, "/", ds$links),
        glob = sprintf("%s/%s/state=*/*.parquet", S3, d))
 })
 

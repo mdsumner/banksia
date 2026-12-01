@@ -1,0 +1,139 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "localities-tas",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [143.832673, -43.643338],
+        [148.482223, -43.643338],
+        [148.482223, -39.579068],
+        [143.832673, -39.579068],
+        [143.832673, -43.643338]
+      ]
+    ]
+  },
+  "bbox": [143.832673, -43.643338, 148.482223, -39.579068],
+  "properties": {
+    "title": "Suburbs and localities: Tasmania",
+    "description": "Suburbs and localities: Tasmania: 783 locality polygons, harvested 2026-12-01 from https://data.gov.au/data/dataset/geoscape-administrative-boundaries (matching, the service's own count; no repeated `LC_PLY_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia.",
+    "datetime": "2026-12-01T11:53:57Z",
+    "updated": "2026-12-01T11:53:57Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#localities%2Fstate%3DTAS%2Ftas.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Tasmania (vector tiles)",
+      "pmtiles:layers": ["localities"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/localities/state=TAS/tas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "tas.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 27015436,
+      "file:checksum": "12203a7fe9ed54a4847a2e561982799d5ecc1e10b8d9c23a8bcdb85643eb4ca98186",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [143.832673, -43.643338, 148.482223, -39.579068],
+      "table:row_count": 783,
+      "table:columns": [
+        {
+          "name": "LC_PLY_PID",
+          "type": "string"
+        },
+        {
+          "name": "LOC_PID",
+          "type": "string"
+        },
+        {
+          "name": "DT_CREATE",
+          "type": "date"
+        },
+        {
+          "name": "LOC_NAME",
+          "type": "string"
+        },
+        {
+          "name": "LOC_CLASS",
+          "type": "string"
+        },
+        {
+          "name": "STATE",
+          "type": "string"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Suburbs and localities: Tasmania (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 31315,
+      "file:checksum": "1220ebbdce4fcf05feaf11587a1f227d1ea56ba46c76d23a600deb1488d63504128d"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Tasmania (vector tiles, layers localities)",
+      "roles": ["visual"],
+      "file:size": 5445189,
+      "file:checksum": "1220e7d07e579c1d3dd97166fca4a19c848d6eca7c96234e99a998b8c6a2fe250bd0"
+    }
+  },
+  "collection": "localities"
+}

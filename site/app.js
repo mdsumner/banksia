@@ -69,7 +69,7 @@ SELECT state, count(*) FROM ${d.view_name || d.id + "_core"} GROUP BY ALL;`;
         <h2>${esc(d.title)}</h2>
         <p>${fmtInt(d.rows)} ${esc(d.noun)}: ${esc(where(d))}. ${fmtBytes(d.bytes)}.</p>
         <p>${esc(d.description)}</p>
-        <div class="links"><a href="${esc(d.readme)}">README</a><a href="${esc(d.view)}">core view</a>${d.classes ? `<a href="${esc(d.classes)}">class crosswalk</a>` : ""}${d.parcel_link ? `<a href="${esc(d.parcel_link)}">parcel link</a>` : ""}${su ? `<a href="${esc(su.href)}">STAC</a><a href="${esc(PORTOLAN + su.host + su.pathname)}">map</a>` : ""}</div>
+        <div class="links"><a href="${esc(d.readme)}">README</a><a href="${esc(d.view)}">core view</a>${d.classes ? `<a href="${esc(d.classes)}">class crosswalk</a>` : ""}${d.parcel_link ? `<a href="${esc(d.parcel_link)}">parcel link</a>` : ""}${d.links ? `<a href="${esc(d.links)}">LGA-locality links</a>` : ""}${su ? `<a href="${esc(su.href)}">STAC</a><a href="${esc(PORTOLAN + su.host + su.pathname)}">map</a>` : ""}</div>
       </div>
       <details><summary>Every state at once, with the same columns (DuckDB)</summary><pre><code>${esc(setup)}</code></pre></details>
     </article>`;

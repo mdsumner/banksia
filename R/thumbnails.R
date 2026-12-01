@@ -12,7 +12,8 @@
 ## Polygons (parcels): too many and too small to draw at 256 px, and a parcel
 ## boundary falls in nearly every pixel of a settled area, so each pixel shows
 ## how many parcels have their bbox centre there (geometry_bbox only: no geometry
-## is read). Lines (roads): the lines themselves, burned with controlledburn
+## is read). Boundaries (the datasets in OUTLINE: localities, LGAs, a few
+## thousand polygons that tile the country) are drawn by their outlines, burned as lines. Lines (roads): the lines themselves, burned with controlledburn
 ## (cells touched), ink by segment count per pixel. Both scaled to each image's
 ## own 95th percentile. The data is read from DEST where a local copy of the
 ## same size is there, otherwise over HTTPS.
@@ -66,6 +67,7 @@ frame <- function(b) {
   list(ext = c(b[1], b[3], b[2], b[4]), dim = dim)
 }
 tr <- function() proj_trans_create("OGC:CRS84", ALBERS)
+OUTLINE <- c("localities", "lgas")
 
 ## counts per pixel (bbox centres: polygons and points), as a matrix with rows from the top
 count_centres <- function(it, fr) {
@@ -79,11 +81,12 @@ count_centres <- function(it, fr) {
   ok <- col >= 1 & col <= nx & row >= 1 & row <= ny
   m <- matrix(0, ny, nx); t <- table(factor(row[ok], 1:ny), factor(col[ok], 1:nx)); m[] <- as.numeric(t); m
 }
-burn_lines <- function(it, fr) {
+burn_lines <- function(it, fr, outline = FALSE) {
   con <- dbConnect(duckdb(shared_home = FALSE)); on.exit(dbDisconnect(con, shutdown = TRUE))
   invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; SET enable_geoparquet_conversion = false;"))
   d <- dbGetQuery(con, sprintf("SELECT geometry AS g FROM read_parquet('%s') WHERE geometry IS NOT NULL", src_of(it)))
   g <- wk_transform(wk::wkb(unname(lapply(d$g, as.raw))), tr()); rm(d)
+  if (outline) g <- as_wkb(geos::geos_boundary(geos::as_geos_geometry(g)))
   x <- burn(g, extent = fr$ext, dimension = fr$dim)
   m <- materialise_chunk(x, "sum"); m[is.na(m)] <- 0; m
 }
@@ -99,7 +102,10 @@ draw <- function(m, fr, f) {
 }
 draw_job <- function(j) {
   fr <- frame(j$bbox)
-  m <- Reduce(`+`, lapply(j$its, function(it) if (grepl("Polygon|Point", it$geometry)) count_centres(it, fr) else burn_lines(it, fr)))
+  m <- Reduce(`+`, lapply(j$its, function(it) {
+    if (grepl("Point", it$geometry)) count_centres(it, fr)
+    else if (grepl("Polygon", it$geometry)) { if (it$dataset %in% OUTLINE) burn_lines(it, fr, outline = TRUE) else count_centres(it, fr) }
+    else burn_lines(it, fr) }))
   draw(m, fr, file.path(OUT, paste0(j$name, ".png")))
   j$name
 }

@@ -1,0 +1,414 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "lgas",
+  "title": "Local government areas",
+  "description": "Every local government area (council) in Australia, and the unincorporated areas, from Geoscape's Administrative Boundaries, one GeoParquet per state with Geoscape's own fields, GDA2020; with the links between LGAs and localities. 2,210 LGA polygons in 8 files (NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia; attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "lgas",
+    "LGA polygons",
+    "GDA2020",
+    "GeoParquet",
+    "NSW",
+    "NT",
+    "OT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "description": "Custodian of the NSW data (CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          96.81524,
+          -43.861141,
+          159.281643,
+          -9.087977
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-01T11:54:00Z",
+          "2026-12-01T11:54:05Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-01T11:54:05Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Local government areas documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, NSW: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, NT: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, OT: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, QLD: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, SA: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, TAS: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, VIC: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, WA: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=lgas",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-nsw/lgas-nsw.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-nt/lgas-nt.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-ot/lgas-ot.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: Other Territories"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-qld/lgas-qld.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-sa/lgas-sa.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-tas/lgas-tas.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-vic/lgas-vic.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./lgas-wa/lgas-wa.json",
+      "type": "application/geo+json",
+      "title": "Local government areas: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas NSW (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas NT (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas OT (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas QLD (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas SA (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas TAS (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas VIC (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas WA (vector tiles)",
+      "pmtiles:layers": [
+        "lgas"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/lgas/lgas_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (lgas_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 1748,
+      "file:checksum": "12207cfebc541f5f30f46a5e2fb9f465ac0cd47b120be91af840d77aa77ac319ea0f"
+    },
+    "lga_locality": {
+      "href": "https://data.source.coop/mdsumner/banksia/lgas/lga_locality.csv",
+      "type": "text/csv",
+      "title": "LGA-locality links: each LGA's localities (STATE, LG_LOC_PID, DT_CREATE, LGA_PID, LOC_PID); a locality can be in more than one LGA",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 1220112,
+      "file:checksum": "12201e430b1953c203ea3b21c69ebaea955458bf5aa481bae0153355638270356aed"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Local government areas (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 31155,
+      "file:checksum": "12202135554f6c50c6cc34dad1331a740fd2f06a7a09e4782c1de70f36b9a7b9f96b"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas NSW (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2158344,
+      "file:checksum": "122095de8e2faed1275a0fe5f668a151394b13a4bfcc675515f8f7b3367c8803fb82"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas NT (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 759176,
+      "file:checksum": "1220dff71360eeca04f424268450d0c289aae16e74e4f0dbfa0159d36e54a7994cb5"
+    },
+    "tiles-ot": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas OT (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10660,
+      "file:checksum": "12200012d6c9806d57c65a3d292b2f59b93e9c4e62288d142a6209f65b79fb14656a"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas QLD (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1856622,
+      "file:checksum": "12200689a9b83d762d0337b480c383fde2b0d98f9dcee36f957b210cbaa97e13a8de"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas SA (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 878802,
+      "file:checksum": "1220cabebd3187b7d32cea3f300c0a5f4a07850d6e754f660a3c059b490b209e5aca"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas TAS (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 951553,
+      "file:checksum": "1220ed1d22c6fbb59f6d7b1be1b38d9b7094a50666b11f095ef83f5548ea5dd7d782"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas VIC (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 978931,
+      "file:checksum": "122059cf5f31feea7ea4b689155d5984426fedfea017ef36866f30d775ead46450f6"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas WA (vector tiles, layers lgas)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1345358,
+      "file:checksum": "1220b0561b0a4ab5acb2a1ddb8761e82191775844c5561cfa530fb14af1b7516e4ae"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Local government areas by state",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 11357,
+      "file:checksum": "12201948ba5f79d989369e7dece485fadcb641168b8b56b6e93a1b26d8f1a5034c71"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 31798,
+      "file:checksum": "1220a5a6037ac8518bdc64c8860d87dc2c7613f4668b54f4daf36488d5ebc8bf6e5d"
+    }
+  }
+}

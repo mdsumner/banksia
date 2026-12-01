@@ -1,0 +1,139 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "localities-act",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [148.762797, -35.920515],
+        [149.399291, -35.920515],
+        [149.399291, -35.124403],
+        [148.762797, -35.124403],
+        [148.762797, -35.920515]
+      ]
+    ]
+  },
+  "bbox": [148.762797, -35.920515, 149.399291, -35.124403],
+  "properties": {
+    "title": "Suburbs and localities: Australian Capital Territory",
+    "description": "Suburbs and localities: Australian Capital Territory: 140 locality polygons, harvested 2026-12-01 from https://data.gov.au/data/dataset/geoscape-administrative-boundaries (matching, the service's own count; no repeated `LC_PLY_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia.",
+    "datetime": "2026-12-01T11:53:50Z",
+    "updated": "2026-12-01T11:53:50Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#localities%2Fstate%3DACT%2Fact.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Australian Capital Territory (vector tiles)",
+      "pmtiles:layers": ["localities"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/localities/state=ACT/act.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "act.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 275138,
+      "file:checksum": "12207f16fcfce20c76a15c18f01eb0b86e21b90173c09478c551d1f5667659be7049",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [148.762797, -35.920515, 149.399291, -35.124403],
+      "table:row_count": 140,
+      "table:columns": [
+        {
+          "name": "LC_PLY_PID",
+          "type": "string"
+        },
+        {
+          "name": "LOC_PID",
+          "type": "string"
+        },
+        {
+          "name": "DT_CREATE",
+          "type": "date"
+        },
+        {
+          "name": "LOC_NAME",
+          "type": "string"
+        },
+        {
+          "name": "LOC_CLASS",
+          "type": "string"
+        },
+        {
+          "name": "STATE",
+          "type": "string"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Suburbs and localities: Australian Capital Territory (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 17071,
+      "file:checksum": "122061d814defca799094457fd676b4b9f9583884181a01c5dfaadac00c23c0f1570"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Australian Capital Territory (vector tiles, layers localities)",
+      "roles": ["visual"],
+      "file:size": 252585,
+      "file:checksum": "12205f887b25a96827fe0429f6c6a0b4101f7fcaf13246ce1dd16aa76339689a23d6"
+    }
+  },
+  "collection": "localities"
+}

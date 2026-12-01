@@ -28,6 +28,11 @@ Datasets so far:
   one file per council), 515k zone polygons, core view `zones_core.sql` with a common zone group
   from the crosswalk `zones_class.csv`; survey in [docs/zones.md](docs/zones.md),
   store README `store/banksia/zones/README.md`.
+- **localities** and **lgas**: suburbs and towns (15,669) and local government
+  areas (564), from Geoscape's Administrative Boundaries (national, quarterly
+  with G-NAF; `R/ab_download.R` copies the two themes out of the release),
+  core views `localities_core.sql` and `lgas_core.sql`; a locality's id is
+  G-NAF's `LOCALITY_PID`, and `lga_locality.csv` links LGAs to localities.
 
 All are GeoParquet (GDA2020, EPSG:7844), one bbox-sorted file per state.
 The rest of this README is about the cadastre, the first; the harvester,
@@ -60,6 +65,7 @@ endpoint, field list and quirk found along the way.
                          'area' names the part of a state a source covers (a Queensland council)
     R/harvest.R          sources.csv -> out/<dataset>/state=XX/<id>.parquet (native fields kept)
     R/gnaf_download.R    the current G-NAF release into raw/gnaf/ (make gnaf), for the addresses
+    R/ab_download.R      localities and LGAs from the current Administrative Boundaries into raw/ab/ (make ab)
     R/verify_store.R     checks the published files from the public side
     R/checksums.R        manifest/checksums.csv: sha256 of every file in the store
     R/catalog.R          site/catalog.json: the store's files, footers and provenance
@@ -72,6 +78,7 @@ endpoint, field list and quirk found along the way.
     addresses_core.sql   DuckDB view addresses_core over all states (a one-line address label)
     address_parcel.sql   DuckDB macro address_parcel(state) linking each address to its parcels (LEGAL_PARCEL_ID)
     zones_core.sql       DuckDB view zones_core over all states; zones_class.csv its zone group crosswalk
+    localities_core.sql  DuckDB view localities_core; lgas_core.sql the same for the LGAs
     vrt/zones_tas.vrt    Tasmania's two planning zone layers (thelist-opendata) read as one
     manifest/harvest.csv one row per harvest: service count, rows, distinct keys, CRS handling
     docs/cadastre.md     cadastre survey of all eight jurisdictions (endpoints, counts, licences)
@@ -256,6 +263,9 @@ the per-state files.
       Moreton Bay, Logan, Sunshine Coast, Townsville, Bundaberg, Rockhampton,
       367,771 zones, one file per council (`area` in sources.csv)
 - [ ] More Queensland councils: the smaller ones are not surveyed (docs/zones.md)
+- [x] Localities and LGAs: Administrative Boundaries November 2026 (2026-12-01),
+      15,787 locality and 2,210 LGA polygons, the LGA-locality links
+- [ ] More of Administrative Boundaries: wards, electoral boundaries
 
 ## Data licences and attribution
 
@@ -269,6 +279,9 @@ and carries their licences; attribute them when you use or share it:
   Department of Customer Service NSW), CC BY 4.0
 - ACT: (c) Australian Capital Territory, CC BY 4.0
 - TAS: "LIST Parcels" from theLIST (c) State of Tasmania, CC BY 3.0 AU
+- Localities and LGAs: incorporates or developed using Administrative
+  Boundaries (c) Geoscape Australia licensed by the Commonwealth of Australia
+  under CC BY 4.0
 - Addresses: incorporates or developed using G-NAF (c) Geoscape Australia
   licensed by the Commonwealth of Australia under the Open G-NAF End User
   Licence Agreement (CC BY 4.0 with a restriction: not to compile addresses for

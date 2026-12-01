@@ -1,0 +1,273 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "addresses-nsw",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [141.001415, -37.371982],
+        [159.080404, -37.371982],
+        [159.080404, -28.165767],
+        [141.001415, -28.165767],
+        [141.001415, -37.371982]
+      ]
+    ]
+  },
+  "bbox": [141.001415, -37.371982, 159.080404, -28.165767],
+  "properties": {
+    "title": "Addresses: New South Wales",
+    "description": "Addresses: New South Wales: 4,951,388 addresses, harvested 2026-11-30 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
+    "datetime": "2026-11-30T19:48:36Z",
+    "updated": "2026-11-30T19:48:36Z",
+    "license": "other",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Addresses"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Addresses"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia (gnaf)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#addresses%2Fstate%3DNSW%2Fnsw.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/09f74802-08b1-4214-a6ea-3591b2753d30/download/20160226-eula-open-g-naf.pdf",
+      "type": "application/pdf",
+      "title": "Open G-NAF End User Licence Agreement (CC BY 4.0 with a use restriction)"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/9a8f6baa-f790-49a0-84b1-3cb39a6a1b88/download/fact-sheet-open-g-naf-use-restriction.pdf",
+      "type": "application/pdf",
+      "title": "Open G-NAF use restriction (fact sheet)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses: New South Wales (vector tiles)",
+      "pmtiles:layers": ["addresses"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/addresses/state=NSW/nsw.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "nsw.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 230277623,
+      "file:checksum": "1220160c8cbdc1e109ee5dee26916b7ddb14c79f1994b280cfb709c0bb5e89a92730",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [141.001415, -37.371982, 159.080404, -28.165767],
+      "table:row_count": 4951388,
+      "table:columns": [
+        {
+          "name": "ADDRESS_DETAIL_PID",
+          "type": "string"
+        },
+        {
+          "name": "STREET_LOCALITY_PID",
+          "type": "string"
+        },
+        {
+          "name": "LOCALITY_PID",
+          "type": "string"
+        },
+        {
+          "name": "BUILDING_NAME",
+          "type": "string"
+        },
+        {
+          "name": "LOT_NUMBER_PREFIX",
+          "type": "string"
+        },
+        {
+          "name": "LOT_NUMBER",
+          "type": "string"
+        },
+        {
+          "name": "LOT_NUMBER_SUFFIX",
+          "type": "string"
+        },
+        {
+          "name": "FLAT_TYPE",
+          "type": "string"
+        },
+        {
+          "name": "FLAT_NUMBER_PREFIX",
+          "type": "string"
+        },
+        {
+          "name": "FLAT_NUMBER",
+          "type": "int32"
+        },
+        {
+          "name": "FLAT_NUMBER_SUFFIX",
+          "type": "string"
+        },
+        {
+          "name": "LEVEL_TYPE",
+          "type": "string"
+        },
+        {
+          "name": "LEVEL_NUMBER_PREFIX",
+          "type": "string"
+        },
+        {
+          "name": "LEVEL_NUMBER",
+          "type": "int32"
+        },
+        {
+          "name": "LEVEL_NUMBER_SUFFIX",
+          "type": "string"
+        },
+        {
+          "name": "NUMBER_FIRST_PREFIX",
+          "type": "string"
+        },
+        {
+          "name": "NUMBER_FIRST",
+          "type": "int32"
+        },
+        {
+          "name": "NUMBER_FIRST_SUFFIX",
+          "type": "string"
+        },
+        {
+          "name": "NUMBER_LAST_PREFIX",
+          "type": "string"
+        },
+        {
+          "name": "NUMBER_LAST",
+          "type": "int32"
+        },
+        {
+          "name": "NUMBER_LAST_SUFFIX",
+          "type": "string"
+        },
+        {
+          "name": "STREET_NAME",
+          "type": "string"
+        },
+        {
+          "name": "STREET_CLASS_CODE",
+          "type": "string"
+        },
+        {
+          "name": "STREET_CLASS_TYPE",
+          "type": "string"
+        },
+        {
+          "name": "STREET_TYPE_CODE",
+          "type": "string"
+        },
+        {
+          "name": "STREET_SUFFIX_CODE",
+          "type": "string"
+        },
+        {
+          "name": "STREET_SUFFIX_TYPE",
+          "type": "string"
+        },
+        {
+          "name": "LOCALITY_NAME",
+          "type": "string"
+        },
+        {
+          "name": "STATE_ABBREVIATION",
+          "type": "string"
+        },
+        {
+          "name": "POSTCODE",
+          "type": "string"
+        },
+        {
+          "name": "LATITUDE",
+          "type": "double"
+        },
+        {
+          "name": "LONGITUDE",
+          "type": "double"
+        },
+        {
+          "name": "GEOCODE_TYPE",
+          "type": "string"
+        },
+        {
+          "name": "CONFIDENCE",
+          "type": "int32"
+        },
+        {
+          "name": "ALIAS_PRINCIPAL",
+          "type": "string"
+        },
+        {
+          "name": "PRIMARY_SECONDARY",
+          "type": "string"
+        },
+        {
+          "name": "LEGAL_PARCEL_ID",
+          "type": "string"
+        },
+        {
+          "name": "DATE_CREATED",
+          "type": "date"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Addresses: New South Wales (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 29456,
+      "file:checksum": "122083245b60720d4f3752b5d5a942a7cd66383e3b04bc6937d7cca201a698027182"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses: New South Wales (vector tiles, layers addresses)",
+      "roles": ["visual"],
+      "file:size": 260351639,
+      "file:checksum": "122057fdfa7a83627d0f270c55e02f8480f4cf2cba6c6e151decf9579c747941468f"
+    }
+  },
+  "collection": "addresses"
+}

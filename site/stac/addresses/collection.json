@@ -1,0 +1,524 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "addresses",
+  "title": "Addresses",
+  "description": "Every address in G-NAF, Geoscape Australia's national address file, one GeoParquet per state with G-NAF's own fields (its ADDRESS_VIEW), each at its default geocode, GDA2020; linked to land parcels by the parcel identifier G-NAF records. 15,977,619 addresses in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per state file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place. Licences: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia; attribute each use as G-NAF's licence asks (see the README).",
+  "keywords": [
+    "Australia",
+    "addresses",
+    "addresses",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "NT",
+    "OT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "other",
+  "providers": [
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the ACT data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the NSW data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the NT data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the OT data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the QLD data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the SA data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the TAS data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the VIC data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "description": "Custodian of the WA data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          96.821602,
+          -43.582998,
+          167.993851,
+          -9.22999
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-30T19:48:36Z",
+          "2026-11-30T19:55:29Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-11-30T19:55:29Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Addresses documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/09f74802-08b1-4214-a6ea-3591b2753d30/download/20160226-eula-open-g-naf.pdf",
+      "type": "application/pdf",
+      "title": "Open G-NAF End User Licence Agreement (CC BY 4.0 with a use restriction)"
+    },
+    {
+      "rel": "license",
+      "href": "https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/9a8f6baa-f790-49a0-84b1-3cb39a6a1b88/download/fact-sheet-open-g-naf-use-restriction.pdf",
+      "type": "application/pdf",
+      "title": "Open G-NAF use restriction (fact sheet)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, ACT: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, NSW: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, NT: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, OT: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, QLD: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, SA: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, TAS: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, VIC: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
+      "type": "text/html",
+      "title": "Source, WA: Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=addresses",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-act/addresses-act.json",
+      "type": "application/geo+json",
+      "title": "Addresses: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-nsw/addresses-nsw.json",
+      "type": "application/geo+json",
+      "title": "Addresses: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-nt/addresses-nt.json",
+      "type": "application/geo+json",
+      "title": "Addresses: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-ot/addresses-ot.json",
+      "type": "application/geo+json",
+      "title": "Addresses: Other Territories"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-qld/addresses-qld.json",
+      "type": "application/geo+json",
+      "title": "Addresses: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-sa/addresses-sa.json",
+      "type": "application/geo+json",
+      "title": "Addresses: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-tas/addresses-tas.json",
+      "type": "application/geo+json",
+      "title": "Addresses: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-vic/addresses-vic.json",
+      "type": "application/geo+json",
+      "title": "Addresses: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./addresses-wa/addresses-wa.json",
+      "type": "application/geo+json",
+      "title": "Addresses: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses ACT (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses NSW (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses NT (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses OT (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses QLD (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses SA (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses TAS (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses VIC (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses WA (vector tiles)",
+      "pmtiles:layers": [
+        "addresses"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/addresses/addresses_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (addresses_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 2817,
+      "file:checksum": "1220bc803496a4c375d3c4a97298eec3d68192422bd5c9a24eba39c510aa15b98292"
+    },
+    "parcel_link": {
+      "href": "https://data.source.coop/mdsumner/banksia/addresses/address_parcel.sql",
+      "type": "application/sql",
+      "title": "DuckDB macro and views linking each address to its land parcels (cadastre) by G-NAF's LEGAL_PARCEL_ID",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 5541,
+      "file:checksum": "1220bf4c7da21d6908ba37ea1fee4cb27f9a56f0146ce741bec3bd7e6b0c13f80350"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Addresses (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 36002,
+      "file:checksum": "1220e31b953289e905cbfb01ed397afabf8ea2ef60d3ef8a153d6ef74c9d9815ffcc"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses ACT (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10625364,
+      "file:checksum": "12200ce89f50b077a14a492a0208f7ddb74a2ea2f697a19ffc2b76b2a76260025561"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses NSW (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 260351639,
+      "file:checksum": "122057fdfa7a83627d0f270c55e02f8480f4cf2cba6c6e151decf9579c747941468f"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses NT (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5933815,
+      "file:checksum": "1220ce02ee76152b1ec01d2d92507f7cd3a090c8b7c21dea7844b0ac0c7c7633685d"
+    },
+    "tiles-ot": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses OT (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 210691,
+      "file:checksum": "12209da8f612a0839488e17bbb5ba77216a30707cd749a342937b7149297f8c3ba77"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses QLD (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 182881572,
+      "file:checksum": "12204e1e720f195cf8007076d92b00895a256c7e14f767b4af13519dd9c22d7bb4ce"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses SA (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 72870640,
+      "file:checksum": "12201aafca097bfd9e016a9800f43c5cf8a33de81699b8d84871cdc7be0dd6b82d80"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses TAS (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 21790874,
+      "file:checksum": "12200102e9301de42e1819ea9b7d6b2d6d7dab5b1f626f1d8487c7a4dfe63e98e831"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses VIC (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 231235062,
+      "file:checksum": "122099e2c9f605eb36381d258d79be642625ebabaad95d6a8d9c5a13035afe08be02"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Addresses WA (vector tiles, layers addresses)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 88140615,
+      "file:checksum": "1220b82630aeba9ba13a3b61b82ccccc0a10b1c0ade168a58fb0af75de36a0c58424"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Addresses (default geocode)",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 9020,
+      "file:checksum": "12206f638213e58f31e0af13807ab5d7a64a2c70d9073d440ff342b99461a4abac65"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 32976,
+      "file:checksum": "12200b6e00804bf611c2bf928aff250de922af41659848597d4e212f17c12097957e"
+    }
+  }
+}

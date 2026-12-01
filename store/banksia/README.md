@@ -2,7 +2,8 @@
 
 Openly licensed spatial data from Australia's state and territory custodians,
 harvested from their public services into cloud-native formats you can read
-in place with DuckDB, GDAL, R or Python. Where the states publish the same
+in place with DuckDB, GDAL, R or Python, and national open data built on
+theirs (G-NAF, the national address file). Where the states publish the same
 kind of data, it is joined into one national dataset. Datasets are added one
 at a time as candidates are identified; each has its own folder and README.
 
@@ -16,6 +17,7 @@ lists them and the attribution they ask for.
 |---|---|---|---|
 | [`cadastre/`](cadastre/README.md) | Land parcels | VIC, NSW, QLD, ACT, TAS: about 12 million parcels (WA, SA and NT are not openly licensed) | CC BY 4.0; TAS CC BY 3.0 AU |
 | [`roads/`](roads/README.md) | Road networks | VIC, NSW, QLD, SA, WA, TAS, ACT, and the NT Government's own roads: about 4.2 million segments | CC BY 4.0; TAS CC BY 3.0 AU; NT CC BY |
+| [`addresses/`](addresses/README.md) | Addresses (G-NAF) | Every state and territory: about 16.0 million addresses, linked to land parcels by the parcel identifier G-NAF records | Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing |
 
     <dataset>/README.md      what it is, where it came from, how to read it, licences
     <dataset>/...            the data, laid out as that README describes

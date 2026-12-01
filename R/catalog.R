@@ -25,17 +25,24 @@ OUTLINE_SRC <- "/vsizip//vsicurl/https://naciscdn.org/naturalearth/50m/cultural/
 Sys.setenv(GDAL_DISABLE_READDIR_ON_OPEN = "EMPTY_DIR", GDAL_HTTP_MAX_RETRY = "5", GDAL_HTTP_RETRY_DELAY = "2")
 
 DATASETS <- list(
-  cadastre = list(title = "Land parcels", noun = "parcels", view = "cadastre/core_schema.sql",
+  cadastre = list(title = "Land parcels", noun = "parcels", view = "cadastre/core_schema.sql", view_name = "cadastre_core",
                   description = paste("Cadastral land parcels from every state and territory that publishes them openly,",
                                       "one GeoParquet per state with the custodian's own fields, GDA2020.")),
-  roads = list(title = "Roads", noun = "segments", view = "roads/roads_core.sql", classes = "roads/roads_class.csv",
+  roads = list(title = "Roads", noun = "segments", view = "roads/roads_core.sql", view_name = "roads_core", classes = "roads/roads_class.csv",
                description = paste("Road networks from every state and territory that publishes one openly (the NT",
-                                   "Government's own roads only), one GeoParquet per state with the custodian's own fields, GDA2020.")))
+                                   "Government's own roads only), one GeoParquet per state with the custodian's own fields, GDA2020.")),
+  addresses = list(title = "Addresses", noun = "addresses", view = "addresses/addresses_core.sql", view_name = "addresses_core",
+                   parcel_link = "addresses/address_parcel.sql",
+                   description = paste("Every address in G-NAF, Geoscape Australia's national address file, one GeoParquet per",
+                                       "state with G-NAF's own fields (its ADDRESS_VIEW), each at its default geocode, GDA2020;",
+                                       "linked to land parcels by the parcel identifier G-NAF records.")))
 STATE_NAMES <- c(VIC = "Victoria", NSW = "New South Wales", QLD = "Queensland", SA = "South Australia",
-                 WA = "Western Australia", TAS = "Tasmania", ACT = "Australian Capital Territory", NT = "Northern Territory")
-## a 10 km window at each capital for the read-in-place examples (lon, lat)
+                 WA = "Western Australia", TAS = "Tasmania", ACT = "Australian Capital Territory", NT = "Northern Territory",
+                 OT = "Other Territories")
+## a 10 km window at each capital for the read-in-place examples (lon, lat); OT at Jervis Bay village
 CAPITALS <- list(VIC = c(144.963, -37.814), NSW = c(151.207, -33.868), QLD = c(153.026, -27.470), SA = c(138.601, -34.929),
-                 WA = c(115.861, -31.952), TAS = c(147.327, -42.882), ACT = c(149.130, -35.281), NT = c(130.845, -12.463))
+                 WA = c(115.861, -31.952), TAS = c(147.327, -42.882), ACT = c(149.130, -35.281), NT = c(130.845, -12.463),
+                 OT = c(150.695, -35.150))
 window_at <- function(st) {
   p <- CAPITALS[[st]]; dy <- 0.045; dx <- round(dy / cos(p[2] * pi / 180), 3)
   round(c(p[1] - dx, p[2] - dy, p[1] + dx, p[2] + dy), 3)
@@ -132,8 +139,9 @@ datasets <- lapply(names(DATASETS), function(d) {
        states = I(vapply(its, `[[`, "", "state")), rows = sum(vapply(its, function(x) as.numeric(x$rows), 0)),
        bytes = sum(vapply(its, function(x) as.numeric(x$bytes), 0)),
        bbox = c(min(b[, 1]), min(b[, 2]), max(b[, 3]), max(b[, 4])),
-       readme = paste0(PUBLIC, "/", d, "/README.md"), view = paste0(PUBLIC, "/", ds$view),
+       readme = paste0(PUBLIC, "/", d, "/README.md"), view = paste0(PUBLIC, "/", ds$view), view_name = ds$view_name,
        classes = if (!is.null(ds$classes)) paste0(PUBLIC, "/", ds$classes),
+       parcel_link = if (!is.null(ds$parcel_link)) paste0(PUBLIC, "/", ds$parcel_link),
        glob = sprintf("%s/%s/state=*/*.parquet", S3, d))
 })
 

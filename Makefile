@@ -1,4 +1,4 @@
-.PHONY: harvest publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived dispatch
+.PHONY: harvest gnaf publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived dispatch
 ## the store: Source Cooperative's S3 endpoint, bucket = account, prefix = product.
 ## Credentials from an aws profile (PROFILE, default banksia) whose endpoint_url
 ## is https://data.source.coop. Keys from the Source Cooperative CLI last 12 hours:
@@ -13,16 +13,20 @@ AWS = aws $(if $(PROFILE),--profile $(PROFILE),--endpoint-url $(ENDPOINT)) s3
 PORTOLAN ?= portolan
 
 harvest: ; Rscript R/harvest.R
+## the current G-NAF release into raw/gnaf/ (the addresses' source; quarterly), before harvesting addresses
+gnaf: ; Rscript R/gnaf_download.R
 
 ## every dataset under out/ (and the tiles in out/pmtiles/), the core views (and the roads
-## class crosswalk), the harvest log and the store READMEs (store/banksia/README.md at the
+## class crosswalk, the address-parcel link), the harvest log and the store READMEs (store/banksia/README.md at the
 ## root, <dataset>/README.md beside each); sync resends only what changed, and is safe to
 ## rerun after a transient error (HTTP 520 on UploadPart happens)
 publish:
-	$(AWS) sync --only-show-errors --exclude '*.tmp.mbtiles' out/ $(BUCKET)/
+	$(AWS) sync --only-show-errors --exclude '*.tmp.mbtiles' --exclude '*.parquet.tmp' out/ $(BUCKET)/
 	$(AWS) cp --only-show-errors core_schema.sql $(BUCKET)/cadastre/core_schema.sql
 	$(AWS) cp --only-show-errors roads_core.sql $(BUCKET)/roads/roads_core.sql
 	$(AWS) cp --only-show-errors roads_class.csv $(BUCKET)/roads/roads_class.csv
+	$(AWS) cp --only-show-errors addresses_core.sql $(BUCKET)/addresses/addresses_core.sql
+	$(AWS) cp --only-show-errors address_parcel.sql $(BUCKET)/addresses/address_parcel.sql
 	$(AWS) cp --only-show-errors manifest/harvest.csv $(BUCKET)/manifest/harvest.csv
 	cd store/banksia && for f in $$(find . -name README.md); do \
 	  $(AWS) cp --only-show-errors $$f $(BUCKET)/$${f#./}; done

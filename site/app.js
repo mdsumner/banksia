@@ -55,14 +55,14 @@ SET VARIABLE dest = '${cat.s3}/${d.id}';${d.classes ? `
 SET VARIABLE classes = '${d.classes}';` : ""}
 -- download ${view} first (it reads the files in place)
 .read ${view}
-SELECT state, count(*) FROM ${d.id === "roads" ? "roads_core" : "cadastre_core"} GROUP BY ALL;`;
+SELECT state, count(*) FROM ${d.view_name || d.id + "_core"} GROUP BY ALL;`;
     return `<article class="card">
       <img src="stac/${esc(d.id)}/thumbnail.png" alt="Map of where the ${esc(d.noun)} are" onerror="this.style.visibility='hidden'">
       <div>
         <h2>${esc(d.title)}</h2>
         <p>${fmtInt(d.rows)} ${esc(d.noun)}: ${d.states.map(esc).join(", ")}. ${fmtBytes(d.bytes)}.</p>
         <p>${esc(d.description)}</p>
-        <div class="links"><a href="${esc(d.readme)}">README</a><a href="${esc(d.view)}">core view</a>${d.classes ? `<a href="${esc(d.classes)}">class crosswalk</a>` : ""}${su ? `<a href="${esc(su.href)}">STAC</a><a href="${esc(PORTOLAN + su.host + su.pathname)}">map</a>` : ""}</div>
+        <div class="links"><a href="${esc(d.readme)}">README</a><a href="${esc(d.view)}">core view</a>${d.classes ? `<a href="${esc(d.classes)}">class crosswalk</a>` : ""}${d.parcel_link ? `<a href="${esc(d.parcel_link)}">parcel link</a>` : ""}${su ? `<a href="${esc(su.href)}">STAC</a><a href="${esc(PORTOLAN + su.host + su.pathname)}">map</a>` : ""}</div>
       </div>
       <details><summary>Every state at once, with the same columns (DuckDB)</summary><pre><code>${esc(setup)}</code></pre></details>
     </article>`;

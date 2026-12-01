@@ -44,12 +44,6 @@
       "title": "Roads"
     },
     {
-      "rel": "license",
-      "href": "https://creativecommons.org/licenses/by/4.0/",
-      "type": "text/html",
-      "title": "CC BY 4.0"
-    },
-    {
       "rel": "via",
       "href": "https://www.dptiapps.com.au/dataportal/Roads_geojson.zip",
       "type": "text/html",
@@ -60,6 +54,12 @@
       "href": "https://mdsumner.github.io/banksia/#roads%2Fstate%3DSA%2Fsa.parquet",
       "type": "text/html",
       "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
     },
     {
       "rel": "pmtiles",

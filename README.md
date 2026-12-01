@@ -49,7 +49,8 @@ endpoint, field list and quirk found along the way.
 
     sources.csv          one row per source: route, endpoint, layer, filter, page size,
                          key, workers, stored and requested CRS, explicit transformation, licence
-    R/harvest.R          sources.csv -> out/cadastre/state=XX/<id>.parquet (native fields kept)
+    R/harvest.R          sources.csv -> out/<dataset>/state=XX/<id>.parquet (native fields kept)
+    R/gnaf_download.R    the current G-NAF release into raw/gnaf/ (make gnaf), for the addresses
     R/verify_store.R     checks the published files from the public side
     R/checksums.R        manifest/checksums.csv: sha256 of every file in the store
     R/catalog.R          site/catalog.json: the store's files, footers and provenance
@@ -59,6 +60,8 @@ endpoint, field list and quirk found along the way.
     site/                the listing site (GitHub Pages): index.html, app.js, catalog.json, stac/
     core_schema.sql      DuckDB view cadastre_core over all states
     roads_core.sql       DuckDB view roads_core over all states; roads_class.csv its class crosswalk
+    addresses_core.sql   DuckDB view addresses_core over all states (a one-line address label)
+    address_parcel.sql   DuckDB macro address_parcel(state) linking each address to its parcels (LEGAL_PARCEL_ID)
     manifest/harvest.csv one row per harvest: service count, rows, distinct keys, CRS handling
     docs/cadastre.md     cadastre survey of all eight jurisdictions (endpoints, counts, licences)
     docs/roads.md        roads survey of all eight jurisdictions
@@ -224,7 +227,9 @@ the per-state files.
 - [x] Monthly refresh workflow (`refresh.yml`)
 - [x] Refresh started by hand on a 12-hour key (`make dispatch`)
 - [ ] A longer-lived credential (an IAM role), so the refresh can run on a schedule
-- [ ] GitHub Pages enabled for the repository (Settings > Pages > GitHub Actions)
+- [x] GitHub Pages enabled for the repository (Settings > Pages > GitHub Actions)
+- [x] Addresses: G-NAF November 2026, 16.0 million, linked to parcels by G-NAF's
+      parcel identifier (`address_parcel.sql`; 97.7-99.6% of those with one)
 
 ## Data licences and attribution
 
@@ -238,3 +243,7 @@ and carries their licences; attribute them when you use or share it:
   Department of Customer Service NSW), CC BY 4.0
 - ACT: (c) Australian Capital Territory, CC BY 4.0
 - TAS: "LIST Parcels" from theLIST (c) State of Tasmania, CC BY 3.0 AU
+- Addresses: incorporates or developed using G-NAF (c) Geoscape Australia
+  licensed by the Commonwealth of Australia under the Open G-NAF End User
+  Licence Agreement (CC BY 4.0 with a restriction: not to compile addresses for
+  sending mail unless each is verified from another source)

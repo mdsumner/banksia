@@ -44,12 +44,6 @@
       "title": "Roads"
     },
     {
-      "rel": "license",
-      "href": "https://creativecommons.org/licenses/by/4.0/",
-      "type": "text/html",
-      "title": "CC BY 4.0"
-    },
-    {
       "rel": "via",
       "href": "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/17",
       "type": "text/html",
@@ -60,6 +54,12 @@
       "href": "https://mdsumner.github.io/banksia/#roads%2Fstate%3DWA%2Fwa.parquet",
       "type": "text/html",
       "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
     },
     {
       "rel": "pmtiles",

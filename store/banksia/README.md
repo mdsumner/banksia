@@ -18,6 +18,7 @@ lists them and the attribution they ask for.
 | [`cadastre/`](cadastre/README.md) | Land parcels | VIC, NSW, QLD, ACT, TAS: about 12 million parcels (WA, SA and NT are not openly licensed) | CC BY 4.0; TAS CC BY 3.0 AU |
 | [`roads/`](roads/README.md) | Road networks | VIC, NSW, QLD, SA, WA, TAS, ACT, and the NT Government's own roads: about 4.2 million segments | CC BY 4.0; TAS CC BY 3.0 AU; NT CC BY |
 | [`addresses/`](addresses/README.md) | Addresses (G-NAF) | Every state and territory: about 16.0 million addresses, linked to land parcels by the parcel identifier G-NAF records | Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing |
+| [`zones/`](zones/README.md) | Planning zones | VIC, NSW, ACT, TAS, SA: about 147,000 zone polygons, each with a common zone group (QLD zoning is per council; WA and NT are not openly licensed) | CC BY 4.0; TAS CC BY 3.0 AU |
 
     <dataset>/README.md      what it is, where it came from, how to read it, licences
     <dataset>/...            the data, laid out as that README describes

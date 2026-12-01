@@ -16,8 +16,8 @@ harvest: ; Rscript R/harvest.R
 ## the current G-NAF release into raw/gnaf/ (the addresses' source; quarterly), before harvesting addresses
 gnaf: ; Rscript R/gnaf_download.R
 
-## every dataset under out/ (and the tiles in out/pmtiles/), the core views (and the roads
-## class crosswalk, the address-parcel link), the harvest log and the store READMEs (store/banksia/README.md at the
+## every dataset under out/ (and the tiles in out/pmtiles/), the core views (and the road
+## class and zone group crosswalks, the address-parcel link), the harvest log and the store READMEs (store/banksia/README.md at the
 ## root, <dataset>/README.md beside each); sync resends only what changed, and is safe to
 ## rerun after a transient error (HTTP 520 on UploadPart happens)
 publish:
@@ -27,6 +27,8 @@ publish:
 	$(AWS) cp --only-show-errors roads_class.csv $(BUCKET)/roads/roads_class.csv
 	$(AWS) cp --only-show-errors addresses_core.sql $(BUCKET)/addresses/addresses_core.sql
 	$(AWS) cp --only-show-errors address_parcel.sql $(BUCKET)/addresses/address_parcel.sql
+	$(AWS) cp --only-show-errors zones_core.sql $(BUCKET)/zones/zones_core.sql
+	$(AWS) cp --only-show-errors zones_class.csv $(BUCKET)/zones/zones_class.csv
 	$(AWS) cp --only-show-errors manifest/harvest.csv $(BUCKET)/manifest/harvest.csv
 	cd store/banksia && for f in $$(find . -name README.md); do \
 	  $(AWS) cp --only-show-errors $$f $(BUCKET)/$${f#./}; done

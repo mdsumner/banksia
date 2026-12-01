@@ -12,6 +12,9 @@
 ##            resultOffset, which is how GDAL's ESRIJSON driver pages: at deep
 ##            offsets NSW takes ~24 s per 100-row page, keyset ~0.4 s
 ##            (2026-11-30). 'workers' > 1 splits the id range between processes.
+##            With 'ct' the pages stay in 'request_crs' and the operation is
+##            applied to the joined layer by ogr2ogr (NSW planning zones: the
+##            server holds GDA94 and its outSR=7844 only relabels it).
 ##   wfs      WFS 2.0 GetFeature as GeoJSON, keyset-paged on 'sort' (a string
 ##            or integer, 'key_type'): GeoServer refuses unsorted paging and fails at deep
 ##            startIndex (Vic). GeoJSON pages type their own fields (a column
@@ -21,7 +24,8 @@
 ##            (/vsicurl/, /vsizip//vsicurl/): Tas from thelist-opendata's
 ##            statewide files, the SA roads zip. 'request_crs' is given to GDAL
 ##            as the source CRS, since some files carry none (GeoJSON reports
-##            WGS 84 whatever it holds)
+##            WGS 84 whatever it holds). 'sort' fid: a source with no key of
+##            its own keeps its row number as column fid (SA planning zones)
 ##   kml      a KML/KMZ exported by ArcGIS (Layer to KML), whose fields are not
 ##            KML fields but an HTML table in each <description>: the layer is
 ##            staged by GDAL, DuckDB reads each table's name/value pairs (every
@@ -44,7 +48,10 @@
 ## itself PROJ picks the 7-parameter Helmert (EPSG:8048). NT's KMZ says WGS 84
 ## but holds GDA94 (equal to NT's stored coordinates), so request_crs is 4283 and
 ## 'ct' the same operation as an EPSG URN. Grids are read from cdn.proj.org
-## (PROJ_NETWORK=ON).
+## (PROJ_NETWORK=ON). Where a source reaches beyond the grid (NSW planning
+## zones on Lord Howe Island, 600 km offshore) 'ct2_where' selects those
+## features and 'ct2' moves them: EPSG:8048, the national 7-parameter Helmert,
+## the only GDA94 to GDA2020 operation there.
 ##
 ## Staging, resumable: pages are fetched to <STAGE>/<dataset>/<id>/w<k>/pages/;
 ## every BATCH_ROWS rows they are combined (gdal vector concat) into
@@ -152,12 +159,12 @@ arcgis_range <- function(s) {
   a <- get_json(arcgis_query(s, where = arcgis_where(s), outStatistics = st, f = "json"))$features$attributes
   c(a$lo, a$hi)
 }
-arcgis_page <- function(s, last, hi) {
+arcgis_page <- function(s, last, hi, size = s$page_size) {
   key <- c(sprintf("%s > %.0f", s$sort, as.numeric(last)),
            if (!is.na(hi)) sprintf("%s <= %.0f", s$sort, as.numeric(hi)))
   arcgis_query(s, where = arcgis_where(s, key), outFields = "*", returnGeometry = "true",
                outSR = sub("^EPSG:", "", s$request_crs), orderByFields = paste(s$sort, "ASC"),
-               resultRecordCount = s$page_size, f = "json")
+               resultRecordCount = size, f = "json")
 }
 
 ## ---- WFS -------------------------------------------------------------------
@@ -217,7 +224,8 @@ keyset_worker <- function(s, k, lo, hi) {
       out <- file.path(dir, sprintf("batch_%05d.parquet", batch))
       st <- sh("gdal", c("vector", "concat", "--quiet", "--mode", "single", "--output-layer", s$id,
                          "--input-format", if (arcgis) "ESRIJSON" else "GeoJSON",
-                         "--output-crs", "EPSG:7844", "--of", "Parquet", "--overwrite",
+                         ## with 'ct' the pages stay in the request CRS: the operation is applied last
+                         if (is.na(s$ct)) c("--output-crs", "EPSG:7844"), "--of", "Parquet", "--overwrite",
                          "--lco", "COMPRESSION=ZSTD", "--lco", "GEOMETRY_ENCODING=WKB",
                          "-i", files, "-o", out), quiet = TRUE)
       if (st != 0L) { message(s$id, " w", k, ": combining batch ", batch, " failed"); return(FALSE) }
@@ -229,9 +237,17 @@ keyset_worker <- function(s, k, lo, hi) {
     TRUE
   }
   tmp <- file.path(dir, "page.tmp")
+  ## an ArcGIS server can fail a page that is too heavy (NSW planning zones: 250 polygons past
+  ## OBJECTID 890460 is an error after 30 s, 100 is 15 MB in 3 s), so a failed page is asked
+  ## again a quarter the size, down to 10 rows, before giving up
+  size <- as.integer(s$page_size)
   repeat {
-    url <- if (arcgis) arcgis_page(s, last, hi) else wfs_page(s, last)
-    if (!fetch(url, tmp)) {
+    url <- if (arcgis) arcgis_page(s, last, hi, size) else wfs_page(s, last)
+    if (!fetch(url, tmp, tries = if (arcgis && size > 10L) 2L else 5L)) {
+      if (arcgis && size > 10L) {
+        size <- max(10L, size %/% 4L)
+        message(s$id, " w", k, ": page after key ", last, " failed; pages of ", size, " from here"); next
+      }
       message(s$id, " w", k, ": giving up after key ", last, "; rerun to resume"); return(1L)
     }
     txt <- readLines(tmp, warn = FALSE)
@@ -280,25 +296,43 @@ harvest_keyset <- function(s) {
   st <- sh("gdal", c("vector", "concat", "--quiet", "--mode", "single", "--output-layer", s$id,
                      "-i", normalizePath(batches), "-o", gdalg, "--of", "GDALG", "--overwrite"), quiet = TRUE)
   if (st != 0L) return(st)
-  sh("gdal", c("vector", "pipeline", "read", gdalg,
-               if (!is.null(sql)) c("!", "sql", sql),
-               "!", "set-geom-type", "--multi", "--linear",
-               "!", "write", "--of", "Parquet", "--overwrite", as.vector(rbind("--lco", lco)), out_path(s)))
+  joined <- if (is.na(s$ct)) out_path(s) else file.path(stage_dir(s), "joined.parquet")
+  st <- sh("gdal", c("vector", "pipeline", "read", gdalg,
+                     if (!is.null(sql)) c("!", "sql", sql),
+                     "!", "set-geom-type", "--multi", "--linear",
+                     "!", "write", "--of", "Parquet", "--overwrite",
+                     if (is.na(s$ct)) as.vector(rbind("--lco", lco)), joined))
+  if (st != 0L || is.na(s$ct)) return(st)
+  ## GDA94 served as is (NSW planning zones): the operation to GDA2020 is applied by ogr2ogr
+  harvest_file(s, dsn = joined, layer = NA)
 }
 
 ## ---- a GDAL dataset read in place ------------------------------------------
 
-harvest_file <- function(s, multi = TRUE) {
+harvest_file <- function(s, multi = TRUE, dsn = s$dsn, layer = s$layer) {
   ## ogr2ogr rather than gdal vector reproject, which cannot be given the operation. Locally it
   ## writes beside the output and renames on success: the Parquet driver cannot replace a layer
   ## in an existing file (-overwrite fails on a rerun), and a failed run keeps the last good file
   out <- out_path(s); local <- !startsWith(DEST, "/vsi")
   to <- if (local) paste0(out, ".tmp") else out   # not *.parquet: globs over state=*/ must not see it
   if (local) unlink(to)
-  st <- sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
-                        if (!is.na(s$ct)) c("-ct", s$ct),
-                        "-nlt", "CONVERT_TO_LINEAR", if (multi) c("-nlt", "PROMOTE_TO_MULTI"),
-                        as.vector(rbind("-lco", lco)), to, s$dsn, if (!is.na(s$layer)) s$layer))
+  run <- function(ct, where, dest, final) sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
+    if (!is.na(ct)) c("-ct", ct), if (!is.null(where)) c("-where", where),
+    "-nlt", "CONVERT_TO_LINEAR", if (multi) c("-nlt", "PROMOTE_TO_MULTI"),
+    ## sort 'fid': a source with no key of its own keeps its row number
+    if (identical(s$sort, "fid")) c("-preserve_fid", "-lco", "FID=fid"),
+    if (final) as.vector(rbind("-lco", lco)), dest, dsn, if (!is.na(layer)) layer))
+  if (is.na(s$ct2)) {
+    st <- run(s$ct, NULL, to, TRUE)
+  } else {
+    ## features outside the grid of 'ct' (ct2_where selects them) moved by 'ct2', then joined
+    dir.create(stage_dir(s), recursive = TRUE, showWarnings = FALSE)
+    a <- file.path(stage_dir(s), "ct1.parquet"); b <- file.path(stage_dir(s), "ct2.parquet")
+    st <- run(s$ct, sprintf("NOT (%s)", s$ct2_where), a, FALSE)
+    if (st == 0L) st <- run(s$ct2, s$ct2_where, b, FALSE)
+    if (st == 0L) st <- sh("gdal", c("vector", "concat", "--quiet", "--mode", "single", "--output-layer", s$id,
+                                     "-i", a, b, "-o", to, "--of", "Parquet", "--overwrite", as.vector(rbind("--lco", lco))))
+  }
   if (local && !DRY) { if (st == 0L) file.rename(to, out) else unlink(to) }
   st
 }
@@ -422,11 +456,17 @@ log_row <- function(s, count, started, status) {
     r <- DBI::dbGetQuery(con, sprintf('SELECT count(*) AS n, count(DISTINCT "%s") AS k FROM read_parquet(\'%s\')',
                                       s$sort, out))
     rows <- r$n; keys <- r$k; bytes <- file.size(out)
+    ## a file without its geometry (an OGR VRT union with declared fields and no GeometryField
+    ## writes one) is a failed harvest, whatever its counts
+    if (!"geometry" %in% DBI::dbGetQuery(con, sprintf("SELECT name FROM parquet_schema('%s')", out))$name) {
+      message(s$dataset, "/", s$id, ": no geometry column"); status <- 1L
+    }
   }
   row <- data.frame(dataset = s$dataset, id = s$id, state = s$state, started = started, finished = utc(), status = status,
                     route = s$route, source = s$dsn, service_count = count, rows = rows,
                     key = s$sort, distinct_keys = keys, request_crs = s$request_crs,
-                    ct = if (is.na(s$ct)) "" else s$ct, file = out, bytes = bytes)
+                    ct = if (is.na(s$ct)) "" else if (is.na(s$ct2)) s$ct else sprintf("%s; where %s: %s", s$ct, s$ct2_where, s$ct2),
+                    file = out, bytes = bytes)
   dir.create(dirname(LOG), showWarnings = FALSE)
   write.table(row, LOG, sep = ",", row.names = FALSE, qmethod = "double",
               col.names = !file.exists(LOG), append = file.exists(LOG))

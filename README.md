@@ -20,8 +20,15 @@ Datasets so far:
   crosswalk `roads_class.csv`; survey and per-source notes in
   [docs/roads.md](docs/roads.md), the store README in
   `store/banksia/roads/README.md`.
+- **addresses**: G-NAF, Geoscape's national address file (every state and
+  territory; 16.0M addresses), core view `addresses_core.sql`, linked to the
+  cadastre by `address_parcel.sql`; store README `store/banksia/addresses/README.md`.
+- **zones**: the open statewide planning zones of VIC, NSW, ACT, TAS and SA
+  (147k zone polygons), core view `zones_core.sql` with a common zone group
+  from the crosswalk `zones_class.csv`; survey in [docs/zones.md](docs/zones.md),
+  store README `store/banksia/zones/README.md`.
 
-Both are GeoParquet (GDA2020, EPSG:7844), one bbox-sorted file per state.
+All are GeoParquet (GDA2020, EPSG:7844), one bbox-sorted file per state.
 The rest of this README is about the cadastre, the first; the harvester,
 routes and CRS rules are shared.
 
@@ -62,9 +69,12 @@ endpoint, field list and quirk found along the way.
     roads_core.sql       DuckDB view roads_core over all states; roads_class.csv its class crosswalk
     addresses_core.sql   DuckDB view addresses_core over all states (a one-line address label)
     address_parcel.sql   DuckDB macro address_parcel(state) linking each address to its parcels (LEGAL_PARCEL_ID)
+    zones_core.sql       DuckDB view zones_core over all states; zones_class.csv its zone group crosswalk
+    vrt/zones_tas.vrt    Tasmania's two planning zone layers (thelist-opendata) read as one
     manifest/harvest.csv one row per harvest: service count, rows, distinct keys, CRS handling
     docs/cadastre.md     cadastre survey of all eight jurisdictions (endpoints, counts, licences)
     docs/roads.md        roads survey of all eight jurisdictions
+    docs/zones.md        planning zones survey of all eight jurisdictions (and Queensland's councils)
     store/banksia/       the store's READMEs: the collection, and one per dataset
     Makefile             harvest, publish, verify; checksums, catalog, thumbnails, pmtiles,
                          stac, check, publish-stac (make derived runs them in order)
@@ -230,6 +240,10 @@ the per-state files.
 - [x] GitHub Pages enabled for the repository (Settings > Pages > GitHub Actions)
 - [x] Addresses: G-NAF November 2026, 16.0 million, linked to parcels by G-NAF's
       parcel identifier (`address_parcel.sql`; 97.7-99.6% of those with one)
+- [x] Planning zones: VIC, NSW, ACT, TAS, SA statewide (2026-12-01), 146,776 zones,
+      a common zone group (`zones_class.csv`)
+- [ ] QLD planning zones council by council (Brisbane, Gold Coast, Moreton Bay,
+      Logan, Townsville and others publish theirs openly; see docs/zones.md)
 
 ## Data licences and attribution
 
@@ -247,3 +261,9 @@ and carries their licences; attribute them when you use or share it:
   licensed by the Commonwealth of Australia under the Open G-NAF End User
   Licence Agreement (CC BY 4.0 with a restriction: not to compile addresses for
   sending mail unless each is verified from another source)
+- Planning zones: VIC Vicmap Planning (c) State of Victoria (DTP), CC BY 4.0;
+  NSW (c) State of New South Wales (Department of Planning, Housing and
+  Infrastructure), CC BY 4.0; ACT "Territory Plan Land Use Zones" from ACTmapi
+  (c) Australian Capital Territory, CC BY 4.0; TAS theLIST (c) State of
+  Tasmania, CC BY 3.0 AU; SA (c) Government of South Australia (Department for
+  Housing and Urban Development), CC BY 4.0

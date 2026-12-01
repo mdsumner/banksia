@@ -1,0 +1,241 @@
+state,native,group
+VIC,ACTIVITY CENTRE ZONE,commercial
+VIC,CAPITAL CITY ZONE,commercial
+VIC,COMMERCIAL 1 ZONE,commercial
+VIC,COMMERCIAL 2 ZONE,commercial
+VIC,COMMONWEALTH LAND NOT CONTROLLED BY PLANNING SCHEME,not_zoned
+VIC,COMPREHENSIVE DEVELOPMENT ZONE,special_purpose
+VIC,DOCKLANDS ZONE,mixed_use
+VIC,FARMING ZONE,rural
+VIC,GENERAL RESIDENTIAL ZONE,residential
+VIC,GREEN WEDGE A ZONE,rural
+VIC,GREEN WEDGE ZONE,rural
+VIC,HOUSING CHOICE AND TRANSPORT ZONE,residential
+VIC,INDUSTRIAL 1 ZONE,industrial
+VIC,INDUSTRIAL 2 ZONE,industrial
+VIC,INDUSTRIAL 3 ZONE,industrial
+VIC,LOW DENSITY RESIDENTIAL ZONE,residential
+VIC,MIXED USE ZONE,mixed_use
+VIC,NEIGHBOURHOOD RESIDENTIAL ZONE,residential
+VIC,PORT ZONE,infrastructure
+VIC,PRECINCT ZONE,mixed_use
+VIC,PRIORITY DEVELOPMENT ZONE,special_purpose
+VIC,PUBLIC CONSERVATION AND RESOURCE ZONE,conservation
+VIC,PUBLIC PARK AND RECREATION ZONE,recreation
+VIC,PUBLIC USE ZONE - CEMETERY/CREMATORIUM,community
+VIC,PUBLIC USE ZONE - EDUCATION,community
+VIC,PUBLIC USE ZONE - HEALTH AND COMMUNITY,community
+VIC,PUBLIC USE ZONE - LOCAL GOVERNMENT,community
+VIC,PUBLIC USE ZONE - OTHER PUBLIC USE,community
+VIC,PUBLIC USE ZONE - SERVICE AND UTILITY,infrastructure
+VIC,RESIDENTIAL GROWTH ZONE,residential
+VIC,RURAL ACTIVITY ZONE,rural
+VIC,RURAL CONSERVATION ZONE,conservation
+VIC,RURAL LIVING ZONE,rural_residential
+VIC,SPECIAL USE ZONE,special_purpose
+VIC,TOWNSHIP ZONE,village
+VIC,TRANSPORT ZONE 1 - STATE TRANSPORT INFRASTRUCTURE,infrastructure
+VIC,TRANSPORT ZONE 2 - PRINCIPAL ROAD NETWORK,infrastructure
+VIC,TRANSPORT ZONE 3 - SIGNIFICANT MUNICIPAL ROAD,infrastructure
+VIC,TRANSPORT ZONE 4 - OTHER TRANSPORT USE,infrastructure
+VIC,URBAN FLOODWAY ZONE,waterway
+VIC,URBAN GROWTH ZONE,future_urban
+NSW,Agribusiness,rural
+NSW,Business Development,commercial
+NSW,Business Park,commercial
+NSW,Business Zone - Business Park,commercial
+NSW,Business Zone - Commercial Core,commercial
+NSW,Business Zone - Local Centre,commercial
+NSW,Business Zone - Mixed Use,mixed_use
+NSW,Commercial Centre,commercial
+NSW,Commercial Core,commercial
+NSW,Deferred Matter,not_zoned
+NSW,Drainage,infrastructure
+NSW,Employment,industrial
+NSW,Enterprise,industrial
+NSW,Enterprise Corridor,commercial
+NSW,Environment,conservation
+NSW,Environment Protection,conservation
+NSW,Environment and Recreation,recreation
+NSW,Environmental Conservation,conservation
+NSW,Environmental Living,rural_residential
+NSW,Environmental Management,conservation
+NSW,Environmental Protection (Habitat),conservation
+NSW,Environmental Protection (Wetlands and Littoral Rainforests),conservation
+NSW,Forestry,rural
+NSW,General Industrial,industrial
+NSW,General Residential,residential
+NSW,Heavy Industrial,industrial
+NSW,High Density Residential,residential
+NSW,Infrastructure,infrastructure
+NSW,Large Lot Residential,rural_residential
+NSW,Light Industrial,industrial
+NSW,Local Centre,commercial
+NSW,Low Density Residential,residential
+NSW,Marine Park,conservation
+NSW,Medium Density Residential,residential
+NSW,Metropolitan Centre,commercial
+NSW,Mixed Use,mixed_use
+NSW,National Parks and Nature Reserves,conservation
+NSW,Natural Waterways,waterway
+NSW,Neighbourhood Centre,commercial
+NSW,Open Space,recreation
+NSW,Parkland,recreation
+NSW,Permanent Park Preserve,recreation
+NSW,Port and Employment,infrastructure
+NSW,Primary Production,rural
+NSW,Primary Production Small Lots,rural
+NSW,Private Recreation,recreation
+NSW,Productivity Support,industrial
+NSW,Public Recreation,recreation
+NSW,Public Recreation - Regional,recreation
+NSW,Public Recreation – Preferred Locations,recreation
+NSW,Railways,infrastructure
+NSW,Recreation,recreation
+NSW,Recreation Zone - Private Recreation,recreation
+NSW,Recreation Zone - Public Recreation,recreation
+NSW,Recreational Waterways,waterway
+NSW,Regional Enterprise Zone,industrial
+NSW,Regional Open Space,recreation
+NSW,Regional Park,recreation
+NSW,Residential,residential
+NSW,Residential (Low Density),residential
+NSW,Residential Zone - Medium Density Residential,residential
+NSW,Residential – Business,mixed_use
+NSW,Road and Road Widening,infrastructure
+NSW,Rural,rural
+NSW,Rural Activity Zone,rural
+NSW,Rural Landscape,rural
+NSW,Settlement,village
+NSW,Special Activities,special_purpose
+NSW,Special Purposes Zone - Comminity,community
+NSW,Special Purposes Zone - Infrastructure,infrastructure
+NSW,Special Uses,special_purpose
+NSW,Tourism,special_purpose
+NSW,Tourist,special_purpose
+NSW,Transition,rural
+NSW,Unzoned,not_zoned
+NSW,Unzoned Land,not_zoned
+NSW,Urban,future_urban
+NSW,Urban Development,future_urban
+NSW,Urban Expansion,future_urban
+NSW,Village,village
+NSW,Waterfront Use,mixed_use
+NSW,Waterway,waterway
+NSW,Working Waterfront,waterway
+NSW,Working Waterways,waterway
+SA,Adelaide Park Lands,recreation
+SA,Business Neighbourhood,mixed_use
+SA,Capital City,commercial
+SA,Caravan and Tourist Park,special_purpose
+SA,City Living,residential
+SA,City Main Street,commercial
+SA,City Riverbank,special_purpose
+SA,Coastal Waters and Offshore Islands,waterway
+SA,Commonwealth Facilities,special_purpose
+SA,Community Facilities,community
+SA,Conservation,conservation
+SA,Deferred Urban,future_urban
+SA,Employment,industrial
+SA,Employment (Bulk Handling),industrial
+SA,Employment (Enterprise),industrial
+SA,Established Neighbourhood,residential
+SA,General Neighbourhood,residential
+SA,Golf Course Estate,special_purpose
+SA,Hills Face,conservation
+SA,Hills Neighbourhood,residential
+SA,Home Industry,mixed_use
+SA,Housing Diversity Neighbourhood,residential
+SA,Infrastructure,infrastructure
+SA,Infrastructure (Airfield),infrastructure
+SA,Infrastructure (Ferry and Marina Facilities),infrastructure
+SA,Local Activity Centre,commercial
+SA,Master Planned Neighbourhood,future_urban
+SA,Master Planned Renewal,future_urban
+SA,Master Planned Township,future_urban
+SA,Motorsport Park,special_purpose
+SA,Neighbourhood,residential
+SA,Open Space,recreation
+SA,Productive Rural Landscape,rural
+SA,Recreation,recreation
+SA,Remote Areas,rural
+SA,Residential Park,residential
+SA,Resource Extraction,industrial
+SA,Rural,rural
+SA,Rural Aquaculture,rural
+SA,Rural Horticulture,rural
+SA,Rural Intensive Enterprise,rural
+SA,Rural Living,rural_residential
+SA,Rural Neighbourhood,rural_residential
+SA,Rural Settlement,village
+SA,Rural Shack Settlement,village
+SA,Strategic Employment,industrial
+SA,Strategic Innovation,special_purpose
+SA,Suburban Activity Centre,commercial
+SA,Suburban Business,commercial
+SA,Suburban Main Street,commercial
+SA,Suburban Neighbourhood,residential
+SA,Tourism Development,special_purpose
+SA,Township,village
+SA,Township Activity Centre,commercial
+SA,Township Main Street,commercial
+SA,Township Neighbourhood,residential
+SA,Urban Activity Centre,commercial
+SA,Urban Corridor (Boulevard),mixed_use
+SA,Urban Corridor (Business),mixed_use
+SA,Urban Corridor (Living),mixed_use
+SA,Urban Corridor (Main Street),mixed_use
+SA,Urban Neighbourhood,residential
+SA,Urban Renewal Neighbourhood,residential
+SA,Waterfront Neighbourhood,residential
+SA,Workers' Settlement,village
+TAS,Agriculture,rural
+TAS,Central Business,commercial
+TAS,Commercial,commercial
+TAS,Community Purpose,community
+TAS,Environmental Living,rural_residential
+TAS,Environmental Management,conservation
+TAS,Future Urban,future_urban
+TAS,General Business,commercial
+TAS,General Industrial,industrial
+TAS,General Residential,residential
+TAS,Inner Residential,residential
+TAS,Landscape Conservation,conservation
+TAS,Light Industrial,industrial
+TAS,Local Business,commercial
+TAS,Low Density Residential,residential
+TAS,Major Tourism,special_purpose
+TAS,Open Space,recreation
+TAS,Particular Purpose,special_purpose
+TAS,Port and Marine,infrastructure
+TAS,Recreation,recreation
+TAS,Rural,rural
+TAS,Rural Living,rural_residential
+TAS,Rural Resource,rural
+TAS,Urban Mixed Use,mixed_use
+TAS,Utilities,infrastructure
+TAS,Village,village
+ACT,BROADACRE,rural
+ACT,BUSINESS ZONE,commercial
+ACT,COMMUNITY FACILITIES,community
+ACT,CORE ZONE,commercial
+ACT,DESIGNATED,not_zoned
+ACT,GENERAL INDUSTRY,industrial
+ACT,HIGH DENSITY RESIDENTIAL,residential
+ACT,"HILLS, RIDGES AND BUFFER AREAS",conservation
+ACT,INDUSTRIAL MIXED USE,industrial
+ACT,LEISURE AND ACCOMMODATION,special_purpose
+ACT,LOCAL CENTRE,commercial
+ACT,MEDIUM DENSITY RESIDENTIAL,residential
+ACT,MIXED USE,mixed_use
+ACT,MOUNTAINS AND BUSHLANDS,conservation
+ACT,RESTRICTED ACCESS RECREATION ZONE,recreation
+ACT,RIVER CORRIDOR,waterway
+ACT,RURAL,rural
+ACT,SERVICES,infrastructure
+ACT,SERVICES ZONE,commercial
+ACT,SUBURBAN,residential
+ACT,SUBURBAN CORE,residential
+ACT,TRANSPORT,infrastructure
+ACT,URBAN OPEN SPACE,recreation
+ACT,URBAN RESIDENTIAL,residential

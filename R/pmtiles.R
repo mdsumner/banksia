@@ -42,6 +42,11 @@ MAJOR <- c("motorway", "highway", "arterial")
 CLASS_COLOURS <- c(motorway = "#7f0000", highway = "#b30000", arterial = "#d7301f", sub_arterial = "#ef6548",
                    collector = "#fc8d59", local = "#737373", access = "#969696", track = "#a6761d", path = "#1b9e77",
                    busway = "#7570b3", ferry = "#1f78b4", rail = "#252525", other = "#bdbdbd")
+## zones_class.csv groups, after the usual planning-map colours
+GROUP_COLOURS <- c(residential = "#f4a6a6", rural_residential = "#f7d6b5", village = "#e07b7b", commercial = "#4a7fd6",
+                   mixed_use = "#c51b7d", industrial = "#6a3d9a", rural = "#e8e3a3", conservation = "#1b7837",
+                   recreation = "#7fbf7b", community = "#f1c232", infrastructure = "#969696", special_purpose = "#bf812d",
+                   future_urban = "#fdb863", waterway = "#6baed6", not_zoned = "#d9d9d9")
 STATE_COLOURS <- c(VIC = "#1b9e77", NSW = "#d95f02", QLD = "#7570b3", TAS = "#e7298a", ACT = "#66a61e",
                    SA = "#e6ab02", WA = "#a6761d", NT = "#1f78b4", OT = "#666666")
 ATTRIBUTION <- "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
@@ -59,7 +64,11 @@ DATASETS <- list(
   addresses = list(view = "addresses_core.sql", name = "addresses_core", title = "Addresses",
                    fields = c("state", "address_id", "address", "legal_parcel_id"),
                    attribution = "banksia: G-NAF (c) Geoscape Australia, Open G-NAF EULA (CC BY 4.0 with a use restriction on mailing); see the README",
-                   layers = list(addresses = list(minzoom = 14, maxzoom = 15, where = NULL))))
+                   layers = list(addresses = list(minzoom = 14, maxzoom = 15, where = NULL))),
+  ## zones are larger than parcels: from zoom 8 (a z8 tile is about 150 km), simplified below 14
+  zones = list(view = "zones_core.sql", name = "zones_core", title = "Planning zones",
+               fields = c("state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"), classes = "zones_class.csv",
+               layers = list(zones = list(minzoom = 8, maxzoom = 14, where = NULL))))
 
 ## the state files in the store (from the checksums: what is published)
 files <- sums$path[grepl("^[a-z]+/state=[A-Z]+/[a-z]+\\.parquet$", sums$path)]
@@ -150,6 +159,11 @@ style_for <- function(dataset, tiles) {
            paint = list(`fill-color` = match_on("state", STATE_COLOURS), `fill-opacity` = 0.25)),
       list(id = paste0(s, "-parcels-line"), type = "line", source = s, `source-layer` = "parcels",
            paint = list(`line-color` = "#1f4e45", `line-width` = list("interpolate", list("linear"), list("zoom"), 12, 0.2, 16, 1.2))))
+    else if (dataset == "zones") list(
+      list(id = paste0(s, "-zones-fill"), type = "fill", source = s, `source-layer` = "zones",
+           paint = list(`fill-color` = match_on("zone_group", GROUP_COLOURS), `fill-opacity` = 0.6)),
+      list(id = paste0(s, "-zones-line"), type = "line", source = s, `source-layer` = "zones",
+           paint = list(`line-color` = "#555555", `line-width` = list("interpolate", list("linear"), list("zoom"), 8, 0.1, 15, 0.8))))
     else if (dataset == "addresses") list(
       list(id = paste0(s, "-addresses"), type = "circle", source = s, `source-layer` = "addresses",
            paint = list(`circle-color` = "#08519c", `circle-opacity` = 0.8, `circle-stroke-color` = "#ffffff",
@@ -164,8 +178,8 @@ style_for <- function(dataset, tiles) {
     })
   }), recursive = FALSE)
   legend <- switch(dataset, cadastre = STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))],
-                   addresses = c(address = "#08519c"), CLASS_COLOURS)
-  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = "by state", addresses = "(default geocode)", "by class")),
+                   addresses = c(address = "#08519c"), zones = GROUP_COLOURS, CLASS_COLOURS)
+  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = "by state", addresses = "(default geocode)", zones = "by group", "by class")),
        metadata = list(legend = unname(Map(function(v, k) list(label = v, value = v, color = k), names(legend), unname(legend))),
                        attribution = ds$attribution %||% ATTRIBUTION),
        sources = src, layers = unname(layers))

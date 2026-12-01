@@ -127,7 +127,8 @@ function urls(it) {
   return { https, s3: `${state.cat.s3}/${it.path}`, vsicurl: `/vsicurl/${https}` };
 }
 function crsHow(s) {
-  if (s.ct) return `moved from ${s.request_crs} by EPSG:8447 (ICSM conformal + distortion grid), named explicitly`;
+  if (s.ct) return `moved from ${s.request_crs} by EPSG:8447 (ICSM conformal + distortion grid), named explicitly` +
+    (s.ct2 ? `; beyond the grid (${s.ct2_where}) by EPSG:${s.ct2.replace(/.*::/, "")}` : "");
   if (s.native_crs === s.request_crs) return `served in ${s.request_crs}`;
   return `stored in ${s.native_crs}; the service's ${s.request_crs} output checked against EPSG:8447`;
 }

@@ -1,0 +1,458 @@
+{
+  "version": 8,
+  "name": "Planning zones by group",
+  "metadata": {
+    "legend": [
+      {
+        "label": "residential",
+        "value": "residential",
+        "color": "#f4a6a6"
+      },
+      {
+        "label": "rural_residential",
+        "value": "rural_residential",
+        "color": "#f7d6b5"
+      },
+      {
+        "label": "village",
+        "value": "village",
+        "color": "#e07b7b"
+      },
+      {
+        "label": "commercial",
+        "value": "commercial",
+        "color": "#4a7fd6"
+      },
+      {
+        "label": "mixed_use",
+        "value": "mixed_use",
+        "color": "#c51b7d"
+      },
+      {
+        "label": "industrial",
+        "value": "industrial",
+        "color": "#6a3d9a"
+      },
+      {
+        "label": "rural",
+        "value": "rural",
+        "color": "#e8e3a3"
+      },
+      {
+        "label": "conservation",
+        "value": "conservation",
+        "color": "#1b7837"
+      },
+      {
+        "label": "recreation",
+        "value": "recreation",
+        "color": "#7fbf7b"
+      },
+      {
+        "label": "community",
+        "value": "community",
+        "color": "#f1c232"
+      },
+      {
+        "label": "infrastructure",
+        "value": "infrastructure",
+        "color": "#969696"
+      },
+      {
+        "label": "special_purpose",
+        "value": "special_purpose",
+        "color": "#bf812d"
+      },
+      {
+        "label": "future_urban",
+        "value": "future_urban",
+        "color": "#fdb863"
+      },
+      {
+        "label": "waterway",
+        "value": "waterway",
+        "color": "#6baed6"
+      },
+      {
+        "label": "not_zoned",
+        "value": "not_zoned",
+        "color": "#d9d9d9"
+      }
+    ],
+    "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+  },
+  "sources": {
+    "act": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/act.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "nsw": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/nsw.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "sa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/sa.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "tas": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/tas.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
+    "vic": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/vic.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    }
+  },
+  "layers": [
+    {
+      "id": "act-zones-fill",
+      "type": "fill",
+      "source": "act",
+      "source-layer": "zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "zone_group"
+          ],
+          "residential",
+          "#f4a6a6",
+          "rural_residential",
+          "#f7d6b5",
+          "village",
+          "#e07b7b",
+          "commercial",
+          "#4a7fd6",
+          "mixed_use",
+          "#c51b7d",
+          "industrial",
+          "#6a3d9a",
+          "rural",
+          "#e8e3a3",
+          "conservation",
+          "#1b7837",
+          "recreation",
+          "#7fbf7b",
+          "community",
+          "#f1c232",
+          "infrastructure",
+          "#969696",
+          "special_purpose",
+          "#bf812d",
+          "future_urban",
+          "#fdb863",
+          "waterway",
+          "#6baed6",
+          "not_zoned",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "act-zones-line",
+      "type": "line",
+      "source": "act",
+      "source-layer": "zones",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "nsw-zones-fill",
+      "type": "fill",
+      "source": "nsw",
+      "source-layer": "zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "zone_group"
+          ],
+          "residential",
+          "#f4a6a6",
+          "rural_residential",
+          "#f7d6b5",
+          "village",
+          "#e07b7b",
+          "commercial",
+          "#4a7fd6",
+          "mixed_use",
+          "#c51b7d",
+          "industrial",
+          "#6a3d9a",
+          "rural",
+          "#e8e3a3",
+          "conservation",
+          "#1b7837",
+          "recreation",
+          "#7fbf7b",
+          "community",
+          "#f1c232",
+          "infrastructure",
+          "#969696",
+          "special_purpose",
+          "#bf812d",
+          "future_urban",
+          "#fdb863",
+          "waterway",
+          "#6baed6",
+          "not_zoned",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "nsw-zones-line",
+      "type": "line",
+      "source": "nsw",
+      "source-layer": "zones",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "sa-zones-fill",
+      "type": "fill",
+      "source": "sa",
+      "source-layer": "zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "zone_group"
+          ],
+          "residential",
+          "#f4a6a6",
+          "rural_residential",
+          "#f7d6b5",
+          "village",
+          "#e07b7b",
+          "commercial",
+          "#4a7fd6",
+          "mixed_use",
+          "#c51b7d",
+          "industrial",
+          "#6a3d9a",
+          "rural",
+          "#e8e3a3",
+          "conservation",
+          "#1b7837",
+          "recreation",
+          "#7fbf7b",
+          "community",
+          "#f1c232",
+          "infrastructure",
+          "#969696",
+          "special_purpose",
+          "#bf812d",
+          "future_urban",
+          "#fdb863",
+          "waterway",
+          "#6baed6",
+          "not_zoned",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "sa-zones-line",
+      "type": "line",
+      "source": "sa",
+      "source-layer": "zones",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "tas-zones-fill",
+      "type": "fill",
+      "source": "tas",
+      "source-layer": "zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "zone_group"
+          ],
+          "residential",
+          "#f4a6a6",
+          "rural_residential",
+          "#f7d6b5",
+          "village",
+          "#e07b7b",
+          "commercial",
+          "#4a7fd6",
+          "mixed_use",
+          "#c51b7d",
+          "industrial",
+          "#6a3d9a",
+          "rural",
+          "#e8e3a3",
+          "conservation",
+          "#1b7837",
+          "recreation",
+          "#7fbf7b",
+          "community",
+          "#f1c232",
+          "infrastructure",
+          "#969696",
+          "special_purpose",
+          "#bf812d",
+          "future_urban",
+          "#fdb863",
+          "waterway",
+          "#6baed6",
+          "not_zoned",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "tas-zones-line",
+      "type": "line",
+      "source": "tas",
+      "source-layer": "zones",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "vic-zones-fill",
+      "type": "fill",
+      "source": "vic",
+      "source-layer": "zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "zone_group"
+          ],
+          "residential",
+          "#f4a6a6",
+          "rural_residential",
+          "#f7d6b5",
+          "village",
+          "#e07b7b",
+          "commercial",
+          "#4a7fd6",
+          "mixed_use",
+          "#c51b7d",
+          "industrial",
+          "#6a3d9a",
+          "rural",
+          "#e8e3a3",
+          "conservation",
+          "#1b7837",
+          "recreation",
+          "#7fbf7b",
+          "community",
+          "#f1c232",
+          "infrastructure",
+          "#969696",
+          "special_purpose",
+          "#bf812d",
+          "future_urban",
+          "#fdb863",
+          "waterway",
+          "#6baed6",
+          "not_zoned",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "vic-zones-line",
+      "type": "line",
+      "source": "vic",
+      "source-layer": "zones",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    }
+  ]
+}

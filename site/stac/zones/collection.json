@@ -1,0 +1,360 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "zones",
+  "title": "Planning zones",
+  "description": "Planning scheme zones from every state and territory that publishes them openly and statewide, one GeoParquet per state with the custodian's own fields, GDA2020; each zone also in a common group (residential, commercial, industrial, rural, conservation, ...). 146,776 zone polygons in 5 files (ACT, NSW, SA, TAS, VIC): one item per state file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns, with a common zone group from the `class_crosswalk` asset. Licences: CC BY 4.0 Australian Capital Territory; CC BY 4.0 State of NSW (Department of Planning, Housing and Infrastructure); CC BY 4.0 Government of South Australia (Department for Housing and Urban Development); CC BY 3.0 AU (State of Tasmania, theLIST); CC BY 4.0 State of Victoria (DTP); attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "zones",
+    "zone polygons",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "SA",
+    "TAS",
+    "VIC"
+  ],
+  "license": "other",
+  "providers": [
+    {
+      "name": "Australian Capital Territory",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=25c5e16b3efd41cfbc4e1a5ba13d17f2",
+      "description": "Custodian of the ACT data (CC BY 4.0 Australian Capital Territory)."
+    },
+    {
+      "name": "State of New South Wales (Department of Planning, Housing and Infrastructure)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.planningportal.nsw.gov.au/opendata/dataset/environment-planning-instrument-local-environmental-plan-land-zoning",
+      "description": "Custodian of the NSW data (CC BY 4.0 State of NSW (Department of Planning, Housing and Infrastructure))."
+    },
+    {
+      "name": "Government of South Australia (Department for Housing and Urban Development)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.sa.gov.au/data/dataset/planning-and-design-code-zones",
+      "description": "Custodian of the SA data (CC BY 4.0 Government of South Australia (Department for Housing and Urban Development))."
+    },
+    {
+      "name": "State of Tasmania (theLIST)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.source.coop/mdsumner/thelist-opendata/geoparquet/tasmanian_planning_scheme_zones/statewide/tasmanian_planning_scheme_zones_statewide.parquet",
+      "description": "Custodian of the TAS data (CC BY 3.0 AU (State of Tasmania, theLIST))."
+    },
+    {
+      "name": "State of Victoria (Department of Transport and Planning)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://discover.data.vic.gov.au/dataset/vicmap-planning-planning-scheme-zone-polygon",
+      "description": "Custodian of the VIC data (CC BY 4.0 State of Victoria (DTP))."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          129.001847,
+          -43.861141,
+          159.340582,
+          -25.996378
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-01T06:48:37Z",
+          "2026-12-01T07:24:09Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-01T07:24:09Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Planning zones documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/3.0/au/",
+      "type": "text/html",
+      "title": "CC BY 3.0 AU"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=25c5e16b3efd41cfbc4e1a5ba13d17f2",
+      "type": "text/html",
+      "title": "Source, ACT: Australian Capital Territory"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.planningportal.nsw.gov.au/opendata/dataset/environment-planning-instrument-local-environmental-plan-land-zoning",
+      "type": "text/html",
+      "title": "Source, NSW: State of New South Wales (Department of Planning, Housing and Infrastructure)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.sa.gov.au/data/dataset/planning-and-design-code-zones",
+      "type": "text/html",
+      "title": "Source, SA: Government of South Australia (Department for Housing and Urban Development)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/mdsumner/thelist-opendata/geoparquet/tasmanian_planning_scheme_zones/statewide/tasmanian_planning_scheme_zones_statewide.parquet",
+      "type": "text/html",
+      "title": "Source, TAS: State of Tasmania (theLIST)"
+    },
+    {
+      "rel": "via",
+      "href": "https://discover.data.vic.gov.au/dataset/vicmap-planning-planning-scheme-zone-polygon",
+      "type": "text/html",
+      "title": "Source, VIC: State of Victoria (Department of Transport and Planning)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=zones",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-act/zones-act.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-nsw/zones-nsw.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-sa/zones-sa.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-tas/zones-tas.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-vic/zones-vic.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Victoria"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones ACT (vector tiles)",
+      "pmtiles:layers": [
+        "zones"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones NSW (vector tiles)",
+      "pmtiles:layers": [
+        "zones"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones SA (vector tiles)",
+      "pmtiles:layers": [
+        "zones"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones TAS (vector tiles)",
+      "pmtiles:layers": [
+        "zones"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones VIC (vector tiles)",
+      "pmtiles:layers": [
+        "zones"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/zones/zones_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (zones_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 4089,
+      "file:checksum": "1220d0d2be1a66d0cbab9b8bc650b3db641e6c551250fd381ca94cab7d0eb83f3533"
+    },
+    "class_crosswalk": {
+      "href": "https://data.source.coop/mdsumner/banksia/zones/zones_class.csv",
+      "type": "text/csv",
+      "title": "Zone group crosswalk: each state's zone to banksia's common group",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 8584,
+      "file:checksum": "12205a176fa1e5e948f8a2223d968dd1a5c4daa169af0c8fe4e67d128b6d6f893a7e"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Planning zones (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 18122,
+      "file:checksum": "1220b7a59c37b08d7e63a4fae379b9873a01dd5ba0ecef2107415403553afa6c77b1"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones ACT (vector tiles, layers zones)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2617429,
+      "file:checksum": "12206ae8f8fb7a18d0bec6d1a27bd11e83fc03cd0939adffa916650c252c404df3ee"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones NSW (vector tiles, layers zones)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 86543793,
+      "file:checksum": "12202000a4e2602915fcdec2e314121273ab5809dd238198c9a736573bdabc1d5e1e"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones SA (vector tiles, layers zones)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 17380181,
+      "file:checksum": "1220ee9430e2b713e30c25f816f40c1d2c49ac6d57f2f748781272bc4e42477bc5bf"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones TAS (vector tiles, layers zones)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 28115265,
+      "file:checksum": "122096ab832d6ef1dbd9bb7ffdca88fa3e79ef477ffbb6c49776632e9f8201210118"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones VIC (vector tiles, layers zones)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 53479849,
+      "file:checksum": "12201d0dac211be25e1e4e8930e0c76fdcee8c9b0a3622cd2ad8ee385b9be1821497"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Planning zones by group",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 10056,
+      "file:checksum": "1220fa3fd124cdc127dd3a6af4baf80aaca7bcb9732f8aa147f4cf3b9999a5f2186e"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 31915,
+      "file:checksum": "122097210a70dc3808cb75b1dc539f4ec69865aea3915abd0f8d0182e597ba2ac585"
+    }
+  }
+}

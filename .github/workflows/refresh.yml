@@ -88,6 +88,8 @@ jobs:
             id: "^roads/(vic|nsw|qld|sa|wa|tas|act)$"
           - dataset: addresses      # G-NAF: quarterly, so most months this redoes the same release
             id: "^addresses/"
+          - dataset: zones
+            id: "^zones/"
     env:
       ID: ${{ github.event.inputs.only || matrix.id }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SOURCE_COOP_ACCESS_KEY_ID }}

@@ -618,11 +618,23 @@
     "path": "pmtiles/zones/act.pmtiles",
     "dataset": "zones",
     "state": "ACT",
-    "layers": ["zones"],
+    "layers": [
+      "zones"
+    ],
     "zooms": {
-      "zones": [8, 14]
+      "zones": [
+        8,
+        14
+      ]
     },
-    "fields": ["state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"],
+    "fields": [
+      "state",
+      "zone_id",
+      "scheme",
+      "zone_code",
+      "zone_name",
+      "zone_group"
+    ],
     "bytes": 2617429,
     "sha256": "6ae8f8fb7a18d0bec6d1a27bd11e83fc03cd0939adffa916650c252c404df3ee",
     "source": "zones/state=ACT/act.parquet",
@@ -634,11 +646,23 @@
     "path": "pmtiles/zones/nsw.pmtiles",
     "dataset": "zones",
     "state": "NSW",
-    "layers": ["zones"],
+    "layers": [
+      "zones"
+    ],
     "zooms": {
-      "zones": [8, 14]
+      "zones": [
+        8,
+        14
+      ]
     },
-    "fields": ["state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"],
+    "fields": [
+      "state",
+      "zone_id",
+      "scheme",
+      "zone_code",
+      "zone_name",
+      "zone_group"
+    ],
     "bytes": 86543793,
     "sha256": "2000a4e2602915fcdec2e314121273ab5809dd238198c9a736573bdabc1d5e1e",
     "source": "zones/state=NSW/nsw.parquet",
@@ -646,15 +670,43 @@
     "tiles_md5": "b043867b38c41c3cdc4dca199461162f",
     "built": "2026-12-01T07:53:29Z"
   },
-  "zones/SA": {
-    "path": "pmtiles/zones/sa.pmtiles",
+  "zones/QLD": {
+    "path": "pmtiles/zones/qld.pmtiles",
     "dataset": "zones",
-    "state": "SA",
+    "state": "QLD",
     "layers": ["zones"],
     "zooms": {
       "zones": [8, 14]
     },
     "fields": ["state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"],
+    "bytes": 59052781,
+    "sha256": "812765ba408eb125c99aed542d447d73774e1aaf94bace0583850838dbeb787c",
+    "source": ["zones/state=QLD/brisbane.parquet", "zones/state=QLD/bundaberg.parquet", "zones/state=QLD/goldcoast.parquet", "zones/state=QLD/logan.parquet", "zones/state=QLD/moretonbay.parquet", "zones/state=QLD/rockhampton.parquet", "zones/state=QLD/sunshinecoast.parquet", "zones/state=QLD/townsville.parquet"],
+    "source_sha256": "81b9f981fa98d23cfdbd1c6912e5c05028d5846cf0797de66ae5fc6e8cc6db20",
+    "tiles_md5": "b043867b38c41c3cdc4dca199461162f",
+    "built": "2026-12-01T11:08:18Z"
+  },
+  "zones/SA": {
+    "path": "pmtiles/zones/sa.pmtiles",
+    "dataset": "zones",
+    "state": "SA",
+    "layers": [
+      "zones"
+    ],
+    "zooms": {
+      "zones": [
+        8,
+        14
+      ]
+    },
+    "fields": [
+      "state",
+      "zone_id",
+      "scheme",
+      "zone_code",
+      "zone_name",
+      "zone_group"
+    ],
     "bytes": 17380181,
     "sha256": "ee9430e2b713e30c25f816f40c1d2c49ac6d57f2f748781272bc4e42477bc5bf",
     "source": "zones/state=SA/sa.parquet",
@@ -666,11 +718,23 @@
     "path": "pmtiles/zones/tas.pmtiles",
     "dataset": "zones",
     "state": "TAS",
-    "layers": ["zones"],
+    "layers": [
+      "zones"
+    ],
     "zooms": {
-      "zones": [8, 14]
+      "zones": [
+        8,
+        14
+      ]
     },
-    "fields": ["state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"],
+    "fields": [
+      "state",
+      "zone_id",
+      "scheme",
+      "zone_code",
+      "zone_name",
+      "zone_group"
+    ],
     "bytes": 28115265,
     "sha256": "96ab832d6ef1dbd9bb7ffdca88fa3e79ef477ffbb6c49776632e9f8201210118",
     "source": "zones/state=TAS/tas.parquet",
@@ -682,11 +746,23 @@
     "path": "pmtiles/zones/vic.pmtiles",
     "dataset": "zones",
     "state": "VIC",
-    "layers": ["zones"],
+    "layers": [
+      "zones"
+    ],
     "zooms": {
-      "zones": [8, 14]
+      "zones": [
+        8,
+        14
+      ]
     },
-    "fields": ["state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"],
+    "fields": [
+      "state",
+      "zone_id",
+      "scheme",
+      "zone_code",
+      "zone_name",
+      "zone_group"
+    ],
     "bytes": 53479849,
     "sha256": "1d0dac211be25e1e4e8930e0c76fdcee8c9b0a3622cd2ad8ee385b9be1821497",
     "source": "zones/state=VIC/vic.parquet",

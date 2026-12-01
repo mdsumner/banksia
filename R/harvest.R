@@ -4,7 +4,9 @@
 ## per source, the custodian's own fields, GDA2020 (EPSG:7844), multi geometries
 ## with curves linearised, rows sorted by bbox with a bbox covering column.
 ## Every source harvested appends a row to manifest/harvest.csv (service count
-## at the start, rows written, distinct keys, file size).
+## at the start, rows written, distinct keys, file size). A state can have more
+## than one source where no statewide layer exists: Queensland's planning zones
+## are one file per council, 'area' naming the part of the state it covers.
 ##
 ## Routes (sources.csv 'route'):
 ##   arcgis   ArcGIS REST layer, keyset-paged on its object id ('sort'):
@@ -25,7 +27,9 @@
 ##            statewide files, the SA roads zip. 'request_crs' is given to GDAL
 ##            as the source CRS, since some files carry none (GeoJSON reports
 ##            WGS 84 whatever it holds). 'sort' fid: a source with no key of
-##            its own keeps its row number as column fid (SA planning zones)
+##            its own keeps its row number as column fid (SA planning zones);
+##            a key that is the source's FID column keeps its name (Bundaberg's
+##            geodatabase OBJECTID)
 ##   kml      a KML/KMZ exported by ArcGIS (Layer to KML), whose fields are not
 ##            KML fields but an HTML table in each <description>: the layer is
 ##            staged by GDAL, DuckDB reads each table's name/value pairs (every
@@ -51,7 +55,11 @@
 ## (PROJ_NETWORK=ON). Where a source reaches beyond the grid (NSW planning
 ## zones on Lord Howe Island, 600 km offshore) 'ct2_where' selects those
 ## features and 'ct2' moves them: EPSG:8048, the national 7-parameter Helmert,
-## the only GDA94 to GDA2020 operation there.
+## the only GDA94 to GDA2020 operation there. Some services hold Web Mercator
+## (3857) made from either datum: they are requested as stored and 'ct'
+## unprojects them, adding the grid when the coordinates are GDA94 ones. Which
+## datum was measured against the GDA2020 cadastre, along shared boundaries
+## (Queensland planning zones: Sunshine Coast GDA94, Moreton Bay GDA2020).
 ##
 ## Staging, resumable: pages are fetched to <STAGE>/<dataset>/<id>/w<k>/pages/;
 ## every BATCH_ROWS rows they are combined (gdal vector concat) into
@@ -316,11 +324,17 @@ harvest_file <- function(s, multi = TRUE, dsn = s$dsn, layer = s$layer) {
   out <- out_path(s); local <- !startsWith(DEST, "/vsi")
   to <- if (local) paste0(out, ".tmp") else out   # not *.parquet: globs over state=*/ must not see it
   if (local) unlink(to)
+  ## sort 'fid': a source with no key of its own keeps its row number as column fid. A key
+  ## that is the source's FID column (a geodatabase's OBJECTID) is not a field to GDAL, so
+  ## it is kept the same way, under its own name
+  fid <- if (identical(s$sort, "fid")) "fid" else if (!DRY) {
+    f <- tryCatch(ogr_json(dsn, if (!is.na(layer)) layer)$fidColumnName[1], error = function(e) NULL)
+    if (identical(f, s$sort)) f
+  }
   run <- function(ct, where, dest, final) sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
     if (!is.na(ct)) c("-ct", ct), if (!is.null(where)) c("-where", where),
     "-nlt", "CONVERT_TO_LINEAR", if (multi) c("-nlt", "PROMOTE_TO_MULTI"),
-    ## sort 'fid': a source with no key of its own keeps its row number
-    if (identical(s$sort, "fid")) c("-preserve_fid", "-lco", "FID=fid"),
+    if (!is.null(fid)) c("-preserve_fid", "-lco", paste0("FID=", fid)),
     if (final) as.vector(rbind("-lco", lco)), dest, dsn, if (!is.na(layer)) layer))
   if (is.na(s$ct2)) {
     st <- run(s$ct, NULL, to, TRUE)

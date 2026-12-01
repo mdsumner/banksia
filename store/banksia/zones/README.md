@@ -4,11 +4,15 @@ Part of [Australian Open Spatial Data (banksia)](../README.md).
 
 The planning scheme zones of every state and territory that publishes them
 openly and statewide: Victoria, New South Wales, the ACT, Tasmania and South
-Australia, about 147,000 zone polygons. Each is harvested from its custodian's
-public service or bulk file into GeoParquet in GDA2020 (EPSG:7844), one file
-per state, with the custodian's own fields. A core view (DuckDB) gives every
-state the same columns and a common zone group (residential, commercial,
-industrial, rural, conservation and so on).
+Australia. Queensland has no statewide zoning, as each council makes its own
+scheme, so its zones are those of the eight councils that publish theirs
+openly: Brisbane, Gold Coast, Moreton Bay, Logan, Sunshine Coast, Townsville,
+Bundaberg and Rockhampton, home to about two-thirds of Queenslanders. About
+515,000 zone polygons in all. Each is harvested from its custodian's public
+service or bulk file into GeoParquet in GDA2020 (EPSG:7844), one file per
+state (per council in Queensland), with the custodian's own fields. A core view
+(DuckDB) gives every file the same columns and a common zone group
+(residential, commercial, industrial, rural, conservation and so on).
 
 A zone says what a scheme allows on a piece of land. Zones answer "what zone is
 this place in" by location: an address point within a zone, or a land parcel's
@@ -17,15 +21,17 @@ interior point (examples below).
 Code that built this: https://github.com/mdsumner/banksia (MIT). The data
 belongs to the custodians and keeps their licences (below).
 
-Not here: Queensland, where each of the 77 councils makes its own planning
-scheme and no statewide zoning is published (a number of councils publish
-theirs openly; they may be added council by council); Western Australia, whose
-zones are published under a licence that allows internal use only; and the
-Northern Territory, whose zones are not published openly.
+Not here: the rest of Queensland's 77 councils. Of the larger ones, Ipswich
+publishes only its superseded 2006 scheme and Toowoomba's licence is
+non-commercial; for Cairns, Redland and Mackay no zoning data was found, and
+Fraser Coast's is a file from 2014. The smaller councils have not been
+surveyed. Also not here: Western Australia, whose zones are published under a
+licence that allows internal use only; and the Northern Territory, whose zones
+are not published openly.
 
 ## What is here
 
-    zones/state=<STATE>/<id>.parquet   one GeoParquet per state (hive-partitioned by state)
+    zones/state=<STATE>/<id>.parquet   one GeoParquet per state, per council in QLD (hive-partitioned by state)
     zones/zones_core.sql               DuckDB view zones_core: the same columns for every state
     zones/zones_class.csv              the zone group crosswalk the view uses
     zones/README.md                    this file
@@ -38,42 +44,54 @@ Northern Territory, whose zones are not published openly.
 | TAS | `zones/state=TAS/tas.parquet` | 13,516 | 78 MB | Tasmanian Planning Scheme zones and interim planning scheme zoning, via the statewide files in [thelist-opendata](https://source.coop/mdsumner/thelist-opendata) |
 | ACT | `zones/state=ACT/act.parquet` | 5,931 | 5 MB | ACTmapi, Territory Plan Land Use Zones |
 | SA | `zones/state=SA/sa.parquet` | 5,405 | 32 MB | Planning and Design Code Zones |
+| QLD | `zones/state=QLD/sunshinecoast.parquet` | 106,204 | 14 MB | Sunshine Coast Council, Planning Scheme 2014 zoning |
+| QLD | `zones/state=QLD/townsville.parquet` | 89,395 | 10 MB | Townsville City Council, City Planning Scheme zoning |
+| QLD | `zones/state=QLD/bundaberg.parquet` | 56,050 | 7 MB | Bundaberg Regional Council, Planning Scheme 2015 zones (file geodatabase on data.gov.au) |
+| QLD | `zones/state=QLD/rockhampton.parquet` | 48,456 | 5 MB | Rockhampton Regional Council, Land Use Zones |
+| QLD | `zones/state=QLD/brisbane.parquet` | 26,266 | 14 MB | Brisbane City Council, City Plan 2014 zoning |
+| QLD | `zones/state=QLD/goldcoast.parquet` | 20,530 | 13 MB | City of Gold Coast, City Plan version 13 zones |
+| QLD | `zones/state=QLD/moretonbay.parquet` | 13,950 | 11 MB | City of Moreton Bay, planning scheme zones |
+| QLD | `zones/state=QLD/logan.parquet` | 6,920 | 5 MB | Logan City Council, Planning Scheme 2015 zone map |
 
-146,776 zones, harvested 2026-12-01. Each file has the service's own count at
-the start of its harvest, with no repeated zone keys.
+514,547 zones (146,776 in the five states, 367,771 in the eight Queensland
+councils), harvested 2026-12-01. Each file has the service's own count at the
+start of its harvest, with no repeated zone keys.
 
 ## The core view and the zone groups
 
-`zones_core.sql` gives every state the columns `state`, `zone_id`, `scheme`
+`zones_core.sql` gives every file the columns `state`, `zone_id`, `scheme`
 (the planning scheme or instrument), `zone_code`, `zone_name` (both as the
 custodian writes them), `zone_native` (the name the crosswalk is keyed on),
 `zone_group` and `geometry`. The file documents each column per state.
 
 `zone_group` is banksia's reading of each zone's purpose, one of 15 groups,
-from `zones_class.csv` (240 rows: every zone name in the five states). It is
+from `zones_class.csv` (323 rows: every zone name in the files). It is
 not a custodian's classification: where a scheme's zone could sit in two
 groups, the crosswalk picks one, and the native code and name are always
 beside it.
 
 | Group | Zones | For example |
 |---|---|---|
-| `residential` | 20,181 | VIC General Residential, NSW R2 Low Density Residential, ACT RZ1 Suburban, SA Neighbourhood |
-| `rural_residential` | 5,703 | Rural living, large lots: VIC Rural Living, NSW R5 Large Lot Residential, NSW and TAS Environmental Living |
-| `village` | 2,992 | Small settlements: VIC Township, NSW RU5 Village, TAS Village, SA Township |
-| `commercial` | 8,169 | Centres, business and commercial zones: VIC Commercial 1 and 2, NSW E1 Local Centre, ACT CZ1 Core |
-| `mixed_use` | 2,141 | VIC Mixed Use, NSW MU1, ACT CZ5, SA Urban Corridor |
-| `industrial` | 4,817 | Industry and employment: VIC Industrial 1-3, NSW E3 Productivity Support and E4 General Industrial, SA Employment |
-| `rural` | 16,109 | Farming and primary production: VIC Farming and Green Wedge, NSW RU1 and RU2, TAS Agriculture and Rural |
-| `conservation` | 27,968 | NSW C1 National Parks and Nature Reserves, C2 and C3, VIC Public Conservation and Resource, TAS Environmental Management |
-| `recreation` | 32,664 | Parks and open space: VIC Public Park and Recreation, NSW RE1 and RE2, ACT PRZ1 |
-| `community` | 6,083 | Schools, hospitals, cemeteries, council land: VIC Public Use 2-7, ACT CF, TAS Community Purpose |
-| `infrastructure` | 13,987 | Roads, rail, utilities, ports: VIC Transport and Public Use 1, NSW SP2, ACT TSZ1 |
-| `special_purpose` | 2,217 | Zones for a particular site or use: VIC Special Use and Comprehensive Development, NSW SP1 and SP3, TAS Particular Purpose |
-| `future_urban` | 498 | Land set aside for later urban development: VIC Urban Growth, TAS Future Urban, SA Deferred Urban and Master Planned |
+| `residential` | 255,177 | VIC General Residential, NSW R2 Low Density Residential, ACT RZ1 Suburban, SA Neighbourhood, QLD Low density residential |
+| `rural_residential` | 33,714 | Rural living, large lots: VIC Rural Living, NSW R5 Large Lot Residential, NSW and TAS Environmental Living, QLD Rural residential |
+| `village` | 3,743 | Small settlements: VIC Township, NSW RU5 Village, TAS Village, SA and QLD Township |
+| `commercial` | 17,410 | Centres, business and commercial zones: VIC Commercial 1 and 2, NSW E1 Local Centre, ACT CZ1 Core, QLD Principal to Neighbourhood centre |
+| `mixed_use` | 3,808 | VIC Mixed Use, NSW MU1, ACT CZ5, SA Urban Corridor, QLD Mixed use |
+| `industrial` | 13,059 | Industry and employment: VIC Industrial 1-3, NSW E3 Productivity Support and E4 General Industrial, SA Employment, QLD Low to High impact industry |
+| `rural` | 65,918 | Farming and primary production: VIC Farming and Green Wedge, NSW RU1 and RU2, TAS Agriculture and Rural, QLD Rural and Limited development (constrained land) |
+| `conservation` | 32,568 | NSW C1 National Parks and Nature Reserves, C2 and C3, VIC Public Conservation and Resource, TAS Environmental Management, QLD Environmental management and conservation |
+| `recreation` | 48,297 | Parks and open space: VIC Public Park and Recreation, NSW RE1 and RE2, ACT PRZ1, QLD Open space and Sport and recreation |
+| `community` | 11,219 | Schools, hospitals, cemeteries, council land: VIC Public Use 2-7, ACT CF, TAS Community Purpose, QLD Community facilities |
+| `infrastructure` | 13,992 | Roads, rail, utilities, ports: VIC Transport and Public Use 1, NSW SP2, ACT TSZ1 |
+| `special_purpose` | 4,409 | Zones for a particular site or use: VIC Special Use and Comprehensive Development, NSW SP1 and SP3, TAS Particular Purpose, QLD Special purpose and Tourism |
+| `future_urban` | 6,917 | Land set aside for later urban development: VIC Urban Growth, TAS Future Urban, SA Deferred Urban and Master Planned, QLD Emerging community |
 | `waterway` | 2,281 | NSW W1-W4, VIC Urban Floodway, ACT River Corridor, SA Coastal Waters |
-| `not_zoned` | 966 | Land a scheme covers but does not zone: VIC Commonwealth land, NSW Deferred Matters and unzoned land, ACT Designated (National Capital Plan) land |
+| `not_zoned` | 1,823 | Land a scheme covers but does not zone: VIC Commonwealth land, NSW Deferred Matters and unzoned land, ACT Designated (National Capital Plan) land, QLD Priority Development Areas (the State's) and unzoned land |
 
-The counts are zone polygons, not areas or parcels.
+The counts are zone polygons, not areas or parcels: Sunshine Coast,
+Townsville, Bundaberg and Rockhampton split their zones by parcel, so most of
+the residential polygons are theirs. 212 Rockhampton polygons have no zone and
+no group.
 
 ## Reading it
 
@@ -134,6 +152,18 @@ each parcel, since a parcel's edge and a zone's edge rarely coincide exactly
     SELECT p.parcel_id, z.zone_code, z.zone_group
     FROM p JOIN z ON ST_Within(p.pt, z.geometry);
 
+Queensland addresses to the zone of their council, where one is here
+(3,328,715 addresses; 2,090,413, or 63%, fall in one of the eight councils'
+zones; about 25 seconds over S3). Take distinct zones per address: Brisbane
+maps both the zone and the Priority Development Area over it, and councils
+that split zones by parcel repeat a zone for each lot of a strata building:
+
+    WITH a AS (SELECT ADDRESS_DETAIL_PID AS address_id, geometry
+               FROM read_parquet('s3://us-west-2.opendata.source.coop/mdsumner/banksia/addresses/state=QLD/*.parquet')),
+         z AS (SELECT * FROM zones_core WHERE state = 'QLD')
+    SELECT DISTINCT a.address_id, z.scheme, z.zone_name, z.zone_group
+    FROM a JOIN z ON ST_Within(a.geometry, z.geometry);
+
 A parcel split between zones gets the zone of its interior point; for every
 zone a parcel touches, join on `ST_Intersects(parcel geometry, zone geometry)`
 and weigh by the area of the intersection.
@@ -183,19 +213,47 @@ but 234 fall in a zone); or work in a window, filtering both sides by `geometry_
   overlays are not here. The file has no key of its own, so `fid` is its row
   number in that release (not stable from one release to the next). Its
   `.prj` is an ESRI GDA2020 definition, so EPSG:7844 is assigned.
-- Geometry is as published: 268 zones fail `ST_IsValid` (NSW 131, VIC 91, TAS
-  31, SA 15); use `ST_MakeValid` where that matters. Some are very large
-  (Tasmania's largest has a million vertices).
+- QLD: no statewide zoning, so one file per council, each with the council's
+  own fields. The councils' zones follow the Queensland Planning Provisions,
+  written in each council's own case; the crosswalk is keyed on each council's
+  zone without its precinct (`zones_core.sql` says which field). Brisbane and
+  Townsville give a zone code; the others give none. Townsville's polygons
+  without a zone name (810) take it from their code. Rockhampton's 212
+  polygons with no zone value have no group.
+- QLD coordinates, each checked against banksia's GDA2020 cadastre along the
+  boundaries zones and parcels share: Brisbane and Gold Coast store GDA94
+  (MGA zone 56), so the harvest asks for GDA94 geographic and moves it by
+  EPSG:8447. Moreton Bay and Sunshine Coast serve Web Mercator. Moreton Bay's
+  coordinates are GDA2020 ones (no offset from the cadastre), so they are only
+  unprojected. Sunshine Coast's are GDA94 ones (1.39 m south and 0.61 m west
+  of the cadastre, the GDA94 to GDA2020 shift there), so they are unprojected
+  and moved by the ICSM grid. Logan, Townsville, Bundaberg and Rockhampton are
+  GDA2020 (MGA zones 55 and 56). Afterwards every council meets the cadastre
+  to within 2 cm (median, 2026-12-01).
+- QLD currency: Moreton Bay's layer was last edited in October 2024 and
+  Sunshine Coast's in January 2024, so later amendments of their schemes are
+  not in them. Gold Coast's and Logan's services are named for the plan's
+  version, so a new version of either plan will need a new URL.
+- QLD overlaps: Brisbane maps both the zone and the Priority Development Area
+  over it, so a point there falls in two (the State's development scheme
+  applies). Councils that split zones by parcel (Bundaberg, Rockhampton, and a
+  few in Townsville and Logan) repeat a zone for each lot of a strata
+  building: up to 139 identical polygons at one point.
+- Geometry is as published: 405 zones fail `ST_IsValid` (NSW 131, Gold Coast
+  124, VIC 91, TAS 31, SA 15, and 13 in other Queensland councils); use
+  `ST_MakeValid` where that matters. Some are very large (Tasmania's largest
+  has a million vertices).
 - No overlays (heritage, flooding, bushfire and the like), height or density
   controls, or the text of the schemes.
 
 ## Maps and catalogue
 
 - Map tiles: `pmtiles/zones/<id>.pmtiles` at the top of the store, one per
-  state file, with the core view's columns: layer `zones` from zoom 8,
+  state (Queensland's, `qld.pmtiles`, from all eight councils' files), with the
+  core view's columns: layer `zones` from zoom 8,
   coloured by `zone_group` in the STAC collection's style
   (`stac/zones/styles/default.json`), which draws every state's tiles at once.
-- STAC: `stac/zones/collection.json`, one item per state file with its columns,
+- STAC: `stac/zones/collection.json`, one item per file with its columns,
   row count, size and sha256.
 - Listing with examples for every file: https://mdsumner.github.io/banksia/?d=zones
 
@@ -213,6 +271,22 @@ but 234 fall in a zone); or work in a window, filtering both sides by `geometry_
 - SA: © Government of South Australia (Department for Housing and Urban
   Development), CC BY 4.0 (data.sa.gov.au; the licence file inside the
   download says CC BY 3.0 AU)
+- QLD, each from the council's open data (licence as stated on its catalogue
+  entry):
+  - Brisbane: City Plan 2014 zoning © Brisbane City Council, CC BY 4.0
+  - Gold Coast: City Plan zones © City of Gold Coast, CC BY 4.0
+  - Moreton Bay: planning scheme zones © City of Moreton Bay, CC BY 4.0
+  - Logan: Logan Planning Scheme 2015 zones © Logan City Council, CC BY 3.0 AU
+  - Sunshine Coast: Planning Scheme 2014 zoning © Sunshine Coast Council,
+    CC BY 3.0 AU (the service's copyright text also refers to the council's
+    terms and conditions)
+  - Townsville: City Planning Scheme zoning © Townsville City Council, CC BY 4.0
+  - Bundaberg: Planning Scheme 2015 zones © Bundaberg Regional Council,
+    CC BY 4.0 (data.gov.au)
+  - Rockhampton: Land Use Zones © Rockhampton Regional Council, CC BY 4.0
+
+  Changed: moved to geographic GDA2020 (Brisbane, Gold Coast and Sunshine
+  Coast from GDA94) and written as GeoParquet.
 
 The crosswalk to zone groups is banksia's, not the custodians'. No custodian
 endorses this collection or any use of it.

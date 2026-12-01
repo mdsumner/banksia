@@ -22,7 +22,7 @@ fetch("catalog.json").then((r) => r.json()).then((cat) => {
   state.items = cat.items.map((it) => ({
     ...it,
     harvested: it.source?.harvested || "",
-    hay: [it.title, it.dataset, it.state, it.state_name, it.path, it.geometry, it.source?.url, it.source?.licence,
+    hay: [it.title, it.dataset, it.state, it.state_name, it.area, it.path, it.geometry, it.source?.url, it.source?.licence,
           ...(it.columns || []).map((c) => c[0])].join(" ").toLowerCase(),
   }));
   const total = state.items.reduce((a, i) => a + (i.bytes || 0), 0);
@@ -44,6 +44,13 @@ fetch("catalog.json").then((r) => r.json()).then((cat) => {
 }).catch((e) => { $("#list").innerHTML = `<p class="empty">Could not load catalog.json (${esc(e.message)}).</p>`; });
 
 // ---- dataset cards ----------------------------------------------------------------
+// the states, and where a state's files are per council (Queensland's zones) which councils
+function where(d) {
+  return d.states.map((st) => {
+    const a = state.items.filter((i) => i.dataset === d.id && i.state === st && i.area).map((i) => i.area).sort();
+    return a.length ? `${st} (${a.length} councils: ${a.join(", ")})` : st;
+  }).join(", ");
+}
 function cards() {
   const cat = state.cat;
   $("#datasets").innerHTML = cat.datasets.map((d) => {
@@ -60,7 +67,7 @@ SELECT state, count(*) FROM ${d.view_name || d.id + "_core"} GROUP BY ALL;`;
       <img src="stac/${esc(d.id)}/thumbnail.png" alt="Map of where the ${esc(d.noun)} are" onerror="this.style.visibility='hidden'">
       <div>
         <h2>${esc(d.title)}</h2>
-        <p>${fmtInt(d.rows)} ${esc(d.noun)}: ${d.states.map(esc).join(", ")}. ${fmtBytes(d.bytes)}.</p>
+        <p>${fmtInt(d.rows)} ${esc(d.noun)}: ${esc(where(d))}. ${fmtBytes(d.bytes)}.</p>
         <p>${esc(d.description)}</p>
         <div class="links"><a href="${esc(d.readme)}">README</a><a href="${esc(d.view)}">core view</a>${d.classes ? `<a href="${esc(d.classes)}">class crosswalk</a>` : ""}${d.parcel_link ? `<a href="${esc(d.parcel_link)}">parcel link</a>` : ""}${su ? `<a href="${esc(su.href)}">STAC</a><a href="${esc(PORTOLAN + su.host + su.pathname)}">map</a>` : ""}</div>
       </div>
@@ -127,6 +134,9 @@ function urls(it) {
   return { https, s3: `${state.cat.s3}/${it.path}`, vsicurl: `/vsicurl/${https}` };
 }
 function crsHow(s) {
+  // a 'ct' without the grid only unprojects (Web Mercator holding GDA2020 coordinates)
+  if (s.ct && !/hgridshift|8447/.test(s.ct)) return `held in ${s.request_crs} with GDA2020 coordinates (checked against the GDA2020 cadastre), so only unprojected`;
+  if (s.ct && /webmerc/.test(s.ct)) return `held in ${s.request_crs} with GDA94 coordinates (checked against the GDA2020 cadastre), so unprojected and moved by the ICSM conformal + distortion grid (EPSG:8447's)`;
   if (s.ct) return `moved from ${s.request_crs} by EPSG:8447 (ICSM conformal + distortion grid), named explicitly` +
     (s.ct2 ? `; beyond the grid (${s.ct2_where}) by EPSG:${s.ct2.replace(/.*::/, "")}` : "");
   if (s.native_crs === s.request_crs) return `served in ${s.request_crs}`;
@@ -145,7 +155,8 @@ function detail(it) {
   ];
   const su = stacUrl(it.dataset);
   if (su) {
-    const iu = new URL(`${it.dataset}-${it.state.toLowerCase()}/${it.dataset}-${it.state.toLowerCase()}.json`, su);
+    const sid = it.stac_id || `${it.dataset}-${it.state.toLowerCase()}`;
+    const iu = new URL(`${sid}/${sid}.json`, su);
     facts.push(["STAC", `<a href="${esc(PORTOLAN + su.host + su.pathname)}">open in the Portolan Browser</a> · <a href="${esc(iu.href)}">item</a>`]);
   }
   const cols = it.columns?.length ? `<section><h3>Columns (the custodian's)</h3>${it.columns.length > 24
@@ -189,7 +200,7 @@ function locator(it) {
       ext = `<rect class="ext" x="${x0 - (w - (x1 - x0)) / 2}" y="${y0 - (h - (y1 - y0)) / 2}" width="${w}" height="${h}" rx="4"/>`;
     }
   }
-  return `<figure style="margin:0"><img class="locator" src="stac/${esc(it.dataset)}/${esc(it.dataset)}-${esc(it.state.toLowerCase())}/thumbnail.png" alt="Map of the ${esc(it.title)} data" onerror="this.remove()">
+  return `<figure style="margin:0"><img class="locator" src="stac/${esc(it.dataset)}/${esc(it.stac_id || it.dataset + "-" + it.state.toLowerCase())}/thumbnail.png" alt="Map of the ${esc(it.title)} data" onerror="this.remove()">
       <svg class="locator" viewBox="${vb.join(" ")}" role="img" aria-label="Extent of the data on a map of Australia">
       <path class="land" d="${c.outline}"/>${ext}</svg>
       <figcaption class="locator-cap">${b ? "the data, and its extent" : "extent not available"}</figcaption></figure>`;
@@ -208,10 +219,10 @@ function wireDetail() {
   });
 }
 
-// ---- snippets: one tab per tool, each with a real 10 km window at the state's capital ----------
+// ---- snippets: one tab per tool, each with a real 10 km window at the state's capital (or the council's centre) ----
 function snippets(it, u) {
   const w = it.window, wl = w.join(", "), bb = "geometry_bbox";
-  const place = { VIC: "Melbourne", NSW: "Sydney", QLD: "Brisbane", SA: "Adelaide", WA: "Perth", TAS: "Hobart", ACT: "Canberra", NT: "Darwin" }[it.state];
+  const place = it.place || { VIC: "Melbourne", NSW: "Sydney", QLD: "Brisbane", SA: "Adelaide", WA: "Perth", TAS: "Hobart", ACT: "Canberra", NT: "Darwin" }[it.state];
   const stem = it.path.split("/").pop().replace(/\.parquet$/, "");
   return [
     { tool: "DuckDB", code: `INSTALL httpfs; LOAD httpfs;

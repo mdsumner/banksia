@@ -39,8 +39,9 @@ DATASETS <- list(
   zones = list(title = "Planning zones", noun = "zone polygons", view = "zones/zones_core.sql", view_name = "zones_core",
                classes = "zones/zones_class.csv",
                description = paste("Planning scheme zones from every state and territory that publishes them openly and statewide,",
-                                   "one GeoParquet per state with the custodian's own fields, GDA2020; each zone also in a",
-                                   "common group (residential, commercial, industrial, rural, conservation, ...).")))
+                                   "one GeoParquet per state with the custodian's own fields, GDA2020, and from the Queensland",
+                                   "councils that publish theirs (Queensland has no statewide zoning), one GeoParquet per council;",
+                                   "each zone also in a common group (residential, commercial, industrial, rural, conservation, ...).")))
 STATE_NAMES <- c(VIC = "Victoria", NSW = "New South Wales", QLD = "Queensland", SA = "South Australia",
                  WA = "Western Australia", TAS = "Tasmania", ACT = "Australian Capital Territory", NT = "Northern Territory",
                  OT = "Other Territories")
@@ -48,8 +49,15 @@ STATE_NAMES <- c(VIC = "Victoria", NSW = "New South Wales", QLD = "Queensland", 
 CAPITALS <- list(VIC = c(144.963, -37.814), NSW = c(151.207, -33.868), QLD = c(153.026, -27.470), SA = c(138.601, -34.929),
                  WA = c(115.861, -31.952), TAS = c(147.327, -42.882), ACT = c(149.130, -35.281), NT = c(130.845, -12.463),
                  OT = c(150.695, -35.150))
-window_at <- function(st) {
-  p <- CAPITALS[[st]]; dy <- 0.045; dx <- round(dy / cos(p[2] * pi / 180), 3)
+## a file covering part of a state (sources.csv 'area': a Queensland council) gets a window at its
+## own centre, named for the snippets
+AREA_PLACES <- list(brisbane = list("Brisbane", c(153.026, -27.470)), goldcoast = list("Southport", c(153.400, -27.967)),
+                    moretonbay = list("Strathpine", c(152.990, -27.305)), logan = list("Springwood", c(153.130, -27.613)),
+                    sunshinecoast = list("Maroochydore", c(153.090, -26.655)), townsville = list("Townsville", c(146.817, -19.259)),
+                    bundaberg = list("Bundaberg", c(152.348, -24.866)), rockhampton = list("Rockhampton", c(150.511, -23.378)))
+window_at <- function(st, id = NA) {
+  p <- if (!is.null(AREA_PLACES[[id]])) AREA_PLACES[[id]][[2]] else CAPITALS[[st]]
+  dy <- 0.045; dx <- round(dy / cos(p[2] * pi / 180), 3)
   round(c(p[1] - dx, p[2] - dy, p[1] + dx, p[2] + dy), 3)
 }
 
@@ -99,7 +107,7 @@ provenance <- function(dataset, id) {
   h <- hlog[hlog$dataset == dataset & hlog$id == id, ]; h <- h[nrow(h), ]
   s <- src[src$dataset == dataset & src$id == id, ]
   if (!nrow(h) || !nrow(s)) return(list())
-  list(url = s$source_url, route = s$route, licence = s$licence, notes = s$notes %||% NA,
+  list(url = s$source_url, route = s$route, licence = s$licence, notes = s$notes %||% NA, area = s$area %||% NA,
        native_crs = s$native_crs, request_crs = s$request_crs, ct = s$ct %||% NA,
        ct2_where = s$ct2_where %||% NA, ct2 = s$ct2 %||% NA,
        key = h$key, harvested = h$finished, service_count = as.numeric(h$service_count),
@@ -118,8 +126,12 @@ bbox_albers <- function(b) {           # densified edges, km
 ## ---- items ----------------------------------------------------------------------------
 items <- lapply(seq_len(nrow(ls)), function(i) {
   r <- ls[i, ]; f <- r$filename; ds <- DATASETS[[r$dataset]]
+  area <- src$area[src$dataset == r$dataset & src$id == r$id]; area <- if (length(area)) area[1] else NA
+  ## the STAC item: <dataset>-<state>, or <dataset>-<state>-<id> for a file covering part of a state
+  stac_id <- paste0(r$dataset, "-", tolower(r$state), if (!is.na(area)) paste0("-", r$id))
   it <- list(path = r$path, dataset = r$dataset, dataset_title = ds$title, state = r$state,
-             state_name = unname(STATE_NAMES[r$state]), title = sprintf("%s: %s", ds$title, STATE_NAMES[[r$state]]),
+             state_name = unname(STATE_NAMES[r$state]), area = area, stac_id = stac_id,
+             title = sprintf("%s: %s%s", ds$title, STATE_NAMES[[r$state]], if (is.na(area)) "" else paste0(", ", area)),
              id = r$id, bytes = r$size, rows = nrows$num_rows[match(f, nrows$file_name)], columns = columns[[f]])
   g <- geo$v[match(f, geo$file_name)]
   if (!is.na(g)) {
@@ -130,7 +142,8 @@ items <- lapply(seq_len(nrow(ls)), function(i) {
     it$bbox <- round(unlist(gc$bbox), 6)
     it$bbox_albers <- bbox_albers(it$bbox)
   }
-  it$window <- window_at(r$state)
+  it$window <- window_at(r$state, r$id)
+  it$place <- if (!is.null(AREA_PLACES[[r$id]])) AREA_PLACES[[r$id]][[1]] else NA
   it$source <- provenance(r$dataset, r$id)
   it
 })
@@ -142,7 +155,9 @@ datasets <- lapply(names(DATASETS), function(d) {
   its <- Filter(function(it) it$dataset == d, items); ds <- DATASETS[[d]]
   b <- do.call(rbind, lapply(its, `[[`, "bbox"))
   list(id = d, title = ds$title, noun = ds$noun, description = ds$description,
-       states = I(vapply(its, `[[`, "", "state")), rows = sum(vapply(its, function(x) as.numeric(x$rows), 0)),
+       states = I(unique(vapply(its, `[[`, "", "state"))), files = length(its),
+       areas = I(Filter(Negate(is.na), vapply(its, function(x) x$area %||% NA_character_, ""))),
+       rows = sum(vapply(its, function(x) as.numeric(x$rows), 0)),
        bytes = sum(vapply(its, function(x) as.numeric(x$bytes), 0)),
        bbox = c(min(b[, 1]), min(b[, 2]), max(b[, 3]), max(b[, 4])),
        readme = paste0(PUBLIC, "/", d, "/README.md"), view = paste0(PUBLIC, "/", ds$view), view_name = ds$view_name,

@@ -239,3 +239,86 @@ ACT,SUBURBAN CORE,residential
 ACT,TRANSPORT,infrastructure
 ACT,URBAN OPEN SPACE,recreation
 ACT,URBAN RESIDENTIAL,residential
+QLD,Cemetery,community
+QLD,Centre,commercial
+QLD,Character Residential,residential
+QLD,Character residential,residential
+QLD,Community Facilities,community
+QLD,Community facilities,community
+QLD,Community purposes,community
+QLD,Conservation,conservation
+QLD,District Centre,commercial
+QLD,District centre,commercial
+QLD,Education purposes,community
+QLD,Emergency services,community
+QLD,Emerging communities,future_urban
+QLD,Emerging Community,future_urban
+QLD,Emerging community,future_urban
+QLD,Environmental management,conservation
+QLD,Environmental Management and Conservation,conservation
+QLD,Environmental management and conservation,conservation
+QLD,Extractive industry,industrial
+QLD,General industry A,industrial
+QLD,General industry B,industrial
+QLD,General industry C,industrial
+QLD,General residential,residential
+QLD,Health care purposes,community
+QLD,High Density Residential,residential
+QLD,High density residential,residential
+QLD,High Impact Industry,industrial
+QLD,High impact industry,industrial
+QLD,Industry,industrial
+QLD,Industry investigation,future_urban
+QLD,Innovation,special_purpose
+QLD,Limited development,rural
+QLD,Limited development (constrained land),rural
+QLD,Limited Development (Landscape Residential),rural_residential
+QLD,Local Centre,commercial
+QLD,Local centre,commercial
+QLD,Low Density Residential,residential
+QLD,Low density residential,residential
+QLD,Low Impact Industry,industrial
+QLD,Low impact industry,industrial
+QLD,Low-Medium Density Residential,residential
+QLD,Low-medium density residential,residential
+QLD,Major Centre,commercial
+QLD,Major centre,commercial
+QLD,Major health care,community
+QLD,Major sports venue,community
+QLD,Major tourism,special_purpose
+QLD,Medium Density Residential,residential
+QLD,Medium density residential,residential
+QLD,Medium Impact Industry,industrial
+QLD,Medium impact industry,industrial
+QLD,Mixed Use,mixed_use
+QLD,Mixed use,mixed_use
+QLD,Neighbourhood Centre,commercial
+QLD,Neighbourhood centre,commercial
+QLD,No Zoning,not_zoned
+QLD,Not applicable,not_zoned
+QLD,Open Space,recreation
+QLD,Open space,recreation
+QLD,Principal Centre,commercial
+QLD,Principal centre,commercial
+QLD,Priority Development Area,not_zoned
+QLD,Priority Development Area - Part 10 of Brisbane City Plan 2014,not_zoned
+QLD,Recreation and Open Space,recreation
+QLD,Recreation and open space,recreation
+QLD,Rural,rural
+QLD,Rural Residential,rural_residential
+QLD,Rural residential,rural_residential
+QLD,Special industry,industrial
+QLD,Special Purpose,special_purpose
+QLD,Special purpose,special_purpose
+QLD,Specialised Centre,commercial
+QLD,Specialised centre,commercial
+QLD,Sport and Recreation,recreation
+QLD,Sport and recreation,recreation
+QLD,Strategic port land,infrastructure
+QLD,Tourism,special_purpose
+QLD,Tourist Accommodation,special_purpose
+QLD,Tourist accommodation,special_purpose
+QLD,Township,village
+QLD,Unzoned,not_zoned
+QLD,Waterfront and Marine Industry,industrial
+QLD,Waterfront and marine industry,industrial

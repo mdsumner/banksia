@@ -4,7 +4,8 @@
 ## (and the Portolan Browser, which draws a GeoParquet directly only up to 10,000
 ## features and 50 MB) can show them.
 ##
-##   <DEST>/pmtiles/<dataset>/<id>.pmtiles   one tileset per state file
+##   <DEST>/pmtiles/<dataset>/<id>.pmtiles   one tileset per state: from its file, or from all its
+##                                   files (Queensland's council zones) as <state>.pmtiles
 ##   stac-styles/<dataset>.json      MapLibre GL style (v8): every state's tileset as a
 ##                                   source, drawn alike, with a legend in its metadata
 ##   manifest/pmtiles.json           per tileset: layers, zooms, fields, size, sha256, and
@@ -70,13 +71,21 @@ DATASETS <- list(
                fields = c("state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"), classes = "zones_class.csv",
                layers = list(zones = list(minzoom = 8, maxzoom = 14, where = NULL))))
 
-## the state files in the store (from the checksums: what is published)
+## the state files in the store (from the checksums: what is published); one job per state, over
+## all of that state's files
 files <- sums$path[grepl("^[a-z]+/state=[A-Z]+/[a-z]+\\.parquet$", sums$path)]
-jobs <- data.frame(path = files, dataset = sub("/.*", "", files), state = sub(".*state=([A-Z]+)/.*", "\\1", files),
-                   id = sub("\\.parquet$", "", basename(files)))
-jobs <- jobs[jobs$dataset %in% names(DATASETS), ]
-jobs$key <- paste0(jobs$dataset, "/", jobs$state)
+files <- data.frame(path = files, dataset = sub("/.*", "", files), state = sub(".*state=([A-Z]+)/.*", "\\1", files),
+                    id = sub("\\.parquet$", "", basename(files)))
+files <- files[files$dataset %in% names(DATASETS), ]
+files$key <- paste0(files$dataset, "/", files$state)
+jobs <- files[!duplicated(files$key), c("dataset", "state", "id", "key")]
+multi <- jobs$key %in% files$key[duplicated(files$key)]
+jobs$id[multi] <- tolower(jobs$state[multi])
 if (nzchar(Sys.getenv("TILES"))) jobs <- jobs[grepl(Sys.getenv("TILES"), jobs$key), ]
+paths_of <- function(j) files$path[files$key == j$key]
+## the sha256 of a job's source: its file's, or of its files' paths and sha256s together
+source_sha <- function(paths) if (length(paths) == 1) sha[[paths]] else {
+  f <- tempfile(); writeLines(paste(paths, sha[paths]), f); h <- sha_file(f); unlink(f); h }
 man <- if (file.exists(MANF)) fromJSON(MANF, simplifyVector = FALSE) else list()
 
 md5_of <- function(x) { f <- tempfile(); writeLines(as.character(toJSON(x, auto_unbox = TRUE)), f); h <- unname(tools::md5sum(f)); unlink(f); h }
@@ -94,17 +103,17 @@ build <- function(i) {
   j <- jobs[i, ]; ds <- DATASETS[[j$dataset]]
   rel <- tile_path(j); out <- file.path(DEST, rel)
   cfg_md5 <- md5_of(ds[c("fields", "layers")])
-  prev <- man[[j$key]]
+  prev <- man[[j$key]]; paths <- paths_of(j); src_sha <- source_sha(paths)
   have <- file.exists(out) || (!is.null(prev$bytes) && identical(remote_size(paste0(PUBLIC, "/", rel)), as.numeric(prev$bytes)))
-  if (!is.null(prev) && identical(prev$source_sha256, sha[[j$path]]) && identical(prev$tiles_md5, cfg_md5) && have) { prev$path <- rel; return(prev) }
+  if (!is.null(prev) && identical(prev$source_sha256, src_sha) && identical(prev$tiles_md5, cfg_md5) && have) { prev$path <- rel; return(prev) }
   if (Sys.getenv("DRY") == "1") { message("would build ", rel); return(prev) }
   t0 <- Sys.time()
   stage <- file.path(STAGE, j$dataset, j$state); dir.create(stage, recursive = TRUE, showWarnings = FALSE)
   ## one staging Parquet per layer, from the core view over the local file (the same bytes as the
   ## store's, checked by size), or over the store itself when there is no local copy (CI)
   con <- dbConnect(duckdb(shared_home = FALSE)); on.exit(dbDisconnect(con, shutdown = TRUE), add = TRUE)
-  loc <- file.path(DEST, j$path)
-  local_ok <- file.exists(loc) && identical(as.numeric(file.size(loc)), as.numeric(sums$bytes[match(j$path, sums$path)]))
+  loc <- file.path(DEST, paths)
+  local_ok <- all(file.exists(loc)) && identical(as.numeric(file.size(loc)), as.numeric(sums$bytes[match(paths, sums$path)]))
   ## an explicit anonymous secret: otherwise DuckDB signs with any AWS_* key in the environment
   ## (a Source Cooperative key, in CI and make dispatch), which the public bucket refuses
   if (!local_ok) invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs; CREATE OR REPLACE SECRET anon (TYPE s3, PROVIDER config, KEY_ID '', SECRET '', SESSION_TOKEN '', REGION 'us-west-2', URL_STYLE 'path');"))
@@ -132,7 +141,8 @@ build <- function(i) {
     "-dsco", "SIMPLIFICATION=2", "-dsco", "SIMPLIFICATION_MAX_ZOOM=1",
     "-dsco", "MAX_SIZE=2000000", "-dsco", "MAX_FEATURES=400000",
     "-dsco", shQuote(sprintf("NAME=%s, %s", ds$title, j$state)),
-    "-dsco", shQuote(sprintf("DESCRIPTION=%s. From %s/%s", ds$attribution %||% ATTRIBUTION, PUBLIC, j$path)),
+    "-dsco", shQuote(sprintf("DESCRIPTION=%s. From %s/%s", ds$attribution %||% ATTRIBUTION, PUBLIC,
+                             if (length(paths) == 1) paths else paste0(dirname(paths[1]), "/"))),
     "-dsco", shQuote(paste0("TEMPORARY_DB=", normalizePath(stage), "/tmp.db"))),
     stdout = log, stderr = log)
   if (rc != 0L || !file.exists(out)) stop(j$key, ": ogr2ogr failed, see ", log)
@@ -140,7 +150,7 @@ build <- function(i) {
   message(j$key, ": ", round(file.size(out) / 1e6, 1), " MB in ", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), " min")
   list(path = rel, dataset = j$dataset, state = j$state, layers = I(names(ds$layers)),
        zooms = lapply(ds$layers, function(l) c(l$minzoom, l$maxzoom)), fields = I(ds$fields),
-       bytes = file.size(out), sha256 = sha_file(out), source = j$path, source_sha256 = sha[[j$path]],
+       bytes = file.size(out), sha256 = sha_file(out), source = if (length(paths) == 1) paths else I(paths), source_sha256 = src_sha,
        tiles_md5 = cfg_md5, built = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
 }
 

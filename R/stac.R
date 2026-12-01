@@ -66,7 +66,15 @@ CUSTODIANS <- list(
   addresses = setNames(rep("Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia", 9), c("ACT", "NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA")),
   zones = c(VIC = "State of Victoria (Department of Transport and Planning)", NSW = "State of New South Wales (Department of Planning, Housing and Infrastructure)",
             ACT = "Australian Capital Territory", TAS = "State of Tasmania (theLIST)",
-            SA = "Government of South Australia (Department for Housing and Urban Development)"))
+            SA = "Government of South Australia (Department for Housing and Urban Development)",
+            ## Queensland has no statewide zoning: one file per council, keyed by its id
+            brisbane = "Brisbane City Council", goldcoast = "City of Gold Coast", moretonbay = "City of Moreton Bay",
+            logan = "Logan City Council", sunshinecoast = "Sunshine Coast Council", townsville = "Townsville City Council",
+            bundaberg = "Bundaberg Regional Council", rockhampton = "Rockhampton Regional Council"))
+## a file's custodian: the state's, or for a file covering part of a state (its 'area') that part's
+custodian <- function(it) { x <- CUSTODIANS[[it$dataset]]; if (!is.null(it$area) && it$id %in% names(x)) x[[it$id]] else x[[it$state]] }
+## a file's label in lists: the state, or the state and its area
+label_of <- function(it) if (is.null(it$area)) it$state else sprintf("%s (%s)", it$state, it$area)
 ## the class crosswalk asset, per dataset
 CROSSWALK_TITLE <- c(roads = "Road class crosswalk: each state's class to banksia's common class",
                      zones = "Zone group crosswalk: each state's zone to banksia's common group")
@@ -120,21 +128,28 @@ data_asset <- function(it) {
          `table:primary_geometry` = "geometry"))
 }
 how_crs <- function(s) {
-  if (!is.null(s$ct) && !is.na(s$ct)) paste0(sprintf("moved from %s to GDA2020 by EPSG:8447 (the ICSM conformal + distortion grid), named explicitly", s$request_crs),
+  ## a 'ct' without the grid only unprojects (Web Mercator holding GDA2020 coordinates)
+  if (!is.null(s$ct) && !is.na(s$ct) && !grepl("hgridshift|8447", s$ct))
+    sprintf("held by the custodian in %s with GDA2020 coordinates (checked against the GDA2020 cadastre), so only unprojected", s$request_crs)
+  else if (!is.null(s$ct) && !is.na(s$ct) && grepl("webmerc", s$ct))
+    sprintf("held by the custodian in %s with GDA94 coordinates (checked against the GDA2020 cadastre), so unprojected and moved to GDA2020 by the ICSM conformal + distortion grid (EPSG:8447's)", s$request_crs)
+  else if (!is.null(s$ct) && !is.na(s$ct)) paste0(sprintf("moved from %s to GDA2020 by EPSG:8447 (the ICSM conformal + distortion grid), named explicitly", s$request_crs),
     if (!is.null(s$ct2) && !is.na(s$ct2)) sprintf("; beyond the grid (%s) by EPSG:%s", s$ct2_where, sub(".*::", "", s$ct2)) else "")
   else if (identical(s$native_crs, s$request_crs)) sprintf("served in %s (GDA2020)", s$request_crs)
   else sprintf("stored by the custodian in %s; its service's %s output was checked against EPSG:8447", s$native_crs, s$request_crs)
 }
 
-## ---- items: one per state file ----------------------------------------------------------------
+## ---- items: one per file (a state's, or part of a state's) ------------------------------------------
 make_item <- function(it, ds_title) {
-  s <- it$source; iid <- paste0(it$dataset, "-", tolower(it$state)); b <- round(num(it$bbox), 6)
+  s <- it$source; iid <- it$stac_id %||% paste0(it$dataset, "-", tolower(it$state)); b <- round(num(it$bbox), 6)
   lic <- spdx(s$licence)
   assets <- list(data = data_asset(it))
   thumb <- file.path(THUMBS, paste0(iid, ".png"))
   if (file.exists(thumb)) assets$thumbnail <- local_asset(thumb, "./thumbnail.png", "image/png", paste(it$title, "(preview)"), "thumbnail")
   t <- tiles_of(it)
-  if (!is.null(t)) assets$tiles <- tiles_asset(t, it$title)
+  ## a state's tiles cover all its files: for a file covering part of a state, they are the state's
+  t_title <- if (is.null(it$area)) it$title else sprintf("%s: %s (every file)", ds_title, it$state_name)
+  if (!is.null(t)) assets$tiles <- tiles_asset(t, t_title)
   desc <- gsub("\\s+", " ", paste(sprintf("%s: %s %s, harvested %s from %s (%s, the service's own count; no repeated `%s`).",
     it$title, fmt_int(it$rows), DS_NOUN[[it$dataset]], substr(s$harvested, 1, 10), s$url,
     if (identical(s$service_count, s$rows)) "matching" else sprintf("service count %s", fmt_int(s$service_count)), s$key),
@@ -149,10 +164,10 @@ make_item <- function(it, ds_title) {
     links = links(list(link("root", "../../catalog.json", "application/json", ROOT_TITLE),
                        link("parent", "../collection.json", "application/json", ds_title),
                        link("collection", "../collection.json", "application/json", ds_title),
-                       link("via", s$url, "text/html", sprintf("Source: %s (%s)", CUSTODIANS[[it$dataset]][[it$state]], s$route)),
+                       link("via", s$url, "text/html", sprintf("Source: %s (%s)", custodian(it), s$route)),
                        link("alternate", site_link(it$path), "text/html", "Listing with read-in-place examples")),
                   licence_links(lic_key(s$licence)),
-                  if (!is.null(t)) list(tiles_link(t, it$title))),
+                  if (!is.null(t)) list(tiles_link(t, t_title))),
     assets = assets, collection = it$dataset))
 }
 DS_NOUN <- setNames(lapply(cat_json$datasets, `[[`, "noun"), vapply(cat_json$datasets, `[[`, "", "id"))
@@ -160,15 +175,16 @@ DS_NOUN <- setNames(lapply(cat_json$datasets, `[[`, "noun"), vapply(cat_json$dat
 ## ---- one collection per dataset ----------------------------------------------------------------
 make_collection <- function(d) {
   its <- Filter(function(it) it$dataset == d$id, items)
-  its <- its[order(vapply(its, `[[`, "", "state"))]
+  its <- its[order(vapply(its, `[[`, "", "state"), vapply(its, function(it) it$area %||% "", ""))]
   item_objs <- lapply(its, make_item, ds_title = d$title)
   lkeys <- unique(vapply(its, function(it) lic_key(it$source$licence), ""))
   lics <- unique(vapply(lkeys, function(k) LICENCES[[k]]$spdx, ""))
   harvested <- vapply(its, function(it) it$source$harvested, "")
-  states <- vapply(its, `[[`, "", "state")
-  providers <- c(lapply(unique(states), function(st) list(name = CUSTODIANS[[d$id]][[st]], roles = I(c("producer", "licensor")),
-                                                  url = its[[match(st, states)]]$source$url,
-                                                  description = sprintf("Custodian of the %s data (%s).", st, its[[match(st, states)]]$source$licence))),
+  states <- unique(vapply(its, `[[`, "", "state")); labels <- vapply(its, label_of, "")
+  custs <- vapply(its, custodian, ""); first <- !duplicated(custs)
+  providers <- c(Map(function(it, cu, lb) list(name = cu, roles = I(c("producer", "licensor")), url = it$source$url,
+                                               description = sprintf("Custodian of the %s data (%s).", lb, it$source$licence)),
+                     its[first], custs[first], labels[first]),
                  list(list(name = "banksia", roles = I("processor"), url = "https://github.com/mdsumner/banksia",
                            description = "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."),
                       list(name = "Source Cooperative", roles = I("host"), url = "https://source.coop/mdsumner/banksia")))
@@ -182,7 +198,7 @@ make_collection <- function(d) {
       "DuckDB macro and views linking each address to its land parcels (cadastre) by G-NAF's LEGAL_PARCEL_ID", "metadata") }
   thumb <- file.path(THUMBS, paste0(d$id, ".png"))
   if (file.exists(thumb)) assets$thumbnail <- local_asset(thumb, "./thumbnail.png", "image/png", paste(d$title, "(preview)"), "thumbnail")
-  tiles <- Filter(Negate(is.null), lapply(its, tiles_of))
+  tiles <- Filter(Negate(is.null), lapply(its, tiles_of)); tiles <- tiles[!duplicated(vapply(tiles, `[[`, "", "path"))]
   style_src <- file.path("stac-styles", paste0(d$id, ".json"))
   has_style <- length(tiles) && file.exists(style_src)
   if (has_style) {
@@ -191,7 +207,7 @@ make_collection <- function(d) {
     assets[["style-default"]] <- local_asset(style_src, "./styles/default.json", "application/vnd.mapbox.style+json", st$name, c("style", "default"))
   }
   desc <- gsub("\\s+", " ", paste(d$description,
-    sprintf("%s %s in %d files (%s): one item per state file, each with its own columns.", fmt_int(d$rows), d$noun, length(its), paste(states, collapse = ", ")),
+    sprintf("%s %s in %d files (%s): one item per file, each with its own columns.", fmt_int(d$rows), d$noun, length(its), paste(labels, collapse = ", ")),
     sprintf("The `core_view` asset is a DuckDB view giving every state the same columns%s.", if (!is.null(d$classes)) sprintf(", with a common %s from the `class_crosswalk` asset", if (d$id == "zones") "zone group" else "road class") else ""),
     if (!is.null(d$parcel_link)) "The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place." else "",
     sprintf("Licences: %s; attribute each %s (see the README).", paste(unique(vapply(its, function(it) it$source$licence, "")), collapse = "; "),
@@ -199,7 +215,7 @@ make_collection <- function(d) {
   col <- list(type = "Collection", stac_version = STAC_VERSION,
               stac_extensions = I(unname(EXT[c("portolan", "file", if (has_style) "wml")])),
               id = d$id, title = d$title, description = desc,
-              keywords = I(c("Australia", d$id, d$noun, "GDA2020", "GeoParquet", states)),
+              keywords = I(unique(c("Australia", d$id, d$noun, "GDA2020", "GeoParquet", states, unlist(lapply(its, `[[`, "area"))))),
               license = if (length(lics) == 1) lics else "other", providers = providers,
               extent = list(spatial = list(bbox = list(round(num(d$bbox), 6))),
                             temporal = list(interval = list(list(min(harvested), max(harvested))))),
@@ -210,8 +226,7 @@ make_collection <- function(d) {
                      link("describedby", "./README.md", "text/markdown", paste(d$title, "documentation")),
                      link("agents", "./AGENTS.md", "text/markdown", "Guidance for agents")),
                 unlist(lapply(lkeys, licence_links), recursive = FALSE),
-                lapply(its, function(it) link("via", it$source$url, "text/html",
-                                              sprintf("Source, %s: %s", it$state, CUSTODIANS[[d$id]][[it$state]]))),
+                lapply(its, function(it) link("via", it$source$url, "text/html", sprintf("Source, %s: %s", label_of(it), custodian(it)))),
                 list(link("alternate", paste0(SITE, "?d=", d$id), "text/html", "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)")),
                 lapply(item_objs, function(o) link("item", sprintf("./%s/%s.json", o$id, o$id), "application/geo+json", o$json$properties$title)),
                 if (has_style) lapply(tiles, function(t) tiles_link(t, paste(d$title, t$state)))),
@@ -223,11 +238,11 @@ agents_for <- function(cl) {
   d <- cl$d
   c(sprintf("# Agents: %s (`%s`)", d$title, d$id), "",
     "General guidance for this catalogue: [AGENTS.md](../AGENTS.md).", "",
-    "- One item per state file (`links` with rel `item`); each item's `data` asset is one GeoParquet with the custodian's own fields.",
+    "- One item per file (`links` with rel `item`): a state's, or a Queensland council's for zones; each item's `data` asset is one GeoParquet with the custodian's own fields.",
     "- Each data asset gives `file:size`, `file:checksum` (sha2-256 multihash), `proj:code` (EPSG:7844), `proj:bbox`,",
     "  `table:row_count` and `table:columns`: plan a query without opening the file.",
     "- Filter on the `geometry_bbox` column to read only the row groups you need; never download a whole state to answer a local question.",
-    sprintf("- All states at once: `%s` (hive-partitioned; the files' columns differ by state).", d$glob),
+    sprintf("- All states at once: `%s` (hive-partitioned; the files' columns differ by custodian).", d$glob),
     sprintf("- The same columns for every state: the `core_view` asset (%s), a DuckDB view; set `dest` to the dataset folder first%s.",
             d$view, if (!is.null(d$classes)) " and `classes` to the `class_crosswalk` asset" else ""),
     if (d$id == "roads") "- `class` in the core view is banksia's crosswalk, not a custodian's; VIC is classed only for its codes 0-2." else "",
@@ -236,7 +251,8 @@ agents_for <- function(cl) {
                                    "G-NAF's own ADDRESS_VIEW. OT is its Other Territories (Jervis Bay, Christmas and Cocos Islands).") else "",
     if (d$id == "addresses") sprintf("- Addresses to parcels: the `parcel_link` asset (%s); set `addresses` and `cadastre` to the two dataset folders, then `address_parcel('<STATE>')` (a table macro reading only that state's files) or the view `address_parcel_all`.", d$parcel_link) else "",
     if (d$id == "addresses") "- Licence: CC BY 4.0 with one restriction: no compiling addresses for sending mail unless each is verified from another source. Pass it on." else "",
-    if (d$id == "zones") paste("- `zone_group` in the core view is banksia's crosswalk, not a custodian's. QLD (zoning is per council), WA and NT (not openly licensed) are not here.",
+    if (d$id == "zones") paste("- `zone_group` in the core view is banksia's crosswalk, not a custodian's. Queensland has no statewide zoning: its files are",
+                               sprintf("one per council (%s), and the rest of Queensland is not here. WA and NT (not openly licensed) are not here.", paste(unlist(d$areas), collapse = ", ")),
                                "A zone answers 'what zone is this place in' by location: an address point within a zone, or a parcel's interior point.") else "",
     "- Attribution is required: each item's description names its custodian and licence.")
 }

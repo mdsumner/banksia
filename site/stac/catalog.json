@@ -4,7 +4,7 @@
   "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json"],
   "id": "banksia",
   "title": "Australian Open Spatial Data (banksia)",
-  "description": "Openly licensed spatial data from Australia's state and territory custodians, harvested from their public services into GeoParquet (GDA2020) on Source Cooperative and read in place over HTTPS or S3. Where the states publish the same kind of data it is one national dataset, one file per state: land parcels (12,001,379 parcels) and roads (4,191,041 segments) and addresses (15,977,619 addresses) and planning zones (146,776 zone polygons).",
+  "description": "Openly licensed spatial data from Australia's state and territory custodians, harvested from their public services into GeoParquet (GDA2020) on Source Cooperative and read in place over HTTPS or S3. Where the states publish the same kind of data it is one national dataset, one file per state: land parcels (12,001,379 parcels) and roads (4,191,041 segments) and addresses (15,977,619 addresses) and planning zones (514,547 zone polygons).",
   "links": [
     {
       "rel": "root",
@@ -67,5 +67,5 @@
       "title": "Planning zones"
     }
   ],
-  "updated": "2026-12-01T08:16:22Z"
+  "updated": "2026-12-01T11:04:18Z"
 }

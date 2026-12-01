@@ -1,0 +1,171 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "zones-qld-goldcoast",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [153.169071, -28.265114],
+        [153.551833, -28.265114],
+        [153.551833, -27.692652],
+        [153.169071, -27.692652],
+        [153.169071, -28.265114]
+      ]
+    ]
+  },
+  "bbox": [153.169071, -28.265114, 153.551833, -27.692652],
+  "properties": {
+    "title": "Planning zones: Queensland, Gold Coast",
+    "description": "Planning zones: Queensland, Gold Coast: 20,530 zone polygons, harvested 2026-12-01 from https://www.arcgis.com/home/item.html?id=f07aa0156e8f4f13a2dfa0329993e864 (matching, the service's own count; no repeated `OBJECTID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), moved from EPSG:4283 to GDA2020 by EPSG:8447 (the ICSM conformal + distortion grid), named explicitly. Licence: CC BY 4.0 City of Gold Coast.",
+    "datetime": "2026-12-01T10:53:27Z",
+    "updated": "2026-12-01T10:53:27Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Planning zones"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Planning zones"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=f07aa0156e8f4f13a2dfa0329993e864",
+      "type": "text/html",
+      "title": "Source: City of Gold Coast (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#zones%2Fstate%3DQLD%2Fgoldcoast.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones: Queensland (every file) (vector tiles)",
+      "pmtiles:layers": ["zones"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/zones/state=QLD/goldcoast.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "goldcoast.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 13181017,
+      "file:checksum": "12209b993757ca33c5e25deb255daf18c1b3264793d453561590f938ddea8bf5111a",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [153.169071, -28.265114, 153.551833, -27.692652],
+      "table:row_count": 20530,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int32"
+        },
+        {
+          "name": "ZONE_PRECINCT",
+          "type": "string"
+        },
+        {
+          "name": "LVL1_ZONE",
+          "type": "string"
+        },
+        {
+          "name": "LGA_CODE",
+          "type": "int32"
+        },
+        {
+          "name": "CAD_VER",
+          "type": "datetime"
+        },
+        {
+          "name": "ZONE",
+          "type": "string"
+        },
+        {
+          "name": "created_user",
+          "type": "string"
+        },
+        {
+          "name": "created_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_edited_user",
+          "type": "string"
+        },
+        {
+          "name": "last_edited_date",
+          "type": "datetime"
+        },
+        {
+          "name": "Building_height",
+          "type": "string"
+        },
+        {
+          "name": "BH_Category",
+          "type": "string"
+        },
+        {
+          "name": "Shape__Area",
+          "type": "double"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Planning zones: Queensland, Gold Coast (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 7555,
+      "file:checksum": "1220fc81b8d28147b14abd710a85275959a555061ba66e3f7ff520eae666089b1ab8"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones: Queensland (every file) (vector tiles, layers zones)",
+      "roles": ["visual"],
+      "file:size": 59052781,
+      "file:checksum": "1220812765ba408eb125c99aed542d447d73774e1aaf94bace0583850838dbeb787c"
+    }
+  },
+  "collection": "zones"
+}

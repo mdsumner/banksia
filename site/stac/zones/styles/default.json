@@ -92,6 +92,11 @@
       "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/nsw.pmtiles",
       "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
     },
+    "qld": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/qld.pmtiles",
+      "attribution": "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
+    },
     "sa": {
       "type": "vector",
       "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/zones/sa.pmtiles",
@@ -229,6 +234,75 @@
       "id": "nsw-zones-line",
       "type": "line",
       "source": "nsw",
+      "source-layer": "zones",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "qld-zones-fill",
+      "type": "fill",
+      "source": "qld",
+      "source-layer": "zones",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "zone_group"
+          ],
+          "residential",
+          "#f4a6a6",
+          "rural_residential",
+          "#f7d6b5",
+          "village",
+          "#e07b7b",
+          "commercial",
+          "#4a7fd6",
+          "mixed_use",
+          "#c51b7d",
+          "industrial",
+          "#6a3d9a",
+          "rural",
+          "#e8e3a3",
+          "conservation",
+          "#1b7837",
+          "recreation",
+          "#7fbf7b",
+          "community",
+          "#f1c232",
+          "infrastructure",
+          "#969696",
+          "special_purpose",
+          "#bf812d",
+          "future_urban",
+          "#fdb863",
+          "waterway",
+          "#6baed6",
+          "not_zoned",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "qld-zones-line",
+      "type": "line",
+      "source": "qld",
       "source-layer": "zones",
       "paint": {
         "line-color": "#555555",

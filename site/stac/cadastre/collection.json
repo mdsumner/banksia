@@ -8,7 +8,7 @@
   ],
   "id": "cadastre",
   "title": "Land parcels",
-  "description": "Cadastral land parcels from every state and territory that publishes them openly, one GeoParquet per state with the custodian's own fields, GDA2020. 12,001,379 parcels in 5 files (ACT, NSW, QLD, TAS, VIC): one item per state file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Australian Capital Territory; CC BY 4.0 State of NSW (Spatial Services); CC BY 4.0 State of Queensland; CC BY 3.0 AU (Land Tasmania); CC BY 4.0 State of Victoria (DTP); attribute each custodian (see the README).",
+  "description": "Cadastral land parcels from every state and territory that publishes them openly, one GeoParquet per state with the custodian's own fields, GDA2020. 12,001,379 parcels in 5 files (ACT, NSW, QLD, TAS, VIC): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Australian Capital Territory; CC BY 4.0 State of NSW (Spatial Services); CC BY 4.0 State of Queensland; CC BY 3.0 AU (Land Tasmania); CC BY 4.0 State of Victoria (DTP); attribute each custodian (see the README).",
   "keywords": [
     "Australia",
     "cadastre",

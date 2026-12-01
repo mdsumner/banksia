@@ -1,0 +1,139 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "localities-vic",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [140.961909, -39.136562],
+        [149.976296, -39.136562],
+        [149.976296, -33.981269],
+        [140.961909, -33.981269],
+        [140.961909, -39.136562]
+      ]
+    ]
+  },
+  "bbox": [140.961909, -39.136562, 149.976296, -33.981269],
+  "properties": {
+    "title": "Suburbs and localities: Victoria",
+    "description": "Suburbs and localities: Victoria: 2,973 locality polygons, harvested 2026-12-01 from https://data.gov.au/data/dataset/geoscape-administrative-boundaries (matching, the service's own count; no repeated `LC_PLY_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia.",
+    "datetime": "2026-12-01T11:53:58Z",
+    "updated": "2026-12-01T11:53:58Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#localities%2Fstate%3DVIC%2Fvic.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Victoria (vector tiles)",
+      "pmtiles:layers": ["localities"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/localities/state=VIC/vic.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "vic.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 20262302,
+      "file:checksum": "1220253a1725f848a66266221585a85dee5cbc1ca99868069134f0566a49c1110269",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [140.961909, -39.136562, 149.976296, -33.981269],
+      "table:row_count": 2973,
+      "table:columns": [
+        {
+          "name": "LC_PLY_PID",
+          "type": "string"
+        },
+        {
+          "name": "LOC_PID",
+          "type": "string"
+        },
+        {
+          "name": "DT_CREATE",
+          "type": "date"
+        },
+        {
+          "name": "LOC_NAME",
+          "type": "string"
+        },
+        {
+          "name": "LOC_CLASS",
+          "type": "string"
+        },
+        {
+          "name": "STATE",
+          "type": "string"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Suburbs and localities: Victoria (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 38865,
+      "file:checksum": "1220616156c1fa3a8d072955ee48b4669af70aa36e9b2d09f235e8b9818c5495174c"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Victoria (vector tiles, layers localities)",
+      "roles": ["visual"],
+      "file:size": 10827578,
+      "file:checksum": "1220a3fae92571926de8bd946ddfb90b5732cee91503d1fdefd230bfe83bc0c85d96"
+    }
+  },
+  "collection": "localities"
+}

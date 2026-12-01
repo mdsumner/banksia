@@ -1,0 +1,436 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "localities",
+  "title": "Suburbs and localities",
+  "description": "Every gazetted locality (suburb or town) in Australia, from Geoscape's Administrative Boundaries, one GeoParquet per state with Geoscape's own fields, GDA2020; each locality's id is G-NAF's LOCALITY_PID, so addresses join to their locality without geometry. 15,787 locality polygons in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia; attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "localities",
+    "locality polygons",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "NT",
+    "OT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "description": "Custodian of the ACT data (CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          96.81524,
+          -43.643338,
+          167.995556,
+          -9.087977
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-01T11:53:50Z",
+          "2026-12-01T11:53:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-01T11:53:59Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Suburbs and localities documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, ACT: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, NSW: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, NT: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, OT: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, QLD: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, SA: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, TAS: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, VIC: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source, WA: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=localities",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-act/localities-act.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-nsw/localities-nsw.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-nt/localities-nt.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-ot/localities-ot.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: Other Territories"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-qld/localities-qld.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-sa/localities-sa.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-tas/localities-tas.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-vic/localities-vic.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./localities-wa/localities-wa.json",
+      "type": "application/geo+json",
+      "title": "Suburbs and localities: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities ACT (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities NSW (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities NT (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities OT (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities QLD (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities SA (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities TAS (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities VIC (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities WA (vector tiles)",
+      "pmtiles:layers": [
+        "localities"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/localities/localities_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (localities_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 1859,
+      "file:checksum": "12205911a72d6581fef442f2248e591610f9797fc14d434f18a6c87eb0d500487a4c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Suburbs and localities (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 43791,
+      "file:checksum": "1220c096bbf67678665f54085704d2769843b6c557e90a18f3b8c34a6d8fb048df15"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities ACT (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 252585,
+      "file:checksum": "12205f887b25a96827fe0429f6c6a0b4101f7fcaf13246ce1dd16aa76339689a23d6"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities NSW (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 23335923,
+      "file:checksum": "1220e23f5f6187f490be87b7b9108d35572181252078cbecd94264bd91ab49104601"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities NT (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3112893,
+      "file:checksum": "1220b9413201e99aaf17227e8d64428714666249c21e6c79e20147458e09735aeecb"
+    },
+    "tiles-ot": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities OT (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 51241,
+      "file:checksum": "1220e7866f245a9bc7939dc3a0c4f32dfd67b70895c37e84673f7955fb17d8156981"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities QLD (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 19930707,
+      "file:checksum": "1220dad6a41ccb7ed1f6a4f676dd8f7bb46874b3dceee23cb5bc16734fb43dd95557"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities SA (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 9075875,
+      "file:checksum": "12207409bd01d1d432b1b2048bb15aed7557f487fcdf83213c1d0dae83099e384f9e"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities TAS (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5445189,
+      "file:checksum": "1220e7d07e579c1d3dd97166fca4a19c848d6eca7c96234e99a998b8c6a2fe250bd0"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities VIC (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10827578,
+      "file:checksum": "1220a3fae92571926de8bd946ddfb90b5732cee91503d1fdefd230bfe83bc0c85d96"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities WA (vector tiles, layers localities)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 13721547,
+      "file:checksum": "122040ce4ba8bda94217e3a239b56986451718207a96c371b280452a35d16ea02dfc"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Suburbs and localities by state",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 13034,
+      "file:checksum": "1220891be7269968071a85665e2c859f1089a36b5b947f4922e18250fd8a335936cb"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 32713,
+      "file:checksum": "1220a98f85077887219409dca769454e551b3c38f4df8c614225f132d55d458740ec"
+    }
+  }
+}

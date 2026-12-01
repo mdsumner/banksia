@@ -69,7 +69,16 @@ DATASETS <- list(
   ## zones are larger than parcels: from zoom 8 (a z8 tile is about 150 km), simplified below 14
   zones = list(view = "zones_core.sql", name = "zones_core", title = "Planning zones",
                fields = c("state", "zone_id", "scheme", "zone_code", "zone_name", "zone_group"), classes = "zones_class.csv",
-               layers = list(zones = list(minzoom = 8, maxzoom = 14, where = NULL))))
+               layers = list(zones = list(minzoom = 8, maxzoom = 14, where = NULL))),
+  ## boundaries: LGAs from zoom 4 (a state on a screen), localities from zoom 7, both simplified below their maxzoom
+  localities = list(view = "localities_core.sql", name = "localities_core", title = "Suburbs and localities",
+                    fields = c("state", "locality_id", "locality_name", "locality_class"),
+                    attribution = "banksia: Administrative Boundaries (c) Geoscape Australia, licensed by the Commonwealth of Australia, CC BY 4.0",
+                    layers = list(localities = list(minzoom = 7, maxzoom = 13, where = NULL))),
+  lgas = list(view = "lgas_core.sql", name = "lgas_core", title = "Local government areas",
+              fields = c("state", "lga_id", "lga_name", "lga_short_name"),
+              attribution = "banksia: Administrative Boundaries (c) Geoscape Australia, licensed by the Commonwealth of Australia, CC BY 4.0",
+              layers = list(lgas = list(minzoom = 4, maxzoom = 11, where = NULL))))
 
 ## the state files in the store (from the checksums: what is published); one job per state, over
 ## all of that state's files
@@ -174,6 +183,12 @@ style_for <- function(dataset, tiles) {
            paint = list(`fill-color` = match_on("zone_group", GROUP_COLOURS), `fill-opacity` = 0.6)),
       list(id = paste0(s, "-zones-line"), type = "line", source = s, `source-layer` = "zones",
            paint = list(`line-color` = "#555555", `line-width` = list("interpolate", list("linear"), list("zoom"), 8, 0.1, 15, 0.8))))
+    else if (dataset %in% c("localities", "lgas")) list(
+      list(id = paste0(s, "-", dataset, "-fill"), type = "fill", source = s, `source-layer` = dataset,
+           paint = list(`fill-color` = match_on("state", STATE_COLOURS), `fill-opacity` = 0.12)),
+      list(id = paste0(s, "-", dataset, "-line"), type = "line", source = s, `source-layer` = dataset,
+           paint = list(`line-color` = if (dataset == "lgas") "#3f007d" else "#525252",
+                        `line-width` = list("interpolate", list("linear"), list("zoom"), 4, 0.4, 13, if (dataset == "lgas") 2 else 1.2))))
     else if (dataset == "addresses") list(
       list(id = paste0(s, "-addresses"), type = "circle", source = s, `source-layer` = "addresses",
            paint = list(`circle-color` = "#08519c", `circle-opacity` = 0.8, `circle-stroke-color` = "#ffffff",
@@ -187,9 +202,9 @@ style_for <- function(dataset, tiles) {
                                             5, list("case", major, 1, 0.3), 14, list("case", major, 3.5, 1.2))))
     })
   }), recursive = FALSE)
-  legend <- switch(dataset, cadastre = STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))],
+  legend <- switch(dataset, cadastre = , localities = , lgas = STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))],
                    addresses = c(address = "#08519c"), zones = GROUP_COLOURS, CLASS_COLOURS)
-  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = "by state", addresses = "(default geocode)", zones = "by group", "by class")),
+  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = , localities = , lgas = "by state", addresses = "(default geocode)", zones = "by group", "by class")),
        metadata = list(legend = unname(Map(function(v, k) list(label = v, value = v, color = k), names(legend), unname(legend))),
                        attribution = ds$attribution %||% ATTRIBUTION),
        sources = src, layers = unname(layers))

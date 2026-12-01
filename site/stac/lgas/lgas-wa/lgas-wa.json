@@ -1,0 +1,139 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "lgas-wa",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [112.865652, -35.241837],
+        [129.001928, -35.241837],
+        [129.001928, -13.507606],
+        [112.865652, -13.507606],
+        [112.865652, -35.241837]
+      ]
+    ]
+  },
+  "bbox": [112.865652, -35.241837, 129.001928, -13.507606],
+  "properties": {
+    "title": "Local government areas: Western Australia",
+    "description": "Local government areas: Western Australia: 201 LGA polygons, harvested 2026-12-01 from https://data.gov.au/data/dataset/geoscape-administrative-boundaries (matching, the service's own count; no repeated `LG_PLY_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia.",
+    "datetime": "2026-12-01T11:54:05Z",
+    "updated": "2026-12-01T11:54:05Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Local government areas"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Local government areas"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#lgas%2Fstate%3DWA%2Fwa.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas: Western Australia (vector tiles)",
+      "pmtiles:layers": ["lgas"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/lgas/state=WA/wa.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "wa.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 3716286,
+      "file:checksum": "12206c2b176fe3c1bcc600bb6bcb49d7cac5c24ea23003704c127f453e69f5595c3c",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [112.865652, -35.241837, 129.001928, -13.507606],
+      "table:row_count": 201,
+      "table:columns": [
+        {
+          "name": "LG_PLY_PID",
+          "type": "string"
+        },
+        {
+          "name": "LGA_PID",
+          "type": "string"
+        },
+        {
+          "name": "DT_CREATE",
+          "type": "date"
+        },
+        {
+          "name": "LGA_NAME",
+          "type": "string"
+        },
+        {
+          "name": "ABB_NAME",
+          "type": "string"
+        },
+        {
+          "name": "STATE",
+          "type": "string"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Local government areas: Western Australia (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 15862,
+      "file:checksum": "12207835d62d1d8e907c7b4f74882f77caaa447755d83f00f381ee82873740c5b579"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/lgas/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Local government areas: Western Australia (vector tiles, layers lgas)",
+      "roles": ["visual"],
+      "file:size": 1345358,
+      "file:checksum": "1220b0561b0a4ab5acb2a1ddb8761e82191775844c5561cfa530fb14af1b7516e4ae"
+    }
+  },
+  "collection": "lgas"
+}

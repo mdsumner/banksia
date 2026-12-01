@@ -71,6 +71,9 @@ CUSTODIANS <- list(
             brisbane = "Brisbane City Council", goldcoast = "City of Gold Coast", moretonbay = "City of Moreton Bay",
             logan = "Logan City Council", sunshinecoast = "Sunshine Coast Council", townsville = "Townsville City Council",
             bundaberg = "Bundaberg Regional Council", rockhampton = "Rockhampton Regional Council"))
+AB <- "Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
+CUSTODIANS$localities <- setNames(rep(AB, 9), c("ACT", "NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA"))
+CUSTODIANS$lgas <- setNames(rep(AB, 8), c("NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA"))
 ## a file's custodian: the state's, or for a file covering part of a state (its 'area') that part's
 custodian <- function(it) { x <- CUSTODIANS[[it$dataset]]; if (!is.null(it$area) && it$id %in% names(x)) x[[it$id]] else x[[it$state]] }
 ## a file's label in lists: the state, or the state and its area
@@ -193,6 +196,9 @@ make_collection <- function(d) {
   assets$core_view <- file_asset(view, "application/sql", sprintf("DuckDB view: the same core columns for every state (%s)", basename(view)), "metadata")
   if (!is.null(d$classes)) { cl <- sub(paste0("^", ASSET_BASE, "/"), "", d$classes)
     assets$class_crosswalk <- file_asset(cl, "text/csv", CROSSWALK_TITLE[[d$id]], "metadata") }
+  if (!is.null(d$links)) { lk <- sub(paste0("^", ASSET_BASE, "/"), "", d$links)
+    assets$lga_locality <- file_asset(lk, "text/csv",
+      "LGA-locality links: each LGA's localities (STATE, LG_LOC_PID, DT_CREATE, LGA_PID, LOC_PID); a locality can be in more than one LGA", "metadata") }
   if (!is.null(d$parcel_link)) { pl <- sub(paste0("^", ASSET_BASE, "/"), "", d$parcel_link)
     assets$parcel_link <- file_asset(pl, "application/sql",
       "DuckDB macro and views linking each address to its land parcels (cadastre) by G-NAF's LEGAL_PARCEL_ID", "metadata") }
@@ -251,6 +257,11 @@ agents_for <- function(cl) {
                                    "G-NAF's own ADDRESS_VIEW. OT is its Other Territories (Jervis Bay, Christmas and Cocos Islands).") else "",
     if (d$id == "addresses") sprintf("- Addresses to parcels: the `parcel_link` asset (%s); set `addresses` and `cadastre` to the two dataset folders, then `address_parcel('<STATE>')` (a table macro reading only that state's files) or the view `address_parcel_all`.", d$parcel_link) else "",
     if (d$id == "addresses") "- Licence: CC BY 4.0 with one restriction: no compiling addresses for sending mail unless each is verified from another source. Pass it on." else "",
+    if (d$id %in% c("localities", "lgas")) paste("- One national product (Geoscape's Administrative Boundaries, quarterly with G-NAF), not the states':",
+                                                 "every file has the same columns. Rows are polygons; an id with islands repeats.") else "",
+    if (d$id == "localities") "- `LOC_PID` (`locality_id` in the core view) is G-NAF's `LOCALITY_PID`: join addresses to localities on it, no geometry needed." else "",
+    if (d$id == "lgas") "- The `lga_locality` asset links LGAs to localities (many to many). For an address's LGA, test its point against the LGA polygons." else "",
+    if (d$id %in% c("localities", "lgas")) "- Licence: CC BY 4.0; Geoscape's terms also ask that the data be used consistently with the Australian Privacy Principles." else "",
     if (d$id == "zones") paste("- `zone_group` in the core view is banksia's crosswalk, not a custodian's. Queensland has no statewide zoning: its files are",
                                sprintf("one per council (%s), and the rest of Queensland is not here. WA and NT (not openly licensed) are not here.", paste(unlist(d$areas), collapse = ", ")),
                                "A zone answers 'what zone is this place in' by location: an address point within a zone, or a parcel's interior point.") else "",

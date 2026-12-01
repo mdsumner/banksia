@@ -1,4 +1,4 @@
-.PHONY: harvest gnaf publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived dispatch
+.PHONY: harvest gnaf ab publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived dispatch
 ## the store: Source Cooperative's S3 endpoint, bucket = account, prefix = product.
 ## Credentials from an aws profile (PROFILE, default banksia) whose endpoint_url
 ## is https://data.source.coop. Keys from the Source Cooperative CLI last 12 hours:
@@ -15,9 +15,11 @@ PORTOLAN ?= portolan
 harvest: ; Rscript R/harvest.R
 ## the current G-NAF release into raw/gnaf/ (the addresses' source; quarterly), before harvesting addresses
 gnaf: ; Rscript R/gnaf_download.R
+## localities and LGAs from the current Administrative Boundaries release into raw/ab/ (quarterly), before harvesting them
+ab: ; Rscript R/ab_download.R
 
 ## every dataset under out/ (and the tiles in out/pmtiles/), the core views (and the road
-## class and zone group crosswalks, the address-parcel link), the harvest log and the store READMEs (store/banksia/README.md at the
+## class and zone group crosswalks, the address-parcel link, the LGA-locality links), the harvest log and the store READMEs (store/banksia/README.md at the
 ## root, <dataset>/README.md beside each); sync resends only what changed, and is safe to
 ## rerun after a transient error (HTTP 520 on UploadPart happens)
 publish:
@@ -29,6 +31,9 @@ publish:
 	$(AWS) cp --only-show-errors address_parcel.sql $(BUCKET)/addresses/address_parcel.sql
 	$(AWS) cp --only-show-errors zones_core.sql $(BUCKET)/zones/zones_core.sql
 	$(AWS) cp --only-show-errors zones_class.csv $(BUCKET)/zones/zones_class.csv
+	$(AWS) cp --only-show-errors localities_core.sql $(BUCKET)/localities/localities_core.sql
+	$(AWS) cp --only-show-errors lgas_core.sql $(BUCKET)/lgas/lgas_core.sql
+	[ ! -f raw/ab/lga_locality.csv ] || $(AWS) cp --only-show-errors raw/ab/lga_locality.csv $(BUCKET)/lgas/lga_locality.csv
 	$(AWS) cp --only-show-errors manifest/harvest.csv $(BUCKET)/manifest/harvest.csv
 	cd store/banksia && for f in $$(find . -name README.md); do \
 	  $(AWS) cp --only-show-errors $$f $(BUCKET)/$${f#./}; done

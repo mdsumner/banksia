@@ -1,0 +1,139 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "localities-ot",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [96.81524, -35.200839],
+        [167.995556, -35.200839],
+        [167.995556, -10.412377],
+        [96.81524, -10.412377],
+        [96.81524, -35.200839]
+      ]
+    ]
+  },
+  "bbox": [96.81524, -35.200839, 167.995556, -10.412377],
+  "properties": {
+    "title": "Suburbs and localities: Other Territories",
+    "description": "Suburbs and localities: Other Territories: 6 locality polygons, harvested 2026-12-01 from https://data.gov.au/data/dataset/geoscape-administrative-boundaries (matching, the service's own count; no repeated `LC_PLY_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia.",
+    "datetime": "2026-12-01T11:53:54Z",
+    "updated": "2026-12-01T11:53:54Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Suburbs and localities"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/geoscape-administrative-boundaries",
+      "type": "text/html",
+      "title": "Source: Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#localities%2Fstate%3DOT%2Fot.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Other Territories (vector tiles)",
+      "pmtiles:layers": ["localities"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/localities/state=OT/ot.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ot.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 429737,
+      "file:checksum": "12203efbe90e9eb0927a2be8217270dd504d324a74673c722731c694bb529963457f",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [96.81524, -35.200839, 167.995556, -10.412377],
+      "table:row_count": 6,
+      "table:columns": [
+        {
+          "name": "LC_PLY_PID",
+          "type": "string"
+        },
+        {
+          "name": "LOC_PID",
+          "type": "string"
+        },
+        {
+          "name": "DT_CREATE",
+          "type": "date"
+        },
+        {
+          "name": "LOC_NAME",
+          "type": "string"
+        },
+        {
+          "name": "LOC_CLASS",
+          "type": "string"
+        },
+        {
+          "name": "STATE",
+          "type": "string"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Suburbs and localities: Other Territories (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 3270,
+      "file:checksum": "1220092b8f9e8a34bb7eca4b54dd23481dcfda41565387d3ec2078e7b4625962f2f2"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/localities/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Suburbs and localities: Other Territories (vector tiles, layers localities)",
+      "roles": ["visual"],
+      "file:size": 51241,
+      "file:checksum": "1220e7866f245a9bc7939dc3a0c4f32dfd67b70895c37e84673f7955fb17d8156981"
+    }
+  },
+  "collection": "localities"
+}

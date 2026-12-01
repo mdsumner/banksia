@@ -1,0 +1,191 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "zones-act",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [148.762797, -35.920515],
+        [149.399291, -35.920515],
+        [149.399291, -35.124403],
+        [148.762797, -35.124403],
+        [148.762797, -35.920515]
+      ]
+    ]
+  },
+  "bbox": [148.762797, -35.920515, 149.399291, -35.124403],
+  "properties": {
+    "title": "Planning zones: Australian Capital Territory",
+    "description": "Planning zones: Australian Capital Territory: 5,931 zone polygons, harvested 2026-12-01 from https://www.arcgis.com/home/item.html?id=25c5e16b3efd41cfbc4e1a5ba13d17f2 (matching, the service's own count; no repeated `OBJECTID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7855 (GDA2020). Licence: CC BY 4.0 Australian Capital Territory.",
+    "datetime": "2026-12-01T06:57:38Z",
+    "updated": "2026-12-01T06:57:38Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Planning zones"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Planning zones"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=25c5e16b3efd41cfbc4e1a5ba13d17f2",
+      "type": "text/html",
+      "title": "Source: Australian Capital Territory (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#zones%2Fstate%3DACT%2Fact.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones: Australian Capital Territory (vector tiles)",
+      "pmtiles:layers": ["zones"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/zones/state=ACT/act.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "act.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 5282635,
+      "file:checksum": "1220307c472e35969489f3ff7895720d823b8fffaf1d3c17035ce2a21c55e5f75c3b",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [148.762797, -35.920515, 149.399291, -35.124403],
+      "table:row_count": 5931,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int32"
+        },
+        {
+          "name": "ID",
+          "type": "int32"
+        },
+        {
+          "name": "VARIATION_NUMBER_CREATED_BY",
+          "type": "string"
+        },
+        {
+          "name": "VARIATION_YEAR",
+          "type": "string"
+        },
+        {
+          "name": "GAZETTAL_NUMBER",
+          "type": "string"
+        },
+        {
+          "name": "GAZETTAL_DATE",
+          "type": "datetime"
+        },
+        {
+          "name": "DESCRIPTION",
+          "type": "string"
+        },
+        {
+          "name": "LAND_USE_ZONE_CODE_ID",
+          "type": "string"
+        },
+        {
+          "name": "LAND_USE_POLICY_DESC",
+          "type": "string"
+        },
+        {
+          "name": "CURRENT_LIFECYCLE_STAGE",
+          "type": "string"
+        },
+        {
+          "name": "DEGAZETTAL_NUMBER",
+          "type": "string"
+        },
+        {
+          "name": "DIVISION_SHORT",
+          "type": "string"
+        },
+        {
+          "name": "DIVISION_CODE",
+          "type": "int16"
+        },
+        {
+          "name": "DIVISION_NAME",
+          "type": "string"
+        },
+        {
+          "name": "DISTRICT_SHORT",
+          "type": "string"
+        },
+        {
+          "name": "DISTRICT_CODE",
+          "type": "int16"
+        },
+        {
+          "name": "DISTRICT_NAME",
+          "type": "string"
+        },
+        {
+          "name": "Shape__Area",
+          "type": "double"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Planning zones: Australian Capital Territory (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 3907,
+      "file:checksum": "1220bc9c746bd247f63469c81034ac56e6b4c03fcfd41aad5fc39e1a978b62ff1bd3"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones: Australian Capital Territory (vector tiles, layers zones)",
+      "roles": ["visual"],
+      "file:size": 2617429,
+      "file:checksum": "12206ae8f8fb7a18d0bec6d1a27bd11e83fc03cd0939adffa916650c252c404df3ee"
+    }
+  },
+  "collection": "zones"
+}

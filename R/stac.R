@@ -63,7 +63,13 @@ CUSTODIANS <- list(
             QLD = "State of Queensland", SA = "Government of South Australia (Department for Infrastructure and Transport)",
             WA = "Main Roads Western Australia", TAS = "State of Tasmania (Land Tasmania, theLIST)", ACT = "Australian Capital Territory",
             NT = "Northern Territory Government (Department of Logistics and Infrastructure)"),
-  addresses = setNames(rep("Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia", 9), c("ACT", "NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA")))
+  addresses = setNames(rep("Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia", 9), c("ACT", "NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA")),
+  zones = c(VIC = "State of Victoria (Department of Transport and Planning)", NSW = "State of New South Wales (Department of Planning, Housing and Infrastructure)",
+            ACT = "Australian Capital Territory", TAS = "State of Tasmania (theLIST)",
+            SA = "Government of South Australia (Department for Housing and Urban Development)"))
+## the class crosswalk asset, per dataset
+CROSSWALK_TITLE <- c(roads = "Road class crosswalk: each state's class to banksia's common class",
+                     zones = "Zone group crosswalk: each state's zone to banksia's common group")
 
 ## ---- inputs --------------------------------------------------------------------------------
 cat_json <- fromJSON("site/catalog.json", simplifyVector = FALSE)
@@ -114,7 +120,8 @@ data_asset <- function(it) {
          `table:primary_geometry` = "geometry"))
 }
 how_crs <- function(s) {
-  if (!is.null(s$ct) && !is.na(s$ct)) sprintf("moved from %s to GDA2020 by EPSG:8447 (the ICSM conformal + distortion grid), named explicitly", s$request_crs)
+  if (!is.null(s$ct) && !is.na(s$ct)) paste0(sprintf("moved from %s to GDA2020 by EPSG:8447 (the ICSM conformal + distortion grid), named explicitly", s$request_crs),
+    if (!is.null(s$ct2) && !is.na(s$ct2)) sprintf("; beyond the grid (%s) by EPSG:%s", s$ct2_where, sub(".*::", "", s$ct2)) else "")
   else if (identical(s$native_crs, s$request_crs)) sprintf("served in %s (GDA2020)", s$request_crs)
   else sprintf("stored by the custodian in %s; its service's %s output was checked against EPSG:8447", s$native_crs, s$request_crs)
 }
@@ -159,7 +166,7 @@ make_collection <- function(d) {
   lics <- unique(vapply(lkeys, function(k) LICENCES[[k]]$spdx, ""))
   harvested <- vapply(its, function(it) it$source$harvested, "")
   states <- vapply(its, `[[`, "", "state")
-  providers <- c(lapply(states, function(st) list(name = CUSTODIANS[[d$id]][[st]], roles = I(c("producer", "licensor")),
+  providers <- c(lapply(unique(states), function(st) list(name = CUSTODIANS[[d$id]][[st]], roles = I(c("producer", "licensor")),
                                                   url = its[[match(st, states)]]$source$url,
                                                   description = sprintf("Custodian of the %s data (%s).", st, its[[match(st, states)]]$source$licence))),
                  list(list(name = "banksia", roles = I("processor"), url = "https://github.com/mdsumner/banksia",
@@ -169,7 +176,7 @@ make_collection <- function(d) {
   view <- sub(paste0("^", ASSET_BASE, "/"), "", d$view)
   assets$core_view <- file_asset(view, "application/sql", sprintf("DuckDB view: the same core columns for every state (%s)", basename(view)), "metadata")
   if (!is.null(d$classes)) { cl <- sub(paste0("^", ASSET_BASE, "/"), "", d$classes)
-    assets$class_crosswalk <- file_asset(cl, "text/csv", "Road class crosswalk: each state's class to banksia's common class", "metadata") }
+    assets$class_crosswalk <- file_asset(cl, "text/csv", CROSSWALK_TITLE[[d$id]], "metadata") }
   if (!is.null(d$parcel_link)) { pl <- sub(paste0("^", ASSET_BASE, "/"), "", d$parcel_link)
     assets$parcel_link <- file_asset(pl, "application/sql",
       "DuckDB macro and views linking each address to its land parcels (cadastre) by G-NAF's LEGAL_PARCEL_ID", "metadata") }
@@ -185,7 +192,7 @@ make_collection <- function(d) {
   }
   desc <- gsub("\\s+", " ", paste(d$description,
     sprintf("%s %s in %d files (%s): one item per state file, each with its own columns.", fmt_int(d$rows), d$noun, length(its), paste(states, collapse = ", ")),
-    sprintf("The `core_view` asset is a DuckDB view giving every state the same columns%s.", if (!is.null(d$classes)) ", with a common road class from the `class_crosswalk` asset" else ""),
+    sprintf("The `core_view` asset is a DuckDB view giving every state the same columns%s.", if (!is.null(d$classes)) sprintf(", with a common %s from the `class_crosswalk` asset", if (d$id == "zones") "zone group" else "road class") else ""),
     if (!is.null(d$parcel_link)) "The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place." else "",
     sprintf("Licences: %s; attribute each %s (see the README).", paste(unique(vapply(its, function(it) it$source$licence, "")), collapse = "; "),
             if (d$id == "addresses") "use as G-NAF's licence asks" else "custodian")))
@@ -229,6 +236,8 @@ agents_for <- function(cl) {
                                    "G-NAF's own ADDRESS_VIEW. OT is its Other Territories (Jervis Bay, Christmas and Cocos Islands).") else "",
     if (d$id == "addresses") sprintf("- Addresses to parcels: the `parcel_link` asset (%s); set `addresses` and `cadastre` to the two dataset folders, then `address_parcel('<STATE>')` (a table macro reading only that state's files) or the view `address_parcel_all`.", d$parcel_link) else "",
     if (d$id == "addresses") "- Licence: CC BY 4.0 with one restriction: no compiling addresses for sending mail unless each is verified from another source. Pass it on." else "",
+    if (d$id == "zones") paste("- `zone_group` in the core view is banksia's crosswalk, not a custodian's. QLD (zoning is per council), WA and NT (not openly licensed) are not here.",
+                               "A zone answers 'what zone is this place in' by location: an address point within a zone, or a parcel's interior point.") else "",
     "- Attribution is required: each item's description names its custodian and licence.")
 }
 

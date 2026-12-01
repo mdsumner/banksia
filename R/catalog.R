@@ -35,7 +35,12 @@ DATASETS <- list(
                    parcel_link = "addresses/address_parcel.sql",
                    description = paste("Every address in G-NAF, Geoscape Australia's national address file, one GeoParquet per",
                                        "state with G-NAF's own fields (its ADDRESS_VIEW), each at its default geocode, GDA2020;",
-                                       "linked to land parcels by the parcel identifier G-NAF records.")))
+                                       "linked to land parcels by the parcel identifier G-NAF records.")),
+  zones = list(title = "Planning zones", noun = "zone polygons", view = "zones/zones_core.sql", view_name = "zones_core",
+               classes = "zones/zones_class.csv",
+               description = paste("Planning scheme zones from every state and territory that publishes them openly and statewide,",
+                                   "one GeoParquet per state with the custodian's own fields, GDA2020; each zone also in a",
+                                   "common group (residential, commercial, industrial, rural, conservation, ...).")))
 STATE_NAMES <- c(VIC = "Victoria", NSW = "New South Wales", QLD = "Queensland", SA = "South Australia",
                  WA = "Western Australia", TAS = "Tasmania", ACT = "Australian Capital Territory", NT = "Northern Territory",
                  OT = "Other Territories")
@@ -96,6 +101,7 @@ provenance <- function(dataset, id) {
   if (!nrow(h) || !nrow(s)) return(list())
   list(url = s$source_url, route = s$route, licence = s$licence, notes = s$notes %||% NA,
        native_crs = s$native_crs, request_crs = s$request_crs, ct = s$ct %||% NA,
+       ct2_where = s$ct2_where %||% NA, ct2 = s$ct2 %||% NA,
        key = h$key, harvested = h$finished, service_count = as.numeric(h$service_count),
        rows = as.numeric(h$rows), distinct_keys = as.numeric(h$distinct_keys))
 }

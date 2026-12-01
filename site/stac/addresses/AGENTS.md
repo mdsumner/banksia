@@ -1,10 +1,10 @@
 # Agents: Addresses (`addresses`)
 General guidance for this catalogue: [AGENTS.md](../AGENTS.md).
-- One item per state file (`links` with rel `item`); each item's `data` asset is one GeoParquet with the custodian's own fields.
+- One item per file (`links` with rel `item`): a state's, or a Queensland council's for zones; each item's `data` asset is one GeoParquet with the custodian's own fields.
 - Each data asset gives `file:size`, `file:checksum` (sha2-256 multihash), `proj:code` (EPSG:7844), `proj:bbox`,
   `table:row_count` and `table:columns`: plan a query without opening the file.
 - Filter on the `geometry_bbox` column to read only the row groups you need; never download a whole state to answer a local question.
-- All states at once: `s3://us-west-2.opendata.source.coop/mdsumner/banksia/addresses/state=*/*.parquet` (hive-partitioned; the files' columns differ by state).
+- All states at once: `s3://us-west-2.opendata.source.coop/mdsumner/banksia/addresses/state=*/*.parquet` (hive-partitioned; the files' columns differ by custodian).
 - The same columns for every state: the `core_view` asset (https://data.source.coop/mdsumner/banksia/addresses/addresses_core.sql), a DuckDB view; set `dest` to the dataset folder first.
 - G-NAF is one national product (Geoscape Australia), not the states': every file has the same columns, G-NAF's own ADDRESS_VIEW. OT is its Other Territories (Jervis Bay, Christmas and Cocos Islands).
 - Addresses to parcels: the `parcel_link` asset (https://data.source.coop/mdsumner/banksia/addresses/address_parcel.sql); set `addresses` and `cadastre` to the two dataset folders, then `address_parcel('<STATE>')` (a table macro reading only that state's files) or the view `address_parcel_all`.

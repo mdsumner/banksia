@@ -23,8 +23,9 @@ Datasets so far:
 - **addresses**: G-NAF, Geoscape's national address file (every state and
   territory; 16.0M addresses), core view `addresses_core.sql`, linked to the
   cadastre by `address_parcel.sql`; store README `store/banksia/addresses/README.md`.
-- **zones**: the open statewide planning zones of VIC, NSW, ACT, TAS and SA
-  (147k zone polygons), core view `zones_core.sql` with a common zone group
+- **zones**: the open statewide planning zones of VIC, NSW, ACT, TAS and SA,
+  and those of eight Queensland councils (Queensland has no statewide zoning;
+  one file per council), 515k zone polygons, core view `zones_core.sql` with a common zone group
   from the crosswalk `zones_class.csv`; survey in [docs/zones.md](docs/zones.md),
   store README `store/banksia/zones/README.md`.
 
@@ -55,7 +56,8 @@ endpoint, field list and quirk found along the way.
 ## Layout
 
     sources.csv          one row per source: route, endpoint, layer, filter, page size,
-                         key, workers, stored and requested CRS, explicit transformation, licence
+                         key, workers, stored and requested CRS, explicit transformation, licence;
+                         'area' names the part of a state a source covers (a Queensland council)
     R/harvest.R          sources.csv -> out/<dataset>/state=XX/<id>.parquet (native fields kept)
     R/gnaf_download.R    the current G-NAF release into raw/gnaf/ (make gnaf), for the addresses
     R/verify_store.R     checks the published files from the public side
@@ -183,6 +185,14 @@ a non-GDA2020 `request_crs` unless `ct` gives the operation.
   coordinates to 1 mm), so it is read as 4283 and moved by EPSG:8447, given in
   `ct` as the EPSG URN. The other road sources are in
   [docs/roads.md](docs/roads.md).
+- Planning zones: NSW's zoning service stores GDA94 and only relabels it when
+  asked for 7844, so it is read as 4283 and moved by EPSG:8447 (Lord Howe
+  Island, beyond the grid, by EPSG:8048, via `ct2_where`/`ct2`). Of the
+  Queensland councils, Brisbane and Gold Coast store GDA94 (read as 4283,
+  EPSG:8447); Moreton Bay and Sunshine Coast serve Web Mercator, read as stored
+  and unprojected by `ct`, Sunshine Coast's through the grid as well: measured
+  against the GDA2020 cadastre, its coordinates are GDA94 ones and Moreton
+  Bay's GDA2020 ones.
 
 ## Core schema
 
@@ -242,8 +252,10 @@ the per-state files.
       parcel identifier (`address_parcel.sql`; 97.7-99.6% of those with one)
 - [x] Planning zones: VIC, NSW, ACT, TAS, SA statewide (2026-12-01), 146,776 zones,
       a common zone group (`zones_class.csv`)
-- [ ] QLD planning zones council by council (Brisbane, Gold Coast, Moreton Bay,
-      Logan, Townsville and others publish theirs openly; see docs/zones.md)
+- [x] QLD planning zones council by council (2026-12-01): Brisbane, Gold Coast,
+      Moreton Bay, Logan, Sunshine Coast, Townsville, Bundaberg, Rockhampton,
+      367,771 zones, one file per council (`area` in sources.csv)
+- [ ] More Queensland councils: the smaller ones are not surveyed (docs/zones.md)
 
 ## Data licences and attribution
 
@@ -266,4 +278,7 @@ and carries their licences; attribute them when you use or share it:
   Infrastructure), CC BY 4.0; ACT "Territory Plan Land Use Zones" from ACTmapi
   (c) Australian Capital Territory, CC BY 4.0; TAS theLIST (c) State of
   Tasmania, CC BY 3.0 AU; SA (c) Government of South Australia (Department for
-  Housing and Urban Development), CC BY 4.0
+  Housing and Urban Development), CC BY 4.0; QLD (c) each council: Brisbane City
+  Council, City of Gold Coast, City of Moreton Bay, Townsville City Council,
+  Bundaberg Regional Council and Rockhampton Regional Council, CC BY 4.0; Logan
+  City Council and Sunshine Coast Council, CC BY 3.0 AU

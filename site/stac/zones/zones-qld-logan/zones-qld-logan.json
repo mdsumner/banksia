@@ -1,0 +1,131 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "zones-qld-logan",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [152.799606, -27.938593],
+        [153.288933, -27.938593],
+        [153.288933, -27.587461],
+        [152.799606, -27.587461],
+        [152.799606, -27.938593]
+      ]
+    ]
+  },
+  "bbox": [152.799606, -27.938593, 153.288933, -27.587461],
+  "properties": {
+    "title": "Planning zones: Queensland, Logan",
+    "description": "Planning zones: Queensland, Logan: 6,920 zone polygons, harvested 2026-12-01 from https://www.arcgis.com/home/item.html?id=12cfd36ecb7540e093c22a64090a11b6 (matching, the service's own count; no repeated `OBJECTID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7856 (GDA2020). Licence: CC BY 3.0 AU Logan City Council.",
+    "datetime": "2026-12-01T10:53:57Z",
+    "updated": "2026-12-01T10:53:57Z",
+    "license": "CC-BY-3.0-AU",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Planning zones"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Planning zones"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=12cfd36ecb7540e093c22a64090a11b6",
+      "type": "text/html",
+      "title": "Source: Logan City Council (arcgis)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#zones%2Fstate%3DQLD%2Flogan.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/3.0/au/",
+      "type": "text/html",
+      "title": "CC BY 3.0 AU"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones: Queensland (every file) (vector tiles)",
+      "pmtiles:layers": ["zones"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/zones/state=QLD/logan.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "logan.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 4701006,
+      "file:checksum": "122020c280d5311e0d16ed9d929c64faa686a0ad0772abf33438fd8e6d0e7031d7eb",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [152.799606, -27.938593, 153.288933, -27.587461],
+      "table:row_count": 6920,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int32"
+        },
+        {
+          "name": "Zone",
+          "type": "string"
+        },
+        {
+          "name": "Shape_Length",
+          "type": "double"
+        },
+        {
+          "name": "Shape_Area",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Planning zones: Queensland, Logan (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 4466,
+      "file:checksum": "1220796f90d9ddb9d7b760b3471b4e075f929203796c5b5175f6f11177b971f2fc17"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones: Queensland (every file) (vector tiles, layers zones)",
+      "roles": ["visual"],
+      "file:size": 59052781,
+      "file:checksum": "1220812765ba408eb125c99aed542d447d73774e1aaf94bace0583850838dbeb787c"
+    }
+  },
+  "collection": "zones"
+}

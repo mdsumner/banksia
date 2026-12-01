@@ -8,7 +8,7 @@
   ],
   "id": "zones",
   "title": "Planning zones",
-  "description": "Planning scheme zones from every state and territory that publishes them openly and statewide, one GeoParquet per state with the custodian's own fields, GDA2020; each zone also in a common group (residential, commercial, industrial, rural, conservation, ...). 146,776 zone polygons in 5 files (ACT, NSW, SA, TAS, VIC): one item per state file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns, with a common zone group from the `class_crosswalk` asset. Licences: CC BY 4.0 Australian Capital Territory; CC BY 4.0 State of NSW (Department of Planning, Housing and Infrastructure); CC BY 4.0 Government of South Australia (Department for Housing and Urban Development); CC BY 3.0 AU (State of Tasmania, theLIST); CC BY 4.0 State of Victoria (DTP); attribute each custodian (see the README).",
+  "description": "Planning scheme zones from every state and territory that publishes them openly and statewide, one GeoParquet per state with the custodian's own fields, GDA2020, and from the Queensland councils that publish theirs (Queensland has no statewide zoning), one GeoParquet per council; each zone also in a common group (residential, commercial, industrial, rural, conservation, ...). 514,547 zone polygons in 13 files (ACT, NSW, QLD (Brisbane), QLD (Bundaberg), QLD (Gold Coast), QLD (Logan), QLD (Moreton Bay), QLD (Rockhampton), QLD (Sunshine Coast), QLD (Townsville), SA, TAS, VIC): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns, with a common zone group from the `class_crosswalk` asset. Licences: CC BY 4.0 Australian Capital Territory; CC BY 4.0 State of NSW (Department of Planning, Housing and Infrastructure); CC BY 4.0 Brisbane City Council; CC BY 4.0 Bundaberg Regional Council; CC BY 4.0 City of Gold Coast; CC BY 3.0 AU Logan City Council; CC BY 4.0 City of Moreton Bay; CC BY 4.0 Rockhampton Regional Council; CC BY 3.0 AU Sunshine Coast Council; CC BY 4.0 Townsville City Council; CC BY 4.0 Government of South Australia (Department for Housing and Urban Development); CC BY 3.0 AU (State of Tasmania, theLIST); CC BY 4.0 State of Victoria (DTP); attribute each custodian (see the README).",
   "keywords": [
     "Australia",
     "zones",
@@ -17,9 +17,18 @@
     "GeoParquet",
     "ACT",
     "NSW",
+    "QLD",
     "SA",
     "TAS",
-    "VIC"
+    "VIC",
+    "Brisbane",
+    "Bundaberg",
+    "Gold Coast",
+    "Logan",
+    "Moreton Bay",
+    "Rockhampton",
+    "Sunshine Coast",
+    "Townsville"
   ],
   "license": "other",
   "providers": [
@@ -40,6 +49,78 @@
       ],
       "url": "https://www.planningportal.nsw.gov.au/opendata/dataset/environment-planning-instrument-local-environmental-plan-land-zoning",
       "description": "Custodian of the NSW data (CC BY 4.0 State of NSW (Department of Planning, Housing and Infrastructure))."
+    },
+    {
+      "name": "Brisbane City Council",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=c178ca69178541649615ccc9d3df6c69",
+      "description": "Custodian of the QLD (Brisbane) data (CC BY 4.0 Brisbane City Council)."
+    },
+    {
+      "name": "Bundaberg Regional Council",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data.gov.au/data/dataset/bundaberg-regional-council-planning-scheme-2015",
+      "description": "Custodian of the QLD (Bundaberg) data (CC BY 4.0 Bundaberg Regional Council)."
+    },
+    {
+      "name": "City of Gold Coast",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=f07aa0156e8f4f13a2dfa0329993e864",
+      "description": "Custodian of the QLD (Gold Coast) data (CC BY 4.0 City of Gold Coast)."
+    },
+    {
+      "name": "Logan City Council",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=12cfd36ecb7540e093c22a64090a11b6",
+      "description": "Custodian of the QLD (Logan) data (CC BY 3.0 AU Logan City Council)."
+    },
+    {
+      "name": "City of Moreton Bay",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=9e142c14e15a43cfac2cc5bae953ea62",
+      "description": "Custodian of the QLD (Moreton Bay) data (CC BY 4.0 City of Moreton Bay)."
+    },
+    {
+      "name": "Rockhampton Regional Council",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=853c9d87d1e845db8ae32be82952f297",
+      "description": "Custodian of the QLD (Rockhampton) data (CC BY 4.0 Rockhampton Regional Council)."
+    },
+    {
+      "name": "Sunshine Coast Council",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=9214a2e42f0e45508036ff9e7bf229bb",
+      "description": "Custodian of the QLD (Sunshine Coast) data (CC BY 3.0 AU Sunshine Coast Council)."
+    },
+    {
+      "name": "Townsville City Council",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcgis.com/home/item.html?id=b248aaffb89a4280bbae547880f01fc8",
+      "description": "Custodian of the QLD (Townsville) data (CC BY 4.0 Townsville City Council)."
     },
     {
       "name": "Government of South Australia (Department for Housing and Urban Development)",
@@ -91,7 +172,7 @@
           129.001847,
           -43.861141,
           159.340582,
-          -25.996378
+          -18.919049
         ]
       ]
     },
@@ -99,12 +180,12 @@
       "interval": [
         [
           "2026-12-01T06:48:37Z",
-          "2026-12-01T07:24:09Z"
+          "2026-12-01T10:57:20Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-01T07:24:09Z",
+  "updated": "2026-12-01T10:57:20Z",
   "links": [
     {
       "rel": "root",
@@ -156,6 +237,54 @@
     },
     {
       "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=c178ca69178541649615ccc9d3df6c69",
+      "type": "text/html",
+      "title": "Source, QLD (Brisbane): Brisbane City Council"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/bundaberg-regional-council-planning-scheme-2015",
+      "type": "text/html",
+      "title": "Source, QLD (Bundaberg): Bundaberg Regional Council"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=f07aa0156e8f4f13a2dfa0329993e864",
+      "type": "text/html",
+      "title": "Source, QLD (Gold Coast): City of Gold Coast"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=12cfd36ecb7540e093c22a64090a11b6",
+      "type": "text/html",
+      "title": "Source, QLD (Logan): Logan City Council"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=9e142c14e15a43cfac2cc5bae953ea62",
+      "type": "text/html",
+      "title": "Source, QLD (Moreton Bay): City of Moreton Bay"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=853c9d87d1e845db8ae32be82952f297",
+      "type": "text/html",
+      "title": "Source, QLD (Rockhampton): Rockhampton Regional Council"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=9214a2e42f0e45508036ff9e7bf229bb",
+      "type": "text/html",
+      "title": "Source, QLD (Sunshine Coast): Sunshine Coast Council"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.arcgis.com/home/item.html?id=b248aaffb89a4280bbae547880f01fc8",
+      "type": "text/html",
+      "title": "Source, QLD (Townsville): Townsville City Council"
+    },
+    {
+      "rel": "via",
       "href": "https://data.sa.gov.au/data/dataset/planning-and-design-code-zones",
       "type": "text/html",
       "title": "Source, SA: Government of South Australia (Department for Housing and Urban Development)"
@@ -192,6 +321,54 @@
     },
     {
       "rel": "item",
+      "href": "./zones-qld-brisbane/zones-qld-brisbane.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Brisbane"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-qld-bundaberg/zones-qld-bundaberg.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Bundaberg"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-qld-goldcoast/zones-qld-goldcoast.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Gold Coast"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-qld-logan/zones-qld-logan.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Logan"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-qld-moretonbay/zones-qld-moretonbay.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Moreton Bay"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-qld-rockhampton/zones-qld-rockhampton.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Rockhampton"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-qld-sunshinecoast/zones-qld-sunshinecoast.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Sunshine Coast"
+    },
+    {
+      "rel": "item",
+      "href": "./zones-qld-townsville/zones-qld-townsville.json",
+      "type": "application/geo+json",
+      "title": "Planning zones: Queensland, Townsville"
+    },
+    {
+      "rel": "item",
       "href": "./zones-sa/zones-sa.json",
       "type": "application/geo+json",
       "title": "Planning zones: South Australia"
@@ -222,6 +399,15 @@
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/nsw.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Planning zones NSW (vector tiles)",
+      "pmtiles:layers": [
+        "zones"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones QLD (vector tiles)",
       "pmtiles:layers": [
         "zones"
       ]
@@ -262,8 +448,8 @@
       "roles": [
         "metadata"
       ],
-      "file:size": 4089,
-      "file:checksum": "1220d0d2be1a66d0cbab9b8bc650b3db641e6c551250fd381ca94cab7d0eb83f3533"
+      "file:size": 7605,
+      "file:checksum": "12206b87ef5f4e0e047636385b199a8424e48db4328089bb0d000aa755ff7cd0e000"
     },
     "class_crosswalk": {
       "href": "https://data.source.coop/mdsumner/banksia/zones/zones_class.csv",
@@ -272,8 +458,8 @@
       "roles": [
         "metadata"
       ],
-      "file:size": 8584,
-      "file:checksum": "12205a176fa1e5e948f8a2223d968dd1a5c4daa169af0c8fe4e67d128b6d6f893a7e"
+      "file:size": 11569,
+      "file:checksum": "122020286a1e9adc31c6df1a0481de485b6c93ad3e50594df83ff4bc937b95183860"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -282,8 +468,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 18122,
-      "file:checksum": "1220b7a59c37b08d7e63a4fae379b9873a01dd5ba0ecef2107415403553afa6c77b1"
+      "file:size": 18425,
+      "file:checksum": "1220b9fc5b1bb5ba7f54ffd2ad49b400389d5b27f1e6a9c3557f65b58bee468780eb"
     },
     "tiles-act": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/act.pmtiles",
@@ -304,6 +490,16 @@
       ],
       "file:size": 86543793,
       "file:checksum": "12202000a4e2602915fcdec2e314121273ab5809dd238198c9a736573bdabc1d5e1e"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Planning zones QLD (vector tiles, layers zones)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 59052781,
+      "file:checksum": "1220812765ba408eb125c99aed542d447d73774e1aaf94bace0583850838dbeb787c"
     },
     "tiles-sa": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/zones/sa.pmtiles",
@@ -343,8 +539,8 @@
         "style",
         "default"
       ],
-      "file:size": 10056,
-      "file:checksum": "1220fa3fd124cdc127dd3a6af4baf80aaca7bcb9732f8aa147f4cf3b9999a5f2186e"
+      "file:size": 11696,
+      "file:checksum": "12202b6a759b42f3ff15972cc17155b20257772fe4c16021f87c169a8b351654f573"
     },
     "geoparquet-items": {
       "href": "./items.parquet",
@@ -353,8 +549,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 31915,
-      "file:checksum": "122097210a70dc3808cb75b1dc539f4ec69865aea3915abd0f8d0182e597ba2ac585"
+      "file:size": 37479,
+      "file:checksum": "1220dec781690e48343dd2ce46473517c5fe749f0365c7d6e489a3a35f55488b8dc1"
     }
   }
 }

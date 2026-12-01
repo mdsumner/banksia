@@ -8,10 +8,9 @@
   ],
   "id": "addresses",
   "title": "Addresses",
-  "description": "Every address in G-NAF, Geoscape Australia's national address file, one GeoParquet per state with G-NAF's own fields (its ADDRESS_VIEW), each at its default geocode, GDA2020; linked to land parcels by the parcel identifier G-NAF records. 15,977,619 addresses in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per state file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place. Licences: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia; attribute each use as G-NAF's licence asks (see the README).",
+  "description": "Every address in G-NAF, Geoscape Australia's national address file, one GeoParquet per state with G-NAF's own fields (its ADDRESS_VIEW), each at its default geocode, GDA2020; linked to land parcels by the parcel identifier G-NAF records. 15,977,619 addresses in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place. Licences: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia; attribute each use as G-NAF's licence asks (see the README).",
   "keywords": [
     "Australia",
-    "addresses",
     "addresses",
     "GDA2020",
     "GeoParquet",
@@ -35,78 +34,6 @@
       ],
       "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
       "description": "Custodian of the ACT data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the NSW data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the NT data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the OT data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the QLD data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the SA data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the TAS data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the VIC data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
-    },
-    {
-      "name": "Geoscape Australia (G-NAF), licensed by the Commonwealth of Australia",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf",
-      "description": "Custodian of the WA data (Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia)."
     },
     {
       "name": "banksia",

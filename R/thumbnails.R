@@ -5,7 +5,8 @@
 ## Albers (EPSG:9473) over the outline of the states (from site/catalog.json):
 ##
 ##   stac-thumbs/<dataset>.png            the whole dataset
-##   stac-thumbs/<dataset>-<state>.png    one state file
+##   stac-thumbs/<dataset>-<state>.png    one state file (<dataset>-<state>-<id>.png: a file
+##                                        covering part of a state, as its STAC item)
 ##   stac-thumbs/index.csv                name, sha256 of what was drawn (redrawn only on change)
 ##
 ## Polygons (parcels): too many and too small to draw at 256 px, and a parcel
@@ -45,7 +46,7 @@ rings <- lapply(strsplit(sub("^M", "", cat_json$outline), "M")[[1]], function(r)
 items <- cat_json$items
 src_of <- function(it) { loc <- file.path(DEST, it$path)
   if (file.exists(loc) && file.size(loc) == it$bytes) loc else paste0(PUBLIC, "/", it$path) }
-jobs <- c(lapply(items, function(it) list(name = paste0(it$dataset, "-", tolower(it$state)), its = list(it),
+jobs <- c(lapply(items, function(it) list(name = it$stac_id %||% paste0(it$dataset, "-", tolower(it$state)), its = list(it),
                                           bbox = unlist(it$bbox_albers) * 1000, sha = sha[[it$path]])),
           lapply(cat_json$datasets, function(d) {
             its <- Filter(function(it) it$dataset == d$id, items)

@@ -4,7 +4,7 @@
   "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json"],
   "id": "banksia",
   "title": "Australian Open Spatial Data (banksia)",
-  "description": "Openly licensed spatial data from Australia's state and territory custodians, harvested from their public services into GeoParquet (GDA2020) on Source Cooperative and read in place over HTTPS or S3. Where the states publish the same kind of data it is one national dataset, one file per state: land parcels (12,001,379 parcels) and roads (4,191,041 segments) and addresses (15,977,619 addresses) and planning zones (514,547 zone polygons) and suburbs and localities (15,787 locality polygons) and local government areas (2,210 LGA polygons).",
+  "description": "Openly licensed spatial data from Australia's state and territory custodians, harvested from their public services into GeoParquet (GDA2020) on Source Cooperative and read in place over HTTPS or S3. Where the states publish the same kind of data it is one national dataset, one file per state: land parcels (12,001,379 parcels) and roads (4,191,041 segments) and addresses (15,977,619 addresses) and planning zones (514,547 zone polygons) and suburbs and localities (15,787 locality polygons) and local government areas (2,210 LGA polygons) and protected areas (19,829 protected area polygons).",
   "links": [
     {
       "rel": "root",
@@ -77,7 +77,13 @@
       "href": "./lgas/collection.json",
       "type": "application/json",
       "title": "Local government areas"
+    },
+    {
+      "rel": "child",
+      "href": "./protected/collection.json",
+      "type": "application/json",
+      "title": "Protected areas"
     }
   ],
-  "updated": "2026-12-01T12:06:13Z"
+  "updated": "2026-12-02T08:48:09Z"
 }

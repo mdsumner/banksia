@@ -1,0 +1,231 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "protected-qld",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [137.995615, -28.999126],
+        [153.61161, -28.999126],
+        [153.61161, -9.511897],
+        [137.995615, -9.511897],
+        [137.995615, -28.999126]
+      ]
+    ]
+  },
+  "bbox": [137.995615, -28.999126, 153.61161, -9.511897],
+  "properties": {
+    "title": "Protected areas: Queensland",
+    "description": "Protected areas: Queensland: 3,625 protected area polygons, harvested 2026-12-02 from https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024 (matching, the service's own count; no repeated `OBJECTID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), moved from EPSG:4283 to GDA2020 by EPSG:8447 (the ICSM conformal + distortion grid), named explicitly. Licence: CC BY 4.0 Commonwealth of Australia (DCCEEW), CAPAD 2024, compiled from the state and territory agencies.",
+    "datetime": "2026-12-02T08:35:30Z",
+    "updated": "2026-12-02T08:35:30Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Protected areas"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Protected areas"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#protected%2Fstate%3DQLD%2Fqld.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas: Queensland (vector tiles)",
+      "pmtiles:layers": ["protected"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/protected/state=QLD/qld.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "qld.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 24376218,
+      "file:checksum": "12208fd3457f52d87ea61d2cfef0eb29795ad8f4e67841019f4b2b0bfb816878aef6",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [137.995615, -28.999126, 153.61161, -9.511897],
+      "table:row_count": 3625,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int64"
+        },
+        {
+          "name": "PA_ID",
+          "type": "string"
+        },
+        {
+          "name": "PA_PID",
+          "type": "string"
+        },
+        {
+          "name": "NAME",
+          "type": "string"
+        },
+        {
+          "name": "TYPE",
+          "type": "string"
+        },
+        {
+          "name": "TYPE_ABBR",
+          "type": "string"
+        },
+        {
+          "name": "IUCN",
+          "type": "string"
+        },
+        {
+          "name": "NRS_PA",
+          "type": "string"
+        },
+        {
+          "name": "NRS_MPA",
+          "type": "string"
+        },
+        {
+          "name": "GAZ_AREA",
+          "type": "double"
+        },
+        {
+          "name": "GIS_AREA",
+          "type": "double"
+        },
+        {
+          "name": "GAZ_DATE",
+          "type": "datetime"
+        },
+        {
+          "name": "LATEST_GAZ",
+          "type": "datetime"
+        },
+        {
+          "name": "STATE",
+          "type": "string"
+        },
+        {
+          "name": "AUTHORITY",
+          "type": "string"
+        },
+        {
+          "name": "DATASOURCE",
+          "type": "string"
+        },
+        {
+          "name": "GOVERNANCE",
+          "type": "string"
+        },
+        {
+          "name": "COMMENTS",
+          "type": "string"
+        },
+        {
+          "name": "ENVIRON",
+          "type": "string"
+        },
+        {
+          "name": "OVERLAP",
+          "type": "string"
+        },
+        {
+          "name": "MGT_PLAN",
+          "type": "string"
+        },
+        {
+          "name": "RES_NUMBER",
+          "type": "string"
+        },
+        {
+          "name": "ZONE_TYPE",
+          "type": "string"
+        },
+        {
+          "name": "EPBC",
+          "type": "string"
+        },
+        {
+          "name": "LONGITUDE",
+          "type": "double"
+        },
+        {
+          "name": "LATITUDE",
+          "type": "double"
+        },
+        {
+          "name": "PA_SYSTEM",
+          "type": "string"
+        },
+        {
+          "name": "SHAPE_Length",
+          "type": "double"
+        },
+        {
+          "name": "SHAPE_Area",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Protected areas: Queensland (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 21227,
+      "file:checksum": "1220911c0bdacbe3f3efb2bfcfd721d8c619eec2797dbfdd1e119f12f2d7a1ebe42a"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas: Queensland (vector tiles, layers protected)",
+      "roles": ["visual"],
+      "file:size": 16729094,
+      "file:checksum": "1220b0fcf954251eac1af17ea0f2e2177e670c8936276abb6b010431b96c1628f860"
+    }
+  },
+  "collection": "protected"
+}

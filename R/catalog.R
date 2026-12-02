@@ -51,14 +51,23 @@ DATASETS <- list(
               links = "lgas/lga_locality.csv",
               description = paste("Every local government area (council) in Australia, and the unincorporated areas, from Geoscape's",
                                   "Administrative Boundaries, one GeoParquet per state with Geoscape's own fields, GDA2020; with",
-                                  "the links between LGAs and localities.")))
+                                  "the links between LGAs and localities.")),
+  protected = list(title = "Protected areas", noun = "protected area polygons", view = "protected/protected_core.sql",
+                   view_name = "protected_core",
+                   description = paste("Australia's terrestrial and marine protected areas (national parks, reserves, Indigenous Protected Areas,",
+                                       "private covenants, marine parks) from CAPAD, the Commonwealth's Collaborative Australian Protected",
+                                       "Areas Database compiled from the state and territory agencies, one GeoParquet per state (and for",
+                                       "Commonwealth waters and the external territories) with CAPAD's own fields, GDA2020.")))
 STATE_NAMES <- c(VIC = "Victoria", NSW = "New South Wales", QLD = "Queensland", SA = "South Australia",
                  WA = "Western Australia", TAS = "Tasmania", ACT = "Australian Capital Territory", NT = "Northern Territory",
-                 OT = "Other Territories")
-## a 10 km window at each capital for the read-in-place examples (lon, lat); OT at Jervis Bay village
+                 OT = "Other Territories",
+                 ## CAPAD's own codes (protected areas): Commonwealth waters, the external territories, Jervis Bay
+                 COM = "Commonwealth waters", EXT = "External Territories", JBT = "Jervis Bay Territory")
+## a 10 km window at each capital for the read-in-place examples (lon, lat); OT and JBT at Jervis Bay
+## village; COM (Commonwealth marine parks) at Green Island on the Great Barrier Reef, EXT at Norfolk Island
 CAPITALS <- list(VIC = c(144.963, -37.814), NSW = c(151.207, -33.868), QLD = c(153.026, -27.470), SA = c(138.601, -34.929),
                  WA = c(115.861, -31.952), TAS = c(147.327, -42.882), ACT = c(149.130, -35.281), NT = c(130.845, -12.463),
-                 OT = c(150.695, -35.150))
+                 OT = c(150.695, -35.150), JBT = c(150.695, -35.150), COM = c(145.971, -16.757), EXT = c(167.948, -29.040))
 ## a file covering part of a state (sources.csv 'area': a Queensland council) gets a window at its
 ## own centre, named for the snippets
 AREA_PLACES <- list(brisbane = list("Brisbane", c(153.026, -27.470)), goldcoast = list("Southport", c(153.400, -27.967)),

@@ -94,6 +94,8 @@ jobs:
             id: "^localities/"
           - dataset: lgas
             id: "^lgas/"
+          - dataset: protected      # CAPAD: every two years, so most months this redoes the same release
+            id: "^protected/"
     env:
       ID: ${{ github.event.inputs.only || matrix.id }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SOURCE_COOP_ACCESS_KEY_ID }}
@@ -115,6 +117,7 @@ jobs:
           if echo "$ID" | grep -q "${{ matrix.dataset }}"; then
             if [ "${{ matrix.dataset }}" = addresses ]; then Rscript R/gnaf_download.R; fi
             if [ "${{ matrix.dataset }}" = localities ] || [ "${{ matrix.dataset }}" = lgas ]; then Rscript R/ab_download.R; fi
+            if [ "${{ matrix.dataset }}" = protected ]; then Rscript R/capad_download.R; fi
             Rscript R/harvest.R
           fi
 

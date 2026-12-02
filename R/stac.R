@@ -74,6 +74,8 @@ CUSTODIANS <- list(
 AB <- "Geoscape Australia (Administrative Boundaries), licensed by the Commonwealth of Australia"
 CUSTODIANS$localities <- setNames(rep(AB, 9), c("ACT", "NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA"))
 CUSTODIANS$lgas <- setNames(rep(AB, 8), c("NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA"))
+CAPAD <- "Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+CUSTODIANS$protected <- setNames(rep(CAPAD, 11), c("ACT", "COM", "EXT", "JBT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"))
 ## a file's custodian: the state's, or for a file covering part of a state (its 'area') that part's
 custodian <- function(it) { x <- CUSTODIANS[[it$dataset]]; if (!is.null(it$area) && it$id %in% names(x)) x[[it$id]] else x[[it$state]] }
 ## a file's label in lists: the state, or the state and its area
@@ -131,8 +133,11 @@ data_asset <- function(it) {
          `table:primary_geometry` = "geometry"))
 }
 how_crs <- function(s) {
+  ## the 7-parameter conformal transformation alone: a source beyond the grid or offshore
+  if (!is.null(s$ct) && !is.na(s$ct) && grepl("::8048$", s$ct))
+    sprintf("moved from %s to GDA2020 by EPSG:8048 (the conformal-only 7-parameter transformation), named explicitly: offshore or beyond the ICSM grid", s$request_crs)
   ## a 'ct' without the grid only unprojects (Web Mercator holding GDA2020 coordinates)
-  if (!is.null(s$ct) && !is.na(s$ct) && !grepl("hgridshift|8447", s$ct))
+  else if (!is.null(s$ct) && !is.na(s$ct) && !grepl("hgridshift|8447", s$ct))
     sprintf("held by the custodian in %s with GDA2020 coordinates (checked against the GDA2020 cadastre), so only unprojected", s$request_crs)
   else if (!is.null(s$ct) && !is.na(s$ct) && grepl("webmerc", s$ct))
     sprintf("held by the custodian in %s with GDA94 coordinates (checked against the GDA2020 cadastre), so unprojected and moved to GDA2020 by the ICSM conformal + distortion grid (EPSG:8447's)", s$request_crs)
@@ -262,6 +267,15 @@ agents_for <- function(cl) {
     if (d$id == "localities") "- `LOC_PID` (`locality_id` in the core view) is G-NAF's `LOCALITY_PID`: join addresses to localities on it, no geometry needed." else "",
     if (d$id == "lgas") "- The `lga_locality` asset links LGAs to localities (many to many). For an address's LGA, test its point against the LGA polygons." else "",
     if (d$id %in% c("localities", "lgas")) "- Licence: CC BY 4.0; Geoscape's terms also ask that the data be used consistently with the Australian Privacy Principles." else "",
+    if (d$id == "protected") paste("- One national product (CAPAD, the Commonwealth's compilation of the state and territory agencies' protected areas,",
+                                   "every two years), not harvested from each state: every file has the same columns. Files are by CAPAD's STATE:",
+                                   "the states and territories, COM (Commonwealth marine parks), EXT (external territories, Antarctic areas",
+                                   "among them) and JBT (Jervis Bay).") else "",
+    if (d$id == "protected") paste("- Protected areas overlap and rows are parts: a point can be in several rows. For areas without double",
+                                   "counting use OVERLAP = '1' (`overlap = 1`), with NRS_PA IN ('Y', 'I') for land or NRS_MPA IN ('Y', 'I') for sea.",
+                                   "PA_ID is the protected area; PA_PID repeats where a part is split by overlap; OBJECTID is the row.") else "",
+    if (d$id == "protected") paste("- Not every private agreement is here: NSW's conservation, biodiversity stewardship, registered property and",
+                                   "NCT agreements and Victoria's covenants are counted in DCCEEW's statistics but their boundaries are not published.") else "",
     if (d$id == "zones") paste("- `zone_group` in the core view is banksia's crosswalk, not a custodian's. Queensland has no statewide zoning: its files are",
                                sprintf("one per council (%s), and the rest of Queensland is not here. WA and NT (not openly licensed) are not here.", paste(unlist(d$areas), collapse = ", ")),
                                "A zone answers 'what zone is this place in' by location: an address point within a zone, or a parcel's interior point.") else "",

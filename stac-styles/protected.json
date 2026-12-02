@@ -1,0 +1,1039 @@
+{
+  "version": 8,
+  "name": "Protected areas by governance (marine in blue)",
+  "metadata": {
+    "legend": [
+      {
+        "label": "marine",
+        "value": "marine",
+        "color": "#2b8cbe"
+      },
+      {
+        "label": "government",
+        "value": "government",
+        "color": "#238b45"
+      },
+      {
+        "label": "joint",
+        "value": "joint",
+        "color": "#66c2a4"
+      },
+      {
+        "label": "community",
+        "value": "community",
+        "color": "#d95f0e"
+      },
+      {
+        "label": "private",
+        "value": "private",
+        "color": "#8856a7"
+      }
+    ],
+    "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+  },
+  "sources": {
+    "act": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/act.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "com": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/com.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "ext": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/ext.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "jbt": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/jbt.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "nsw": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/nsw.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "nt": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/nt.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "qld": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/qld.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "sa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/sa.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "tas": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/tas.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "vic": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/vic.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    },
+    "wa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/protected/wa.pmtiles",
+      "attribution": "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "act-protected-fill",
+      "type": "fill",
+      "source": "act",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "act-protected-line",
+      "type": "line",
+      "source": "act",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "com-protected-fill",
+      "type": "fill",
+      "source": "com",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "com-protected-line",
+      "type": "line",
+      "source": "com",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "ext-protected-fill",
+      "type": "fill",
+      "source": "ext",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "ext-protected-line",
+      "type": "line",
+      "source": "ext",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "jbt-protected-fill",
+      "type": "fill",
+      "source": "jbt",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "jbt-protected-line",
+      "type": "line",
+      "source": "jbt",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "nsw-protected-fill",
+      "type": "fill",
+      "source": "nsw",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "nsw-protected-line",
+      "type": "line",
+      "source": "nsw",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "nt-protected-fill",
+      "type": "fill",
+      "source": "nt",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "nt-protected-line",
+      "type": "line",
+      "source": "nt",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "qld-protected-fill",
+      "type": "fill",
+      "source": "qld",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "qld-protected-line",
+      "type": "line",
+      "source": "qld",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "sa-protected-fill",
+      "type": "fill",
+      "source": "sa",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "sa-protected-line",
+      "type": "line",
+      "source": "sa",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "tas-protected-fill",
+      "type": "fill",
+      "source": "tas",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "tas-protected-line",
+      "type": "line",
+      "source": "tas",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "vic-protected-fill",
+      "type": "fill",
+      "source": "vic",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "vic-protected-line",
+      "type": "line",
+      "source": "vic",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "wa-protected-fill",
+      "type": "fill",
+      "source": "wa",
+      "source-layer": "protected",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "wa-protected-line",
+      "type": "line",
+      "source": "wa",
+      "source-layer": "protected",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "environment"
+            ],
+            "marine"
+          ],
+          "#2b8cbe",
+          [
+            "match",
+            [
+              "get",
+              "governance"
+            ],
+            "government",
+            "#238b45",
+            "joint",
+            "#66c2a4",
+            "community",
+            "#d95f0e",
+            "private",
+            "#8856a7",
+            "#bdbdbd"
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          13,
+          1.2
+        ]
+      }
+    }
+  ]
+}

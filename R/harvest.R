@@ -31,7 +31,10 @@
 ##            WGS 84 whatever it holds). 'sort' fid: a source with no key of
 ##            its own keeps its row number as column fid (SA planning zones);
 ##            a key that is the source's FID column keeps its name (Bundaberg's
-##            geodatabase OBJECTID)
+##            geodatabase OBJECTID). 'where' selects rows (OGR SQL): one state's
+##            from a national layer (protected areas: CAPAD's geodatabase, which
+##            R/capad_download.R puts in raw/capad/, filtered on its STATE); the
+##            service count is then the filtered count
 ##   kml      a KML/KMZ exported by ArcGIS (Layer to KML), whose fields are not
 ##            KML fields but an HTML table in each <description>: the layer is
 ##            staged by GDAL, DuckDB reads each table's name/value pairs (every
@@ -57,7 +60,10 @@
 ## (PROJ_NETWORK=ON). Where a source reaches beyond the grid (NSW planning
 ## zones on Lord Howe Island, 600 km offshore) 'ct2_where' selects those
 ## features and 'ct2' moves them: EPSG:8048, the national 7-parameter Helmert,
-## the only GDA94 to GDA2020 operation there. Some services hold Web Mercator
+## the only GDA94 to GDA2020 operation there. A source wholly beyond the grid
+## or offshore has 'ct' EPSG:8048 alone (CAPAD's Commonwealth marine parks and
+## external territories: ICSM's conformal-only choice for data not tied to the
+## survey control the distortion grid models). Some services hold Web Mercator
 ## (3857) made from either datum: they are requested as stored and 'ct'
 ## unprojects them, adding the grid when the coordinates are GDA94 ones. Which
 ## datum was measured against the GDA2020 cadastre, along shared boundaries
@@ -145,9 +151,14 @@ get_json <- function(url) {
   jsonlite::fromJSON(tmp)
 }
 
-ogr_json <- function(dsn, layer = NULL) {
-  js <- system2("ogrinfo", shQuote(c("-ro", "-so", "-json", dsn, layer)), stdout = TRUE)
+ogr_json <- function(dsn, layer = NULL, where = NULL) {
+  js <- system2("ogrinfo", shQuote(c("-ro", "-so", "-json", if (!is.null(where)) c("-where", where), dsn, layer)), stdout = TRUE)
   jsonlite::fromJSON(paste(js, collapse = "\n"))$layers
+}
+## a file source's row filter: its 'where' (one state's rows of a national layer), and an extra one
+file_where <- function(s, extra = NULL) {
+  w <- c(if (!is.na(s$where)) sprintf("(%s)", s$where), if (!is.null(extra)) sprintf("(%s)", extra))
+  if (length(w)) paste(w, collapse = " AND ")
 }
 
 ## ---- ArcGIS REST -----------------------------------------------------------
@@ -333,21 +344,34 @@ harvest_file <- function(s, multi = TRUE, dsn = s$dsn, layer = s$layer) {
     f <- tryCatch(ogr_json(dsn, if (!is.na(layer)) layer)$fidColumnName[1], error = function(e) NULL)
     if (identical(f, s$sort)) f
   }
-  run <- function(ct, where, dest, final) sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
+  ## 'where' selects the source's rows (one state's, from a national layer); ct2_where splits them
+  run <- function(ct, split, dest, final) { where <- file_where(s, split)
+    sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
     if (!is.na(ct)) c("-ct", ct), if (!is.null(where)) c("-where", where),
     "-nlt", "CONVERT_TO_LINEAR", if (multi) c("-nlt", "PROMOTE_TO_MULTI"),
     if (!is.null(fid)) c("-preserve_fid", "-lco", paste0("FID=", fid)),
-    if (final) as.vector(rbind("-lco", lco)), dest, dsn, if (!is.na(layer)) layer))
+    if (final) as.vector(rbind("-lco", lco)), dest, dsn, if (!is.na(layer)) layer)) }
   if (is.na(s$ct2)) {
     st <- run(s$ct, NULL, to, TRUE)
   } else {
     ## features outside the grid of 'ct' (ct2_where selects them) moved by 'ct2', then joined
     dir.create(stage_dir(s), recursive = TRUE, showWarnings = FALSE)
-    a <- file.path(stage_dir(s), "ct1.parquet"); b <- file.path(stage_dir(s), "ct2.parquet")
+    a <- file.path(stage_dir(s), "ct1.parquet"); b <- file.path(stage_dir(s), "ct2.parquet"); unlink(c(a, b))
     st <- run(s$ct, sprintf("NOT (%s)", s$ct2_where), a, FALSE)
     if (st == 0L) st <- run(s$ct2, s$ct2_where, b, FALSE)
-    if (st == 0L) st <- sh("gdal", c("vector", "concat", "--quiet", "--mode", "single", "--output-layer", s$id,
+    if (st == 0L && is.null(fid)) st <- sh("gdal", c("vector", "concat", "--quiet", "--mode", "single", "--output-layer", s$id,
                                      "-i", a, b, "-o", to, "--of", "Parquet", "--overwrite", as.vector(rbind("--lco", lco))))
+    ## a key that is the FID: concat numbers features afresh, so the two join in a VRT union that
+    ## keeps the source FIDs (CAPAD's OBJECTID)
+    if (st == 0L && !is.null(fid)) {
+      vrt <- file.path(stage_dir(s), "union.vrt")
+      writeLines(sprintf(paste0('<OGRVRTDataSource><OGRVRTUnionLayer name="%s"><PreserveSrcFID>ON</PreserveSrcFID>',
+                                '<OGRVRTLayer name="ct1"><SrcDataSource>%s</SrcDataSource></OGRVRTLayer>',
+                                '<OGRVRTLayer name="ct2"><SrcDataSource>%s</SrcDataSource></OGRVRTLayer>',
+                                '</OGRVRTUnionLayer></OGRVRTDataSource>'), s$id, normalizePath(a), normalizePath(b)), vrt)
+      st <- sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-preserve_fid", "-lco", paste0("FID=", fid),
+                            as.vector(rbind("-lco", lco)), to, vrt))
+    }
   }
   if (local && !DRY) { if (st == 0L) file.rename(to, out) else unlink(to) }
   st
@@ -450,7 +474,8 @@ service_count <- function(s) {
   switch(s$route,
     arcgis = arcgis_count(s),
     wfs = wfs_count(s),
-    file = , kml = ogr_json(s$dsn, if (!is.na(s$layer)) s$layer)$featureCount[1],
+    file = ogr_json(s$dsn, if (!is.na(s$layer)) s$layer, file_where(s))$featureCount[1],
+    kml = ogr_json(s$dsn, if (!is.na(s$layer)) s$layer)$featureCount[1],
     gnaf = gnaf_count(s))
 }
 

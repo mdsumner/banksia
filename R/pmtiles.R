@@ -48,6 +48,8 @@ GROUP_COLOURS <- c(residential = "#f4a6a6", rural_residential = "#f7d6b5", villa
                    mixed_use = "#c51b7d", industrial = "#6a3d9a", rural = "#e8e3a3", conservation = "#1b7837",
                    recreation = "#7fbf7b", community = "#f1c232", infrastructure = "#969696", special_purpose = "#bf812d",
                    future_urban = "#fdb863", waterway = "#6baed6", not_zoned = "#d9d9d9")
+## protected areas: marine ones blue, the rest by who governs them (CAPAD GOVERNANCE)
+PROTECTED_COLOURS <- c(marine = "#2b8cbe", government = "#238b45", joint = "#66c2a4", community = "#d95f0e", private = "#8856a7")
 STATE_COLOURS <- c(VIC = "#1b9e77", NSW = "#d95f02", QLD = "#7570b3", TAS = "#e7298a", ACT = "#66a61e",
                    SA = "#e6ab02", WA = "#a6761d", NT = "#1f78b4", OT = "#666666")
 ATTRIBUTION <- "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
@@ -78,7 +80,12 @@ DATASETS <- list(
   lgas = list(view = "lgas_core.sql", name = "lgas_core", title = "Local government areas",
               fields = c("state", "lga_id", "lga_name", "lga_short_name"),
               attribution = "banksia: Administrative Boundaries (c) Geoscape Australia, licensed by the Commonwealth of Australia, CC BY 4.0",
-              layers = list(lgas = list(minzoom = 4, maxzoom = 11, where = NULL))))
+              layers = list(lgas = list(minzoom = 4, maxzoom = 11, where = NULL))),
+  ## protected areas from zoom 4 (the largest are bigger than some states), simplified below 13
+  protected = list(view = "protected_core.sql", name = "protected_core", title = "Protected areas",
+                   fields = c("state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"),
+                   attribution = "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0",
+                   layers = list(protected = list(minzoom = 4, maxzoom = 13, where = NULL))))
 
 ## the state files in the store (from the checksums: what is published); one job per state, over
 ## all of that state's files
@@ -189,6 +196,14 @@ style_for <- function(dataset, tiles) {
       list(id = paste0(s, "-", dataset, "-line"), type = "line", source = s, `source-layer` = dataset,
            paint = list(`line-color` = if (dataset == "lgas") "#3f007d" else "#525252",
                         `line-width` = list("interpolate", list("linear"), list("zoom"), 4, 0.4, 13, if (dataset == "lgas") 2 else 1.2))))
+    else if (dataset == "protected") {
+      kind <- list("case", list("==", list("get", "environment"), "marine"), PROTECTED_COLOURS[["marine"]],
+                   match_on("governance", PROTECTED_COLOURS[-1]))
+      list(list(id = paste0(s, "-protected-fill"), type = "fill", source = s, `source-layer` = "protected",
+                paint = list(`fill-color` = kind, `fill-opacity` = 0.45)),
+           list(id = paste0(s, "-protected-line"), type = "line", source = s, `source-layer` = "protected",
+                paint = list(`line-color` = kind, `line-width` = list("interpolate", list("linear"), list("zoom"), 4, 0.3, 13, 1.2))))
+    }
     else if (dataset == "addresses") list(
       list(id = paste0(s, "-addresses"), type = "circle", source = s, `source-layer` = "addresses",
            paint = list(`circle-color` = "#08519c", `circle-opacity` = 0.8, `circle-stroke-color` = "#ffffff",
@@ -203,8 +218,8 @@ style_for <- function(dataset, tiles) {
     })
   }), recursive = FALSE)
   legend <- switch(dataset, cadastre = , localities = , lgas = STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))],
-                   addresses = c(address = "#08519c"), zones = GROUP_COLOURS, CLASS_COLOURS)
-  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = , localities = , lgas = "by state", addresses = "(default geocode)", zones = "by group", "by class")),
+                   addresses = c(address = "#08519c"), zones = GROUP_COLOURS, protected = PROTECTED_COLOURS, CLASS_COLOURS)
+  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = , localities = , lgas = "by state", addresses = "(default geocode)", zones = "by group", protected = "by governance (marine in blue)", "by class")),
        metadata = list(legend = unname(Map(function(v, k) list(label = v, value = v, color = k), names(legend), unname(legend))),
                        attribution = ds$attribution %||% ATTRIBUTION),
        sources = src, layers = unname(layers))

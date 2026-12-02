@@ -1,0 +1,231 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "protected-com",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [70.717048, -58.449458],
+        [170.366671, -58.449458],
+        [170.366671, -8.473395],
+        [70.717048, -8.473395],
+        [70.717048, -58.449458]
+      ]
+    ]
+  },
+  "bbox": [70.717048, -58.449458, 170.366671, -8.473395],
+  "properties": {
+    "title": "Protected areas: Commonwealth waters",
+    "description": "Protected areas: Commonwealth waters: 1,263 protected area polygons, harvested 2026-12-02 from https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024 (matching, the service's own count; no repeated `OBJECTID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), moved from EPSG:4283 to GDA2020 by EPSG:8048 (the conformal-only 7-parameter transformation), named explicitly: offshore or beyond the ICSM grid. Licence: CC BY 4.0 Commonwealth of Australia (DCCEEW), CAPAD 2024, compiled from the state and territory agencies.",
+    "datetime": "2026-12-02T08:34:44Z",
+    "updated": "2026-12-02T08:34:44Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Protected areas"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Protected areas"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#protected%2Fstate%3DCOM%2Fcom.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/com.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas: Commonwealth waters (vector tiles)",
+      "pmtiles:layers": ["protected"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/protected/state=COM/com.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "com.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 6482616,
+      "file:checksum": "12209482f977326a8671a7580e4e1a6980ee289652f8969e50f31e797e5dd9b5a1fa",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [70.717048, -58.449458, 170.366671, -8.473395],
+      "table:row_count": 1263,
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "int64"
+        },
+        {
+          "name": "PA_ID",
+          "type": "string"
+        },
+        {
+          "name": "PA_PID",
+          "type": "string"
+        },
+        {
+          "name": "NAME",
+          "type": "string"
+        },
+        {
+          "name": "TYPE",
+          "type": "string"
+        },
+        {
+          "name": "TYPE_ABBR",
+          "type": "string"
+        },
+        {
+          "name": "IUCN",
+          "type": "string"
+        },
+        {
+          "name": "NRS_PA",
+          "type": "string"
+        },
+        {
+          "name": "NRS_MPA",
+          "type": "string"
+        },
+        {
+          "name": "GAZ_AREA",
+          "type": "double"
+        },
+        {
+          "name": "GIS_AREA",
+          "type": "double"
+        },
+        {
+          "name": "GAZ_DATE",
+          "type": "datetime"
+        },
+        {
+          "name": "LATEST_GAZ",
+          "type": "datetime"
+        },
+        {
+          "name": "STATE",
+          "type": "string"
+        },
+        {
+          "name": "AUTHORITY",
+          "type": "string"
+        },
+        {
+          "name": "DATASOURCE",
+          "type": "string"
+        },
+        {
+          "name": "GOVERNANCE",
+          "type": "string"
+        },
+        {
+          "name": "COMMENTS",
+          "type": "string"
+        },
+        {
+          "name": "ENVIRON",
+          "type": "string"
+        },
+        {
+          "name": "OVERLAP",
+          "type": "string"
+        },
+        {
+          "name": "MGT_PLAN",
+          "type": "string"
+        },
+        {
+          "name": "RES_NUMBER",
+          "type": "string"
+        },
+        {
+          "name": "ZONE_TYPE",
+          "type": "string"
+        },
+        {
+          "name": "EPBC",
+          "type": "string"
+        },
+        {
+          "name": "LONGITUDE",
+          "type": "double"
+        },
+        {
+          "name": "LATITUDE",
+          "type": "double"
+        },
+        {
+          "name": "PA_SYSTEM",
+          "type": "string"
+        },
+        {
+          "name": "SHAPE_Length",
+          "type": "double"
+        },
+        {
+          "name": "SHAPE_Area",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Protected areas: Commonwealth waters (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 9821,
+      "file:checksum": "1220f8f39fb6ae7aac2efc582028df03e429e2fa0bd57283f7b4e7c2868bac352f10"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/com.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas: Commonwealth waters (vector tiles, layers protected)",
+      "roles": ["visual"],
+      "file:size": 11357199,
+      "file:checksum": "1220cc77f740a14d1185dc0dd83b8c20019be102b42205d6fe176950c9f69b416247"
+    }
+  },
+  "collection": "protected"
+}

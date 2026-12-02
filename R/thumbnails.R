@@ -13,7 +13,8 @@
 ## boundary falls in nearly every pixel of a settled area, so each pixel shows
 ## how many parcels have their bbox centre there (geometry_bbox only: no geometry
 ## is read). Boundaries (the datasets in OUTLINE: localities, LGAs, a few
-## thousand polygons that tile the country) are drawn by their outlines, burned as lines. Lines (roads): the lines themselves, burned with controlledburn
+## thousand polygons that tile the country) are drawn by their outlines, burned as lines; areas (FILL:
+## protected areas) by the cells they cover. Lines (roads): the lines themselves, burned with controlledburn
 ## (cells touched), ink by segment count per pixel. Both scaled to each image's
 ## own 95th percentile. The data is read from DEST where a local copy of the
 ## same size is there, otherwise over HTTPS.
@@ -68,6 +69,8 @@ frame <- function(b) {
 }
 tr <- function() proj_trans_create("OGC:CRS84", ALBERS)
 OUTLINE <- c("localities", "lgas")
+## areas drawn filled (cells covered, ink by how many cover them): protected areas, a few large polygons
+FILL <- c("protected")
 
 ## counts per pixel (bbox centres: polygons and points), as a matrix with rows from the top
 count_centres <- function(it, fr) {
@@ -104,7 +107,8 @@ draw_job <- function(j) {
   fr <- frame(j$bbox)
   m <- Reduce(`+`, lapply(j$its, function(it) {
     if (grepl("Point", it$geometry)) count_centres(it, fr)
-    else if (grepl("Polygon", it$geometry)) { if (it$dataset %in% OUTLINE) burn_lines(it, fr, outline = TRUE) else count_centres(it, fr) }
+    else if (grepl("Polygon", it$geometry)) {
+      if (it$dataset %in% OUTLINE) burn_lines(it, fr, outline = TRUE) else if (it$dataset %in% FILL) burn_lines(it, fr) else count_centres(it, fr) }
     else burn_lines(it, fr) }))
   draw(m, fr, file.path(OUT, paste0(j$name, ".png")))
   j$name

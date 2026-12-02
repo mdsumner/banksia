@@ -33,6 +33,12 @@ Datasets so far:
   with G-NAF; `R/ab_download.R` copies the two themes out of the release),
   core views `localities_core.sql` and `lgas_core.sql`; a locality's id is
   G-NAF's `LOCALITY_PID`, and `lga_locality.csv` links LGAs to localities.
+- **protected**: Australia's protected areas on land and at sea (11,567 areas,
+  19,829 polygons) from CAPAD 2024, the Commonwealth's compilation of the state
+  and territory agencies' (national, every two years; `R/capad_download.R`
+  fetches the release's geodatabase), one file per CAPAD state including COM
+  (Commonwealth waters) and EXT (external territories), core view
+  `protected_core.sql`; store README `store/banksia/protected/README.md`.
 
 All are GeoParquet (GDA2020, EPSG:7844), one bbox-sorted file per state.
 The rest of this README is about the cadastre, the first; the harvester,
@@ -66,6 +72,7 @@ endpoint, field list and quirk found along the way.
     R/harvest.R          sources.csv -> out/<dataset>/state=XX/<id>.parquet (native fields kept)
     R/gnaf_download.R    the current G-NAF release into raw/gnaf/ (make gnaf), for the addresses
     R/ab_download.R      localities and LGAs from the current Administrative Boundaries into raw/ab/ (make ab)
+    R/capad_download.R   the current CAPAD geodatabase (protected areas) into raw/capad/ (make capad)
     R/verify_store.R     checks the published files from the public side
     R/checksums.R        manifest/checksums.csv: sha256 of every file in the store
     R/catalog.R          site/catalog.json: the store's files, footers and provenance
@@ -79,6 +86,7 @@ endpoint, field list and quirk found along the way.
     address_parcel.sql   DuckDB macro address_parcel(state) linking each address to its parcels (LEGAL_PARCEL_ID)
     zones_core.sql       DuckDB view zones_core over all states; zones_class.csv its zone group crosswalk
     localities_core.sql  DuckDB view localities_core; lgas_core.sql the same for the LGAs
+    protected_core.sql   DuckDB view protected_core over all of CAPAD's states (governance, environment spelled out)
     vrt/zones_tas.vrt    Tasmania's two planning zone layers (thelist-opendata) read as one
     manifest/harvest.csv one row per harvest: service count, rows, distinct keys, CRS handling
     docs/cadastre.md     cadastre survey of all eight jurisdictions (endpoints, counts, licences)
@@ -200,6 +208,14 @@ a non-GDA2020 `request_crs` unless `ct` gives the operation.
   and unprojected by `ct`, Sunshine Coast's through the grid as well: measured
   against the GDA2020 cadastre, its coordinates are GDA94 ones and Moreton
   Bay's GDA2020 ones.
+- Protected areas: CAPAD is published in GDA94 (its geodatabase says so, and
+  NSW, QLD and TAS reserve boundaries sit 1.4 m from the GDA2020 cadastre until
+  moved). The state files are moved by EPSG:8447, Lord Howe and Macquarie
+  Islands by EPSG:8048 (`ct2_where`); the COM (Commonwealth marine) and EXT
+  (external territories) files by EPSG:8048 throughout (`ct` alone): offshore,
+  coordinate-defined boundaries and islands beyond the grid, where ICSM's
+  choice is the conformal transformation. The file route applies `where`
+  (`STATE = 'NSW'`) to the one national layer.
 
 ## Core schema
 
@@ -266,6 +282,8 @@ the per-state files.
 - [x] Localities and LGAs: Administrative Boundaries November 2026 (2026-12-01),
       15,787 locality and 2,210 LGA polygons, the LGA-locality links
 - [ ] More of Administrative Boundaries: wards, electoral boundaries
+- [x] Protected areas: CAPAD 2024 (2026-12-02), 19,829 polygons in 11 files,
+      GDA94 moved by EPSG:8447 (EPSG:8048 offshore and beyond the grid)
 
 ## Data licences and attribution
 
@@ -282,6 +300,10 @@ and carries their licences; attribute them when you use or share it:
 - Localities and LGAs: incorporates or developed using Administrative
   Boundaries (c) Geoscape Australia licensed by the Commonwealth of Australia
   under CC BY 4.0
+- Protected areas: Collaborative Australian Protected Areas Database (CAPAD)
+  2024, (c) Commonwealth of Australia 2025 (Department of Climate Change,
+  Energy, the Environment and Water), from the state and territory agencies,
+  CC BY 4.0
 - Addresses: incorporates or developed using G-NAF (c) Geoscape Australia
   licensed by the Commonwealth of Australia under the Open G-NAF End User
   Licence Agreement (CC BY 4.0 with a restriction: not to compile addresses for

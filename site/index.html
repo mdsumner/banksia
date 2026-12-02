@@ -60,12 +60,15 @@
     with one restriction, that G-NAF is not used to compile addresses for sending mail unless each address is
     verified from another source. Localities and local government areas are Administrative Boundaries,
     &copy; <a href="https://geoscape.com.au/legal/data-copyright-and-disclaimer/">Geoscape Australia</a>, licensed by the
-    Commonwealth of Australia under CC BY 4.0. No custodian endorses this collection.</p>
+    Commonwealth of Australia under CC BY 4.0. Protected areas are CAPAD 2024, &copy; Commonwealth of Australia
+    (<a href="https://www.dcceew.gov.au/environment/land/nrs/science/capad">DCCEEW</a>), compiled from the state and
+    territory agencies, under CC BY 4.0. No custodian endorses this collection.</p>
   <p><strong>What was done.</strong> Each source is read from its public service or file by GDAL, paged
     by key, with the custodian's own field names and types, and checked against the service's own count.
     G-NAF is read from its quarterly release and flattened by its own address view.
     Everything is GDA2020 (EPSG:7844); where a source was GDA94 it was moved by EPSG:8447 (the ICSM
-    conformal + distortion grid), or beyond the grid (Lord Howe Island) by EPSG:8048, named explicitly.
+    conformal + distortion grid), or beyond the grid (Lord Howe and Macquarie Islands, Commonwealth marine parks,
+    the external territories) by EPSG:8048, named explicitly.
     Sources served in Web Mercator were checked against the GDA2020 cadastre to tell which datum they hold.
     Road classes and zone groups are banksia's crosswalks, not the custodians'. Details in each dataset's README.</p>
   <p class="meta" id="meta"></p>

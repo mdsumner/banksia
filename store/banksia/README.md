@@ -4,7 +4,8 @@ Openly licensed spatial data from Australia's state and territory custodians,
 harvested from their public services into cloud-native formats you can read
 in place with DuckDB, GDAL, R or Python, and national open data built on
 theirs: Geoscape's G-NAF (the national address file) and Administrative
-Boundaries (localities and local government areas). Where the states publish the same
+Boundaries (localities and local government areas), and the Commonwealth's
+CAPAD (protected areas). Where the states publish the same
 kind of data, it is joined into one national dataset. Datasets are added one
 at a time as candidates are identified; each has its own folder and README.
 
@@ -21,6 +22,7 @@ lists them and the attribution they ask for.
 | [`addresses/`](addresses/README.md) | Addresses (G-NAF) | Every state and territory: about 16.0 million addresses, linked to land parcels by the parcel identifier G-NAF records | Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing |
 | [`localities/`](localities/README.md) | Suburbs and localities | Every state and territory: 15,669 localities (Geoscape Administrative Boundaries), each with G-NAF's locality id | CC BY 4.0 (Geoscape Australia, licensed by the Commonwealth) |
 | [`lgas/`](lgas/README.md) | Local government areas | Every state and territory but the ACT (no LGAs): 564 LGAs and the unincorporated areas, with the LGA-locality links (Geoscape Administrative Boundaries) | CC BY 4.0 (Geoscape Australia, licensed by the Commonwealth) |
+| [`protected/`](protected/README.md) | Protected areas | Every state and territory, Commonwealth waters and the external territories: 11,567 protected areas on land and at sea, from national parks to private covenants and marine parks (CAPAD 2024, compiled by DCCEEW from the state and territory agencies) | CC BY 4.0 (Commonwealth of Australia, DCCEEW) |
 | [`zones/`](zones/README.md) | Planning zones | VIC, NSW, ACT, TAS, SA, and eight Queensland councils (QLD has no statewide zoning): about 515,000 zone polygons, each with a common zone group (WA and NT are not openly licensed) | CC BY 4.0; TAS, and the Logan and Sunshine Coast councils, CC BY 3.0 AU |
 
     <dataset>/README.md      what it is, where it came from, how to read it, licences

@@ -26,7 +26,10 @@ fetch("catalog.json").then((r) => r.json()).then((cat) => {
           ...(it.columns || []).map((c) => c[0])].join(" ").toLowerCase(),
   }));
   const total = state.items.reduce((a, i) => a + (i.bytes || 0), 0);
-  $("#stats").innerHTML = cat.datasets.map((d) => `<b>${fmtInt(d.rows)}</b> ${esc(d.noun)} (${esc(d.title.toLowerCase())}, ${d.states.length} states)`).join(" and ")
+  // CAPAD's COM (Commonwealth waters), EXT (external territories) and JBT are not states: counted apart
+  const scope = (d) => { const n = d.states.filter((s) => !["COM", "EXT", "JBT"].includes(s)).length, k = d.states.length - n;
+    return `${n} states` + (k ? `, Commonwealth waters and territories` : ""); };
+  $("#stats").innerHTML = cat.datasets.map((d) => `<b>${fmtInt(d.rows)}</b> ${esc(d.noun)} (${esc(d.title.toLowerCase())}, ${scope(d)})`).join(" and ")
     + `; <b>${state.items.length}</b> GeoParquet files, <b>${fmtBytes(total)}</b> in all.`;
   $("#meta").textContent = `Catalogue generated ${cat.generated.slice(0, 10)} from the store at ${cat.https}.`;
   $("#ds").innerHTML = [`<button type="button" data-v="" aria-pressed="true">All</button>`,
@@ -134,6 +137,8 @@ function urls(it) {
   return { https, s3: `${state.cat.s3}/${it.path}`, vsicurl: `/vsicurl/${https}` };
 }
 function crsHow(s) {
+  // the 7-parameter conformal transformation alone: offshore, or beyond the grid
+  if (s.ct && /::8048$/.test(s.ct)) return `moved from ${s.request_crs} by EPSG:8048 (conformal-only 7-parameter transformation), named explicitly: offshore or beyond the ICSM grid`;
   // a 'ct' without the grid only unprojects (Web Mercator holding GDA2020 coordinates)
   if (s.ct && !/hgridshift|8447/.test(s.ct)) return `held in ${s.request_crs} with GDA2020 coordinates (checked against the GDA2020 cadastre), so only unprojected`;
   if (s.ct && /webmerc/.test(s.ct)) return `held in ${s.request_crs} with GDA94 coordinates (checked against the GDA2020 cadastre), so unprojected and moved by the ICSM conformal + distortion grid (EPSG:8447's)`;

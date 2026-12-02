@@ -1,0 +1,500 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "protected",
+  "title": "Protected areas",
+  "description": "Australia's terrestrial and marine protected areas (national parks, reserves, Indigenous Protected Areas, private covenants, marine parks) from CAPAD, the Commonwealth's Collaborative Australian Protected Areas Database compiled from the state and territory agencies, one GeoParquet per state (and for Commonwealth waters and the external territories) with CAPAD's own fields, GDA2020. 19,829 protected area polygons in 11 files (ACT, COM, EXT, JBT, NSW, NT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Commonwealth of Australia (DCCEEW), CAPAD 2024, compiled from the state and territory agencies; attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "protected",
+    "protected area polygons",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "COM",
+    "EXT",
+    "JBT",
+    "NSW",
+    "NT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "description": "Custodian of the ACT data (CC BY 4.0 Commonwealth of Australia (DCCEEW), CAPAD 2024, compiled from the state and territory agencies)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          60.87931,
+          -72.949991,
+          170.366671,
+          -8.473395
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T08:34:36Z",
+          "2026-12-02T08:36:14Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T08:36:14Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Protected areas documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, ACT: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, COM: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, EXT: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, JBT: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, NSW: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, NT: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, QLD: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, SA: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, TAS: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, VIC: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.dcceew.gov.au/environment/land/nrs/science/capad/2024",
+      "type": "text/html",
+      "title": "Source, WA: Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=protected",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-act/protected-act.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-com/protected-com.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Commonwealth waters"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-ext/protected-ext.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: External Territories"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-jbt/protected-jbt.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Jervis Bay Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-nsw/protected-nsw.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-nt/protected-nt.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-qld/protected-qld.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-sa/protected-sa.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-tas/protected-tas.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-vic/protected-vic.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./protected-wa/protected-wa.json",
+      "type": "application/geo+json",
+      "title": "Protected areas: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas ACT (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/com.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas COM (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/ext.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas EXT (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/jbt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas JBT (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas NSW (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas NT (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas QLD (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas SA (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas TAS (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas VIC (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas WA (vector tiles)",
+      "pmtiles:layers": [
+        "protected"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/protected/protected_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (protected_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 3545,
+      "file:checksum": "12202d1b2725b53f19eaa8cffc9972e0bd7f2f917832ddcec13c6a0771b109f37c96"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Protected areas (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 46642,
+      "file:checksum": "12204a0976c08acc7c7b3d83cb9d704d436876c070cbba81edede119dd60132f8743"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas ACT (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 188933,
+      "file:checksum": "1220f9924dd0aa2aa061c2031e09dd6a5b8ad7e1c9a2e7fc1f26e36aadfbc9c05c8d"
+    },
+    "tiles-com": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/com.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas COM (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 11357199,
+      "file:checksum": "1220cc77f740a14d1185dc0dd83b8c20019be102b42205d6fe176950c9f69b416247"
+    },
+    "tiles-ext": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/ext.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas EXT (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 209038,
+      "file:checksum": "12202a8a23a4956192a65827940f1b3ca6a707b479732deee05cd7670141607284ea"
+    },
+    "tiles-jbt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/jbt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas JBT (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 22796,
+      "file:checksum": "122011e50ef6791eb2bc4c5aa4a7c91c5f0d3badc507245e2c2fe7d1ff7144243694"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas NSW (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 9642484,
+      "file:checksum": "122014f8eaa78fb1c15200aae4f869cd369e9f88878b01f188f6b7de087118de2426"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas NT (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3132104,
+      "file:checksum": "1220ea24460f363fa90eb5c50d6c1ef1056d01ea6dd6e10d8b0a6abae72a31e88b3f"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas QLD (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 16729094,
+      "file:checksum": "1220b0fcf954251eac1af17ea0f2e2177e670c8936276abb6b010431b96c1628f860"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas SA (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 8289681,
+      "file:checksum": "1220d5fa08382e16ac710358fa3216895540a4bb8d988208ad291c5e5680b826e590"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas TAS (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 7088039,
+      "file:checksum": "122069db1196eceff5fd43343f424acdab421c08b56bd0ef98be0bd20815630c7e37"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas VIC (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 8482195,
+      "file:checksum": "12209bb0c78a5517755b49f7956864141d6916e85815f2c43c7833d13a42a4376b7a"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/protected/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Protected areas WA (vector tiles, layers protected)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 17608198,
+      "file:checksum": "12206ba7643fea6d565d9721b9ca5656f118fa4538c1b4480a60a9aea891ac88b518"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Protected areas by governance (marine in blue)",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 21741,
+      "file:checksum": "1220cace1a1ba577fdf85786bd23f820fd409521d8eb62b0a0e8a995452e6a87233f"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 34986,
+      "file:checksum": "1220756a2ea80d9d9563033ecf817bcbf0962dc7fa092af8c9f5f93c525de7400296"
+    }
+  }
+}

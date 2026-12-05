@@ -1,0 +1,436 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "meshblocks",
+  "title": "Mesh Blocks",
+  "description": "The mesh blocks, the smallest areas (in towns 30 to 60 dwellings; each one main land use, its category), of the Australian Statistical Geography Standard (ASGS) Edition 4 (2026), the Australian Bureau of Statistics' areas for the 2026 Census and its other statistics, one GeoParquet per state with the ABS's own fields, GDA2020; each area also carries the codes and names of the larger areas it lies in. 374,916 mesh blocks in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4; attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "meshblocks",
+    "mesh blocks",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "NT",
+    "OT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "description": "Custodian of the ACT data (CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          96.816952,
+          -43.740497,
+          167.998039,
+          -9.142163
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-04T01:10:01Z",
+          "2026-12-04T01:10:18Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T01:10:18Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Mesh Blocks documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, ACT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, NSW: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, NT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, OT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, QLD: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, SA: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, TAS: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, VIC: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source, WA: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=meshblocks",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-act/meshblocks-act.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-nsw/meshblocks-nsw.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-nt/meshblocks-nt.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-ot/meshblocks-ot.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: Other Territories"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-qld/meshblocks-qld.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-sa/meshblocks-sa.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-tas/meshblocks-tas.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-vic/meshblocks-vic.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./meshblocks-wa/meshblocks-wa.json",
+      "type": "application/geo+json",
+      "title": "Mesh Blocks: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks ACT (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks NSW (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks NT (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks OT (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks QLD (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks SA (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks TAS (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks VIC (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks WA (vector tiles)",
+      "pmtiles:layers": [
+        "meshblocks"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/meshblocks/meshblocks_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (meshblocks_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 3616,
+      "file:checksum": "1220310fb33b6c353edd33159d22cfb8a5048050b86986ec6aaba93c3e927224690d"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Mesh Blocks (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 28154,
+      "file:checksum": "12200f2b8edd292f6779d7613064802a9deae8cfc50c091cafaccbfdba74c12275cc"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks ACT (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1876156,
+      "file:checksum": "122083e86e592a8466ffc4eafff7ca0125069083b0312e15c53b300e853a0b7f40aa"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks NSW (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 77067868,
+      "file:checksum": "12207c95652a772dbfb4e9a123aaf9ae8b3738f53129d77f7ea521006973ad26010d"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks NT (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 8535407,
+      "file:checksum": "122064f6e947c954506a14ea64ffd176d9a2c10f47604fae00359d55a9daf6c8ab37"
+    },
+    "tiles-ot": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks OT (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 153987,
+      "file:checksum": "1220f73d62d0cdd154bb980f07fbb0f6ec87503a9cb6e8c16178441eb09a9f67a653"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks QLD (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 56069052,
+      "file:checksum": "1220a3899c7795d747749fc783e4154ae2aee651c3fde88f00187063cb3895c0ff1c"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks SA (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 19907813,
+      "file:checksum": "1220194cc4aa521cbe607784de8b117c50f17b126bf22e4f8689fcff2b3b13edff89"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks TAS (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 14827358,
+      "file:checksum": "1220702c6377f1a33aa0ab99dda83a0f06b7b47355b44f5fd3f890d6e4fcc661fa0f"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks VIC (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 42215032,
+      "file:checksum": "12205e0fa1f326da837496cb3af91a3b17dd38b29753775a40b7c6b11716d5c96e00"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks WA (vector tiles, layers meshblocks)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 37216804,
+      "file:checksum": "1220162006ffe0ef85f53b239e1670c9b8cda2dbe56e472ac67dc33e8a9120d7b891"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Mesh Blocks by category",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 14288,
+      "file:checksum": "122002f4d0e9ef26349a488b7827171ad0589bb783d18d29a7b9d23db79c82af834c"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 33644,
+      "file:checksum": "1220022eec8b5c7b5acdfe340529f492bf9da3c62d6056fd499dd8435e755174adea"
+    }
+  }
+}

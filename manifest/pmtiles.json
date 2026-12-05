@@ -358,6 +358,150 @@
     "tiles_md5": "5379f5738fa89faaefca3eb2722fe383",
     "built": "2026-11-30T17:27:44Z"
   },
+  "gccsa/ACT": {
+    "path": "pmtiles/gccsa/act.pmtiles",
+    "dataset": "gccsa",
+    "state": "ACT",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 6911,
+    "sha256": "c7f837a9f5bccce3b8b58f2f6ddd2079491ad1d66056d28ddbf6ae449c02f158",
+    "source": "gccsa/state=ACT/act.parquet",
+    "source_sha256": "48069a66904c19e07cf9c11f1321ae489268e579bd5d02c3b8284a1167a586b3",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:44Z"
+  },
+  "gccsa/NSW": {
+    "path": "pmtiles/gccsa/nsw.pmtiles",
+    "dataset": "gccsa",
+    "state": "NSW",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 154244,
+    "sha256": "a7d5bd311140a278e2dbbc5671b7f90bcc2abe1ed6287212cc6a9f0c5cf7f111",
+    "source": "gccsa/state=NSW/nsw.parquet",
+    "source_sha256": "bdf1646e3f97bc0cb20a35b7d574005b5025d4f1137fd075d9f4f047bc7aedcc",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:51Z"
+  },
+  "gccsa/NT": {
+    "path": "pmtiles/gccsa/nt.pmtiles",
+    "dataset": "gccsa",
+    "state": "NT",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 154350,
+    "sha256": "c708677930b83f985775a7ee9fe2c81230f4c5f03b769179e89e3f77fb9be422",
+    "source": "gccsa/state=NT/nt.parquet",
+    "source_sha256": "5c418242710f15cd26ded07d180bfe8f2cf81f4dc1a9d5201be28f84d976e5a6",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:46Z"
+  },
+  "gccsa/OT": {
+    "path": "pmtiles/gccsa/ot.pmtiles",
+    "dataset": "gccsa",
+    "state": "OT",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 11265,
+    "sha256": "d93898c838dfe5b6075f89e70d4cf5b7bae0ec7b7ce76628cb80c2008fb2c66b",
+    "source": "gccsa/state=OT/ot.parquet",
+    "source_sha256": "26e7880d86f4e86765611d8d4b7a062cdf1d9f8a9d1ddeb7ddb7d3a0b502c13a",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:46Z"
+  },
+  "gccsa/QLD": {
+    "path": "pmtiles/gccsa/qld.pmtiles",
+    "dataset": "gccsa",
+    "state": "QLD",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 252264,
+    "sha256": "dcb94e95a04c31029db77244881f80b3a0b14d541f4d9bae81012fa207b5e62c",
+    "source": "gccsa/state=QLD/qld.parquet",
+    "source_sha256": "6f12fe44ee26d807aca41f43f453d0d5ac22b3e262f812f24a128a5d00c874d8",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:50Z"
+  },
+  "gccsa/SA": {
+    "path": "pmtiles/gccsa/sa.pmtiles",
+    "dataset": "gccsa",
+    "state": "SA",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 113787,
+    "sha256": "5d1b15136fb507c58fcb9993517903931fd2bc5beba66a1138a3eaf8164f75a1",
+    "source": "gccsa/state=SA/sa.parquet",
+    "source_sha256": "ca6d89f05f27d6ba05aa6bed3888fb730c4527ed081a49a3ce46c1e394eeb868",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:47Z"
+  },
+  "gccsa/TAS": {
+    "path": "pmtiles/gccsa/tas.pmtiles",
+    "dataset": "gccsa",
+    "state": "TAS",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 198770,
+    "sha256": "0062ecaec8ef89f64f6a15b4e40b6e630388ab8efa63086c19aa3ef8b86a455c",
+    "source": "gccsa/state=TAS/tas.parquet",
+    "source_sha256": "a0c799b93259b22d343f305b4738959651fd65c5bf6a93f98ecaed3ab0f7d87a",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:52Z"
+  },
+  "gccsa/VIC": {
+    "path": "pmtiles/gccsa/vic.pmtiles",
+    "dataset": "gccsa",
+    "state": "VIC",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 102372,
+    "sha256": "6e1c84c580f195f3c013ec712838dac88a28ab4fd5397a6af6547e23045200e3",
+    "source": "gccsa/state=VIC/vic.parquet",
+    "source_sha256": "e2416369d3d6533f47f38fb15b2813ce91dfea91afbb11ea2f8ebfb73a2d500c",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:50Z"
+  },
+  "gccsa/WA": {
+    "path": "pmtiles/gccsa/wa.pmtiles",
+    "dataset": "gccsa",
+    "state": "WA",
+    "layers": ["gccsa"],
+    "zooms": {
+      "gccsa": [2, 9]
+    },
+    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "bytes": 410289,
+    "sha256": "803731cec79b605e97ef661eec459661e15e821d545030699966179e680ce654",
+    "source": "gccsa/state=WA/wa.parquet",
+    "source_sha256": "2a41fdbae90c758acced32439001220ab739204891aafc909f5b2a609599e99c",
+    "tiles_md5": "71a390c3b42aaaf74456f46426e6e341",
+    "built": "2026-12-04T01:34:52Z"
+  },
   "lgas/NSW": {
     "path": "pmtiles/lgas/nsw.pmtiles",
     "dataset": "lgas",
@@ -800,15 +944,174 @@
     "tiles_md5": "08f4aee63c210c01cff387bf54b37d32",
     "built": "2026-12-01T12:07:55Z"
   },
+  "meshblocks/ACT": {
+    "path": "pmtiles/meshblocks/act.pmtiles",
+    "dataset": "meshblocks",
+    "state": "ACT",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 1876156,
+    "sha256": "83e86e592a8466ffc4eafff7ca0125069083b0312e15c53b300e853a0b7f40aa",
+    "source": "meshblocks/state=ACT/act.parquet",
+    "source_sha256": "9b4cb236ff03a655dc2eed8690f97d298c12805298ae109328346b70e7d32512",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:34:55Z"
+  },
+  "meshblocks/NSW": {
+    "path": "pmtiles/meshblocks/nsw.pmtiles",
+    "dataset": "meshblocks",
+    "state": "NSW",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 77067868,
+    "sha256": "7c95652a772dbfb4e9a123aaf9ae8b3738f53129d77f7ea521006973ad26010d",
+    "source": "meshblocks/state=NSW/nsw.parquet",
+    "source_sha256": "2fe2f59531659f10f8e1558adeee4375245718c56b53bae651bde2a448dd7cd0",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:37:45Z"
+  },
+  "meshblocks/NT": {
+    "path": "pmtiles/meshblocks/nt.pmtiles",
+    "dataset": "meshblocks",
+    "state": "NT",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 8535407,
+    "sha256": "64f6e947c954506a14ea64ffd176d9a2c10f47604fae00359d55a9daf6c8ab37",
+    "source": "meshblocks/state=NT/nt.parquet",
+    "source_sha256": "adc17336486cd22dd9c790bd7fa4069b0cefbd718e41dc7aa91d051c6ae4eb0d",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:36:19Z"
+  },
+  "meshblocks/OT": {
+    "path": "pmtiles/meshblocks/ot.pmtiles",
+    "dataset": "meshblocks",
+    "state": "OT",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 153987,
+    "sha256": "f73d62d0cdd154bb980f07fbb0f6ec87503a9cb6e8c16178441eb09a9f67a653",
+    "source": "meshblocks/state=OT/ot.parquet",
+    "source_sha256": "c71ed8223f721d367763963b268ff2f22697a56c262e7d6a6f7229bda5a3f2e9",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:34:44Z"
+  },
+  "meshblocks/QLD": {
+    "path": "pmtiles/meshblocks/qld.pmtiles",
+    "dataset": "meshblocks",
+    "state": "QLD",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 56069052,
+    "sha256": "a3899c7795d747749fc783e4154ae2aee651c3fde88f00187063cb3895c0ff1c",
+    "source": "meshblocks/state=QLD/qld.parquet",
+    "source_sha256": "493e3e90775cdd8def21de78f218b5b3c7687139d6048bb8d3f7a9516c147119",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:37:51Z"
+  },
+  "meshblocks/SA": {
+    "path": "pmtiles/meshblocks/sa.pmtiles",
+    "dataset": "meshblocks",
+    "state": "SA",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 19907813,
+    "sha256": "194cc4aa521cbe607784de8b117c50f17b126bf22e4f8689fcff2b3b13edff89",
+    "source": "meshblocks/state=SA/sa.parquet",
+    "source_sha256": "f44ce53ed42f84b2350ec2bf1c9ecc98a1a47acae61b08bee6785f353964be5c",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:36:36Z"
+  },
+  "meshblocks/TAS": {
+    "path": "pmtiles/meshblocks/tas.pmtiles",
+    "dataset": "meshblocks",
+    "state": "TAS",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 14827358,
+    "sha256": "702c6377f1a33aa0ab99dda83a0f06b7b47355b44f5fd3f890d6e4fcc661fa0f",
+    "source": "meshblocks/state=TAS/tas.parquet",
+    "source_sha256": "972d46f9ab50fd93f0e1f4961b45abdfb05def1c8e3393ee2c096d7ff07098a6",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:35:22Z"
+  },
+  "meshblocks/VIC": {
+    "path": "pmtiles/meshblocks/vic.pmtiles",
+    "dataset": "meshblocks",
+    "state": "VIC",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 42215032,
+    "sha256": "5e0fa1f326da837496cb3af91a3b17dd38b29753775a40b7c6b11716d5c96e00",
+    "source": "meshblocks/state=VIC/vic.parquet",
+    "source_sha256": "bc9fd68aea8f28fa508e4969a04f6f06342ffa97b8b61f0782c7580373a577fe",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:36:53Z"
+  },
+  "meshblocks/WA": {
+    "path": "pmtiles/meshblocks/wa.pmtiles",
+    "dataset": "meshblocks",
+    "state": "WA",
+    "layers": ["meshblocks"],
+    "zooms": {
+      "meshblocks": [10, 14]
+    },
+    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "bytes": 37216804,
+    "sha256": "162006ffe0ef85f53b239e1670c9b8cda2dbe56e472ac67dc33e8a9120d7b891",
+    "source": "meshblocks/state=WA/wa.parquet",
+    "source_sha256": "cefe94c8a6c99fead16d88dba2f8a5cf8842b9e577a85c0e4c8e834ddbd0b9c9",
+    "tiles_md5": "9878bfb101be5b95b83838687e8d6ae3",
+    "built": "2026-12-04T01:37:59Z"
+  },
   "protected/ACT": {
     "path": "pmtiles/protected/act.pmtiles",
     "dataset": "protected",
     "state": "ACT",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 188933,
     "sha256": "f9924dd0aa2aa061c2031e09dd6a5b8ad7e1c9a2e7fc1f26e36aadfbc9c05c8d",
     "source": "protected/state=ACT/act.parquet",
@@ -820,11 +1123,26 @@
     "path": "pmtiles/protected/com.pmtiles",
     "dataset": "protected",
     "state": "COM",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 11357199,
     "sha256": "cc77f740a14d1185dc0dd83b8c20019be102b42205d6fe176950c9f69b416247",
     "source": "protected/state=COM/com.parquet",
@@ -836,11 +1154,26 @@
     "path": "pmtiles/protected/ext.pmtiles",
     "dataset": "protected",
     "state": "EXT",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 209038,
     "sha256": "2a8a23a4956192a65827940f1b3ca6a707b479732deee05cd7670141607284ea",
     "source": "protected/state=EXT/ext.parquet",
@@ -852,11 +1185,26 @@
     "path": "pmtiles/protected/jbt.pmtiles",
     "dataset": "protected",
     "state": "JBT",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 22796,
     "sha256": "11e50ef6791eb2bc4c5aa4a7c91c5f0d3badc507245e2c2fe7d1ff7144243694",
     "source": "protected/state=JBT/jbt.parquet",
@@ -868,11 +1216,26 @@
     "path": "pmtiles/protected/nsw.pmtiles",
     "dataset": "protected",
     "state": "NSW",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 9642484,
     "sha256": "14f8eaa78fb1c15200aae4f869cd369e9f88878b01f188f6b7de087118de2426",
     "source": "protected/state=NSW/nsw.parquet",
@@ -884,11 +1247,26 @@
     "path": "pmtiles/protected/nt.pmtiles",
     "dataset": "protected",
     "state": "NT",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 3132104,
     "sha256": "ea24460f363fa90eb5c50d6c1ef1056d01ea6dd6e10d8b0a6abae72a31e88b3f",
     "source": "protected/state=NT/nt.parquet",
@@ -900,11 +1278,26 @@
     "path": "pmtiles/protected/qld.pmtiles",
     "dataset": "protected",
     "state": "QLD",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 16729094,
     "sha256": "b0fcf954251eac1af17ea0f2e2177e670c8936276abb6b010431b96c1628f860",
     "source": "protected/state=QLD/qld.parquet",
@@ -916,11 +1309,26 @@
     "path": "pmtiles/protected/sa.pmtiles",
     "dataset": "protected",
     "state": "SA",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 8289681,
     "sha256": "d5fa08382e16ac710358fa3216895540a4bb8d988208ad291c5e5680b826e590",
     "source": "protected/state=SA/sa.parquet",
@@ -932,11 +1340,26 @@
     "path": "pmtiles/protected/tas.pmtiles",
     "dataset": "protected",
     "state": "TAS",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 7088039,
     "sha256": "69db1196eceff5fd43343f424acdab421c08b56bd0ef98be0bd20815630c7e37",
     "source": "protected/state=TAS/tas.parquet",
@@ -948,11 +1371,26 @@
     "path": "pmtiles/protected/vic.pmtiles",
     "dataset": "protected",
     "state": "VIC",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 8482195,
     "sha256": "9bb0c78a5517755b49f7956864141d6916e85815f2c43c7833d13a42a4376b7a",
     "source": "protected/state=VIC/vic.parquet",
@@ -964,11 +1402,26 @@
     "path": "pmtiles/protected/wa.pmtiles",
     "dataset": "protected",
     "state": "WA",
-    "layers": ["protected"],
+    "layers": [
+      "protected"
+    ],
     "zooms": {
-      "protected": [4, 13]
+      "protected": [
+        4,
+        13
+      ]
     },
-    "fields": ["state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"],
+    "fields": [
+      "state",
+      "object_id",
+      "pa_id",
+      "name",
+      "type",
+      "iucn",
+      "governance",
+      "environment",
+      "overlap"
+    ],
     "bytes": 17608198,
     "sha256": "6ba7643fea6d565d9721b9ca5656f118fa4538c1b4480a60a9aea891ac88b518",
     "source": "protected/state=WA/wa.parquet",
@@ -1231,6 +1684,582 @@
     "source_sha256": "6713a738c326ec69f62b02baf44eb3dc4a608ff599b7db7f5dced7c9822ee605",
     "tiles_md5": "d8d39c35effca26303894d11c561ba83",
     "built": "2026-11-30T16:56:26Z"
+  },
+  "sa1/ACT": {
+    "path": "pmtiles/sa1/act.pmtiles",
+    "dataset": "sa1",
+    "state": "ACT",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 541917,
+    "sha256": "d2e2b4426a778883cff52f3b7e9c6f3fdd3f4ac2058b4074369e17a3523be637",
+    "source": "sa1/state=ACT/act.parquet",
+    "source_sha256": "d24b0e1149d32da10c35a1cfae8a7b1b2010fd138bf41892c576dcb238b299ce",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:34:52Z"
+  },
+  "sa1/NSW": {
+    "path": "pmtiles/sa1/nsw.pmtiles",
+    "dataset": "sa1",
+    "state": "NSW",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 19824532,
+    "sha256": "ca195dac17448b16ef04696e1e6165780f69bbda2fd51e703bbc61caf1045082",
+    "source": "sa1/state=NSW/nsw.parquet",
+    "source_sha256": "e3b58151cb0b151c27d0353b515e8a09413e6916af37817cdda13d8d8eca30ad",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:35:57Z"
+  },
+  "sa1/NT": {
+    "path": "pmtiles/sa1/nt.pmtiles",
+    "dataset": "sa1",
+    "state": "NT",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 2730124,
+    "sha256": "a6c9ab92efc1a05a94cd6ebd33609a2f957cacc7cd1b857958ff98114f61e7b4",
+    "source": "sa1/state=NT/nt.parquet",
+    "source_sha256": "3b8d007d2d8b45fa9240e6de910691c7511b3cf6352f905abf5f320b0b1eef68",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:35:13Z"
+  },
+  "sa1/OT": {
+    "path": "pmtiles/sa1/ot.pmtiles",
+    "dataset": "sa1",
+    "state": "OT",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 80730,
+    "sha256": "0323a097591219e912ce0a3ebf23edff2eb0d81017cde6648c5e46bc5922c77c",
+    "source": "sa1/state=OT/ot.parquet",
+    "source_sha256": "bf3f82a60f5bb8e9f040838514f7f09e6450034cebc9d1dbb20d83ec321fa47e",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:34:52Z"
+  },
+  "sa1/QLD": {
+    "path": "pmtiles/sa1/qld.pmtiles",
+    "dataset": "sa1",
+    "state": "QLD",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 14676978,
+    "sha256": "42233aca0ddd2ecbb313ccf43d1a22d1b1fbefea16012e6fc896b8b1c21b00da",
+    "source": "sa1/state=QLD/qld.parquet",
+    "source_sha256": "e02bee00c90fc7d8734855d52a7163a50069a52dd9e10f1b8863db98ede5f0b0",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:36:01Z"
+  },
+  "sa1/SA": {
+    "path": "pmtiles/sa1/sa.pmtiles",
+    "dataset": "sa1",
+    "state": "SA",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 4481920,
+    "sha256": "aa5b5cce86b451280c768ca0d761ad58a1714bed362de7567aa1b929171c84f2",
+    "source": "sa1/state=SA/sa.parquet",
+    "source_sha256": "aa310fb8f8ba64bc8c3e8ed461f56fac5b1424125f10ece0a2d3c5fad062edf7",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:35:18Z"
+  },
+  "sa1/TAS": {
+    "path": "pmtiles/sa1/tas.pmtiles",
+    "dataset": "sa1",
+    "state": "TAS",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 4144885,
+    "sha256": "c1cee5d5be919442c8946bec2e068f264067d86edfbd932cfc841b68afff2934",
+    "source": "sa1/state=TAS/tas.parquet",
+    "source_sha256": "d3993ed3a650ad56d2a0ce1fb6ddc00d6c8de927d726d9bf092f5f7eae79e8c4",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:35:01Z"
+  },
+  "sa1/VIC": {
+    "path": "pmtiles/sa1/vic.pmtiles",
+    "dataset": "sa1",
+    "state": "VIC",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 10690766,
+    "sha256": "28ea1a791d8f16cf934769570b91fb160d13253578ecb0c0bce158057bde2540",
+    "source": "sa1/state=VIC/vic.parquet",
+    "source_sha256": "9b2e7e25715558ecebc239d71395b4881ea8713f3170e5747f032d82eae83dae",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:35:30Z"
+  },
+  "sa1/WA": {
+    "path": "pmtiles/sa1/wa.pmtiles",
+    "dataset": "sa1",
+    "state": "WA",
+    "layers": ["sa1"],
+    "zooms": {
+      "sa1": [8, 13]
+    },
+    "fields": ["state", "sa1_code", "sa2_name"],
+    "bytes": 8870527,
+    "sha256": "1add60f2b1eaad7d49019f518e4673aef6367a8fc89ef9bfaddaba607d55e8d7",
+    "source": "sa1/state=WA/wa.parquet",
+    "source_sha256": "c1dcf1f200c9905f7c2f906d931a935a1bb2a9233bfe0bc49f8d544b89a17dd2",
+    "tiles_md5": "a6db534b282cf2e254cc6239e14815b3",
+    "built": "2026-12-04T01:36:11Z"
+  },
+  "sa2/ACT": {
+    "path": "pmtiles/sa2/act.pmtiles",
+    "dataset": "sa2",
+    "state": "ACT",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 149781,
+    "sha256": "f25cc8949715f39fe64c4dfc4e08a5842f4e8488e6df57f3ea59f2f11229a33e",
+    "source": "sa2/state=ACT/act.parquet",
+    "source_sha256": "1a727aa8835a4bc86b11117927d5c6aa81ed1299d136d8ef7bad8c0b9d77b462",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:14Z"
+  },
+  "sa2/NSW": {
+    "path": "pmtiles/sa2/nsw.pmtiles",
+    "dataset": "sa2",
+    "state": "NSW",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 4589735,
+    "sha256": "f003d6accdfaab041f6e7cfa62b9b72b67c9bff2af2ac9284fc6121262397ea2",
+    "source": "sa2/state=NSW/nsw.parquet",
+    "source_sha256": "ea09c45b08786223a51336c63765a027c7fdbf08c78e293cede683ae2b4d0a96",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:23Z"
+  },
+  "sa2/NT": {
+    "path": "pmtiles/sa2/nt.pmtiles",
+    "dataset": "sa2",
+    "state": "NT",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 1041267,
+    "sha256": "1f943c4da30fce595e6aa0e8daeebb532f24dc71d188e361c5f9ce0ae9150d37",
+    "source": "sa2/state=NT/nt.parquet",
+    "source_sha256": "0a32c16d14f0c1e18d910ecac8054261a51e21d68e93e920a00abf9204a06b6e",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:25Z"
+  },
+  "sa2/OT": {
+    "path": "pmtiles/sa2/ot.pmtiles",
+    "dataset": "sa2",
+    "state": "OT",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 43375,
+    "sha256": "3278f6ef492951c5d42c66c51a52a0bbf020bc8d8a59d869d607a46fad5059c3",
+    "source": "sa2/state=OT/ot.parquet",
+    "source_sha256": "fd248b6135000c1b3d82e5b90b9e027f03320aea1be299d2be266d2a7030031d",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:23Z"
+  },
+  "sa2/QLD": {
+    "path": "pmtiles/sa2/qld.pmtiles",
+    "dataset": "sa2",
+    "state": "QLD",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 3990754,
+    "sha256": "ae0fac346c3cf3048c0809400ad9aabe5bf86ad8f9c79ba2a51d6bf06191b92e",
+    "source": "sa2/state=QLD/qld.parquet",
+    "source_sha256": "9587a590a3b79d73755a8aa4d816588f4a977fa0ea53f48e10061e6c4a07fa9a",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:40Z"
+  },
+  "sa2/SA": {
+    "path": "pmtiles/sa2/sa.pmtiles",
+    "dataset": "sa2",
+    "state": "SA",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 1303767,
+    "sha256": "eeafdbca07369279484cb4b59d80daa58c8cbbc3f22d9b7c7f800c577b6007e5",
+    "source": "sa2/state=SA/sa.parquet",
+    "source_sha256": "e344bca52405fb8200737c5c51e92b961f7df76a41458c547714dfd7bbb4f41c",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:30Z"
+  },
+  "sa2/TAS": {
+    "path": "pmtiles/sa2/tas.pmtiles",
+    "dataset": "sa2",
+    "state": "TAS",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 1612043,
+    "sha256": "9df49d1f7419228d0683dd53ba228fb6cd7c092904b85333a08675b83a8e6ea0",
+    "source": "sa2/state=TAS/tas.parquet",
+    "source_sha256": "a48c9349b29783a53dcdcc2d714a81101b4141447ccc14123ac7000bc322aee3",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:29Z"
+  },
+  "sa2/VIC": {
+    "path": "pmtiles/sa2/vic.pmtiles",
+    "dataset": "sa2",
+    "state": "VIC",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 2425290,
+    "sha256": "c4de0ad98ed859cf6f7cf5acd2ff0d0e05f9f90c5ac914e76fce0a42f4980d40",
+    "source": "sa2/state=VIC/vic.parquet",
+    "source_sha256": "6701855469b333a88d41dcf9ade6cba63b95e4df2e66384e486499f695862965",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:36Z"
+  },
+  "sa2/WA": {
+    "path": "pmtiles/sa2/wa.pmtiles",
+    "dataset": "sa2",
+    "state": "WA",
+    "layers": ["sa2"],
+    "zooms": {
+      "sa2": [5, 12]
+    },
+    "fields": ["state", "sa2_code", "sa2_name"],
+    "bytes": 2821784,
+    "sha256": "a56fb8b1269342e35afded997c2dc1f38039091dca9a176fee77a98c12b6e290",
+    "source": "sa2/state=WA/wa.parquet",
+    "source_sha256": "65bb0a9f8ff31b70f37a7a848a6491a4e36ea4abb04ca83af1f8adb51df66f37",
+    "tiles_md5": "a91b303570aa695e093028b1b9c5de9b",
+    "built": "2026-12-04T01:35:52Z"
+  },
+  "sa3/ACT": {
+    "path": "pmtiles/sa3/act.pmtiles",
+    "dataset": "sa3",
+    "state": "ACT",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 34048,
+    "sha256": "5a0b8d4d383ac861d2adbdc168cacfdd11400745bcb16a68f60d8fa201462dd0",
+    "source": "sa3/state=ACT/act.parquet",
+    "source_sha256": "7be8dfbda5e4c720a6d81149300d97032d0dfb70cbde473b027e380d0a031d3c",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:31Z"
+  },
+  "sa3/NSW": {
+    "path": "pmtiles/sa3/nsw.pmtiles",
+    "dataset": "sa3",
+    "state": "NSW",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 1541765,
+    "sha256": "d972bb44d87373dc20d42e924b822093efc699a6f2180e330a53b9c24f83b06c",
+    "source": "sa3/state=NSW/nsw.parquet",
+    "source_sha256": "392bb75426768b37e46675e37c45dfcb9d34c6dbd1a7798cf84782a889ac1819",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:39Z"
+  },
+  "sa3/NT": {
+    "path": "pmtiles/sa3/nt.pmtiles",
+    "dataset": "sa3",
+    "state": "NT",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 488057,
+    "sha256": "fd00f5beff5f4622db5010844e31e78d2469fe4ad9750b10463031aa4770b68f",
+    "source": "sa3/state=NT/nt.parquet",
+    "source_sha256": "2b8d8a84c363c4f0d12f8f79b2f59a03171a21690f4009c89cff0ad13bbb01b1",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:41Z"
+  },
+  "sa3/OT": {
+    "path": "pmtiles/sa3/ot.pmtiles",
+    "dataset": "sa3",
+    "state": "OT",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 27059,
+    "sha256": "024de82dd0d0bd265fbd8426960f75ef2b2ce17133c9821ee5d8e247272ec974",
+    "source": "sa3/state=OT/ot.parquet",
+    "source_sha256": "0a6b71de5c1bd606b55fb29892ba10c4637f7d770bffa00f7329241021d1ad5a",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:40Z"
+  },
+  "sa3/QLD": {
+    "path": "pmtiles/sa3/qld.pmtiles",
+    "dataset": "sa3",
+    "state": "QLD",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 1465345,
+    "sha256": "3b3fd2dea82de058bd1c9cfcc145b672117c1041fa0e3aa3f1371d6d6e29a9eb",
+    "source": "sa3/state=QLD/qld.parquet",
+    "source_sha256": "6f3ca3b25655acc25741a4625caee73e6bfc357eca3881b252aaeee78b4eec53",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:46Z"
+  },
+  "sa3/SA": {
+    "path": "pmtiles/sa3/sa.pmtiles",
+    "dataset": "sa3",
+    "state": "SA",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 506024,
+    "sha256": "b2fdd608e9a0891204c444caed74f8bfc670bd0b28dd7da325902b8e39dc3f4c",
+    "source": "sa3/state=SA/sa.parquet",
+    "source_sha256": "8151389a554bcb6dfd68ab5b3ce10204dbfc1b27446ec811e4436a3338504c62",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:45Z"
+  },
+  "sa3/TAS": {
+    "path": "pmtiles/sa3/tas.pmtiles",
+    "dataset": "sa3",
+    "state": "TAS",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 748651,
+    "sha256": "96158d8ec7909ddf50d96d4a5bf9a0c61468e686892d866787218ff31e42e2b8",
+    "source": "sa3/state=TAS/tas.parquet",
+    "source_sha256": "b8b807da61d3a9407617e4de6b7de31015e3cd6c7a59ef5a462ef470f4427b6f",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:46Z"
+  },
+  "sa3/VIC": {
+    "path": "pmtiles/sa3/vic.pmtiles",
+    "dataset": "sa3",
+    "state": "VIC",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 815764,
+    "sha256": "693a4364eb9ee9b72b963a567ea9020872e89d9f5a949ee233a41c7e63cc6ceb",
+    "source": "sa3/state=VIC/vic.parquet",
+    "source_sha256": "63cea2f86c8fe298979dc2a9b643df0d490f26da0358890a8f330c74a047f833",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:47Z"
+  },
+  "sa3/WA": {
+    "path": "pmtiles/sa3/wa.pmtiles",
+    "dataset": "sa3",
+    "state": "WA",
+    "layers": ["sa3"],
+    "zooms": {
+      "sa3": [4, 11]
+    },
+    "fields": ["state", "sa3_code", "sa3_name"],
+    "bytes": 1279925,
+    "sha256": "5839089a480a9d0ff354b84cf71c3c7645fe94d9198a01875e7a36fb9a8ffded",
+    "source": "sa3/state=WA/wa.parquet",
+    "source_sha256": "fd63b1c76633f6a6ad67b222cc44304e70591cae5586feedc5b236fbb571ea43",
+    "tiles_md5": "d888fd88940fcd7ce9231b0c7d4c7c58",
+    "built": "2026-12-04T01:35:55Z"
+  },
+  "sa4/ACT": {
+    "path": "pmtiles/sa4/act.pmtiles",
+    "dataset": "sa4",
+    "state": "ACT",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 10130,
+    "sha256": "c5ca05a5b0f5be03126eac5df5a7ddbe570182976b3d765f5ead73a18c94d989",
+    "source": "sa4/state=ACT/act.parquet",
+    "source_sha256": "fe12c73889d68848a2a209e95cfd7597ff07bc583ac4b9e969afe49e918ae0fb",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:47Z"
+  },
+  "sa4/NSW": {
+    "path": "pmtiles/sa4/nsw.pmtiles",
+    "dataset": "sa4",
+    "state": "NSW",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 616700,
+    "sha256": "2929c04aeeef10ab19201d570a4b3c6fafb2e95da6b9253656d1bb03f62b546a",
+    "source": "sa4/state=NSW/nsw.parquet",
+    "source_sha256": "f3867510f086dba953a16db803509b011c4aff806cd6dee0680e386fa4159b0c",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:51Z"
+  },
+  "sa4/NT": {
+    "path": "pmtiles/sa4/nt.pmtiles",
+    "dataset": "sa4",
+    "state": "NT",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 246303,
+    "sha256": "03b4637dd411638b8bac709506eba57026123e6bb5791ddc890867a80bfca12a",
+    "source": "sa4/state=NT/nt.parquet",
+    "source_sha256": "0cd20c687b5d19cee0bf94a1eee963a51c6d0e9a6af4383a1c9c90b5847268af",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:49Z"
+  },
+  "sa4/OT": {
+    "path": "pmtiles/sa4/ot.pmtiles",
+    "dataset": "sa4",
+    "state": "OT",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 17133,
+    "sha256": "58d19671d957ddda764ca97e8c685932856add17ac647af9f02e90d835a1979c",
+    "source": "sa4/state=OT/ot.parquet",
+    "source_sha256": "5bcb081412ea076d922e54f313c992c03ca0bc3279b462ede89ae9311a0b79f7",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:54Z"
+  },
+  "sa4/QLD": {
+    "path": "pmtiles/sa4/qld.pmtiles",
+    "dataset": "sa4",
+    "state": "QLD",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 641764,
+    "sha256": "8e736a7a2426512c8836d0aa9eda3aa5e54f4163e4df7897a368ac20f8f62ca3",
+    "source": "sa4/state=QLD/qld.parquet",
+    "source_sha256": "424eed4c709a85dacaa076ad788049913f0a25168db822d25e6abbe4820430fe",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:55Z"
+  },
+  "sa4/SA": {
+    "path": "pmtiles/sa4/sa.pmtiles",
+    "dataset": "sa4",
+    "state": "SA",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 232606,
+    "sha256": "765beaa398148cbd358b6c5cf27c30d1cc5ec1c4f3b97b7659645f553dabdc01",
+    "source": "sa4/state=SA/sa.parquet",
+    "source_sha256": "bd544b0b43b78dd3cafc92bc941833f9bf86c1d5bc4f1c46df14144b57c1ed7b",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:55Z"
+  },
+  "sa4/TAS": {
+    "path": "pmtiles/sa4/tas.pmtiles",
+    "dataset": "sa4",
+    "state": "TAS",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 384946,
+    "sha256": "88506185d52b3a08b1292455ccc041de663299c47389931a189847f0be8c993d",
+    "source": "sa4/state=TAS/tas.parquet",
+    "source_sha256": "a62d04220848f871856365fad2abfa1b74117ea786b9bc5008ab63afa9b42b9b",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:58Z"
+  },
+  "sa4/VIC": {
+    "path": "pmtiles/sa4/vic.pmtiles",
+    "dataset": "sa4",
+    "state": "VIC",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 319495,
+    "sha256": "5a7eb769b96331ca63f51f6fba817d401b0c911cdf0244820afb83e81af75b8c",
+    "source": "sa4/state=VIC/vic.parquet",
+    "source_sha256": "4ace72cc233bfc2c461c3c9ebb58bcc48c5ed4b76f248724818c6ee3d616c258",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:35:57Z"
+  },
+  "sa4/WA": {
+    "path": "pmtiles/sa4/wa.pmtiles",
+    "dataset": "sa4",
+    "state": "WA",
+    "layers": ["sa4"],
+    "zooms": {
+      "sa4": [3, 10]
+    },
+    "fields": ["state", "sa4_code", "sa4_name"],
+    "bytes": 727356,
+    "sha256": "0133fb916e7d4b48141ed7578f690c987fb5fc08d92e9e1c4ae113db05f17007",
+    "source": "sa4/state=WA/wa.parquet",
+    "source_sha256": "29aa3921e3f2b76814d5a4c77bef976196d601586e3df307b5c24eccffdb70c8",
+    "tiles_md5": "c2fd44342321fb0887d60875ea06bc99",
+    "built": "2026-12-04T01:36:01Z"
   },
   "zones/ACT": {
     "path": "pmtiles/zones/act.pmtiles",

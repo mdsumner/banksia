@@ -1,0 +1,167 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "sa3-qld",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [137.994654, -29.179253],
+        [153.552177, -29.179253],
+        [153.552177, -9.142163],
+        [137.994654, -9.142163],
+        [137.994654, -29.179253]
+      ]
+    ]
+  },
+  "bbox": [137.994654, -29.179253, 153.552177, -9.142163],
+  "properties": {
+    "title": "Statistical Areas Level 3: Queensland",
+    "description": "Statistical Areas Level 3: Queensland: 85 SA3s, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-3 (matching, the service's own count; no repeated `SA3_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:36Z",
+    "updated": "2026-12-04T01:10:36Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 3"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 3"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-3",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#sa3%2Fstate%3DQLD%2Fqld.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa3/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 3: Queensland (vector tiles)",
+      "pmtiles:layers": ["sa3"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa3/state=QLD/qld.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "qld.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 4134289,
+      "file:checksum": "12206f3ca3b25655acc25741a4625caee73e6bfc357eca3881b252aaeee78b4eec53",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [137.994654, -29.179253, 153.552177, -9.142163],
+      "table:row_count": 85,
+      "table:columns": [
+        {
+          "name": "SA3_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Statistical Areas Level 3: Queensland (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 13408,
+      "file:checksum": "1220f86fa32b8daadc30072238a2b293f923d93ccdf14da5b1fff0884a3c854672ae"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa3/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 3: Queensland (vector tiles, layers sa3)",
+      "roles": ["visual"],
+      "file:size": 1465345,
+      "file:checksum": "12203b3fd2dea82de058bd1c9cfcc145b672117c1041fa0e3aa3f1371d6d6e29a9eb"
+    }
+  },
+  "collection": "sa3"
+}

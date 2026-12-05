@@ -76,6 +76,9 @@ CUSTODIANS$localities <- setNames(rep(AB, 9), c("ACT", "NSW", "NT", "OT", "QLD",
 CUSTODIANS$lgas <- setNames(rep(AB, 8), c("NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA"))
 CAPAD <- "Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water), CAPAD, from the state and territory agencies"
 CUSTODIANS$protected <- setNames(rep(CAPAD, 11), c("ACT", "COM", "EXT", "JBT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"))
+ABS <- "Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+ASGS_LEVELS <- c("meshblocks", "sa1", "sa2", "sa3", "sa4", "gccsa")
+for (d in ASGS_LEVELS) CUSTODIANS[[d]] <- setNames(rep(ABS, 9), c("ACT", "NSW", "NT", "OT", "QLD", "SA", "TAS", "VIC", "WA"))
 ## a file's custodian: the state's, or for a file covering part of a state (its 'area') that part's
 custodian <- function(it) { x <- CUSTODIANS[[it$dataset]]; if (!is.null(it$area) && it$id %in% names(x)) x[[it$id]] else x[[it$state]] }
 ## a file's label in lists: the state, or the state and its area
@@ -276,6 +279,16 @@ agents_for <- function(cl) {
                                    "PA_ID is the protected area; PA_PID repeats where a part is split by overlap; OBJECTID is the row.") else "",
     if (d$id == "protected") paste("- Not every private agreement is here: NSW's conservation, biodiversity stewardship, registered property and",
                                    "NCT agreements and Victoria's covenants are counted in DCCEEW's statistics but their boundaries are not published.") else "",
+    if (d$id %in% ASGS_LEVELS) paste("- One national product (the ABS's Australian Statistical Geography Standard, Edition 4, 2026: fixed until",
+                                     "2031 but for the ABS's corrections), not the states': every file has the same columns, the ABS's. The levels nest:",
+                                     "mesh blocks, SA1, SA2, SA3, SA4, GCCSA (datasets meshblocks, sa1, sa2, sa3, sa4, gccsa), each made of whole areas of",
+                                     "the level below; every row carries the codes and names of the levels above it, so aggregate by code, no geometry needed.") else "",
+    if (d$id %in% ASGS_LEVELS) paste("- Each state's file also holds areas without geometry (No usual address, Migratory - Offshore - Shipping):",
+                                     "codes the Census tables use. Keep `geometry IS NOT NULL` for a map; keep them for a join to Census tables.",
+                                     "OT is the Other Territories (Jervis Bay, Christmas, Cocos (Keeling) and Norfolk Islands).") else "",
+    if (d$id %in% ASGS_LEVELS) sprintf(paste("- The core view reads its own variable (`%s`) before `dest`: to use several levels in one session (a point's",
+                                             "mesh block, then its SA2's row), set each level's variable to its dataset folder. To place a point, test it",
+                                             "against the mesh blocks: their row has every level's code."), d$id) else "",
     if (d$id == "zones") paste("- `zone_group` in the core view is banksia's crosswalk, not a custodian's. Queensland has no statewide zoning: its files are",
                                sprintf("one per council (%s), and the rest of Queensland is not here. WA and NT (not openly licensed) are not here.", paste(unlist(d$areas), collapse = ", ")),
                                "A zone answers 'what zone is this place in' by location: an address point within a zone, or a parcel's interior point.") else "",

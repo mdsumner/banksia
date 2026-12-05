@@ -1,0 +1,436 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "sa2",
+  "title": "Statistical Areas Level 2",
+  "description": "Statistical Areas Level 2 (3,000 to 25,000 people: a suburb, or a country town and its surrounds), of the Australian Statistical Geography Standard (ASGS) Edition 4 (2026), the Australian Bureau of Statistics' areas for the 2026 Census and its other statistics, one GeoParquet per state with the ABS's own fields, GDA2020; each area also carries the codes and names of the larger areas it lies in. 2,570 SA2s in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4; attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "sa2",
+    "SA2s",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "NT",
+    "OT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "description": "Custodian of the ACT data (CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          96.816952,
+          -43.740497,
+          167.998039,
+          -9.142163
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-04T01:10:29Z",
+          "2026-12-04T01:10:34Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T01:10:34Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Statistical Areas Level 2 documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, ACT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, NSW: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, NT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, OT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, QLD: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, SA: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, TAS: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, VIC: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source, WA: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=sa2",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-act/sa2-act.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-nsw/sa2-nsw.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-nt/sa2-nt.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-ot/sa2-ot.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: Other Territories"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-qld/sa2-qld.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-sa/sa2-sa.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-tas/sa2-tas.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-vic/sa2-vic.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./sa2-wa/sa2-wa.json",
+      "type": "application/geo+json",
+      "title": "Statistical Areas Level 2: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 ACT (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 NSW (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 NT (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 OT (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 QLD (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 SA (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 TAS (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 VIC (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 WA (vector tiles)",
+      "pmtiles:layers": [
+        "sa2"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa2/sa2_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (sa2_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 3072,
+      "file:checksum": "1220193daaaf9caf39a1f57bcdce74cca5317363e8c62185827f82be5064137fd807"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Statistical Areas Level 2 (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 28287,
+      "file:checksum": "12200ada3bd0bc344c34ae6a2109b84796d356b2df2b04cc194fa6267effaf67138f"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 ACT (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 149781,
+      "file:checksum": "1220f25cc8949715f39fe64c4dfc4e08a5842f4e8488e6df57f3ea59f2f11229a33e"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 NSW (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4589735,
+      "file:checksum": "1220f003d6accdfaab041f6e7cfa62b9b72b67c9bff2af2ac9284fc6121262397ea2"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 NT (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1041267,
+      "file:checksum": "12201f943c4da30fce595e6aa0e8daeebb532f24dc71d188e361c5f9ce0ae9150d37"
+    },
+    "tiles-ot": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 OT (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 43375,
+      "file:checksum": "12203278f6ef492951c5d42c66c51a52a0bbf020bc8d8a59d869d607a46fad5059c3"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 QLD (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3990754,
+      "file:checksum": "1220ae0fac346c3cf3048c0809400ad9aabe5bf86ad8f9c79ba2a51d6bf06191b92e"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 SA (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1303767,
+      "file:checksum": "1220eeafdbca07369279484cb4b59d80daa58c8cbbc3f22d9b7c7f800c577b6007e5"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 TAS (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1612043,
+      "file:checksum": "12209df49d1f7419228d0683dd53ba228fb6cd7c092904b85333a08675b83a8e6ea0"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 VIC (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2425290,
+      "file:checksum": "1220c4de0ad98ed859cf6f7cf5acd2ff0d0e05f9f90c5ac914e76fce0a42f4980d40"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2 WA (vector tiles, layers sa2)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2821784,
+      "file:checksum": "1220a56fb8b1269342e35afded997c2dc1f38039091dca9a176fee77a98c12b6e290"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Statistical Areas Level 2 by state",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 12662,
+      "file:checksum": "122041a8b74b27fda2e6417d19c45c24d04e6c0a5ace341adb0b70ef97ae281ff1af"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 33621,
+      "file:checksum": "1220894459c8f9d3f35fe79ae61971ce21a6382127acad99e3acadf51fbc47f689de"
+    }
+  }
+}

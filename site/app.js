@@ -29,7 +29,12 @@ fetch("catalog.json").then((r) => r.json()).then((cat) => {
   // CAPAD's COM (Commonwealth waters), EXT (external territories) and JBT are not states: counted apart
   const scope = (d) => { const n = d.states.filter((s) => !["COM", "EXT", "JBT"].includes(s)).length, k = d.states.length - n;
     return `${n} states` + (k ? `, Commonwealth waters and territories` : ""); };
-  $("#stats").innerHTML = cat.datasets.map((d) => `<b>${fmtInt(d.rows)}</b> ${esc(d.noun)} (${esc(d.title.toLowerCase())}, ${scope(d)})`).join(" and ")
+  // the ABS's statistical area levels (mesh blocks up to GCCSAs) in one clause, not six
+  const ASGS = ["meshblocks", "sa1", "sa2", "sa3", "sa4", "gccsa"];
+  const asgs = cat.datasets.filter((d) => ASGS.includes(d.id));
+  const clauses = cat.datasets.filter((d) => !ASGS.includes(d.id)).map((d) => `<b>${fmtInt(d.rows)}</b> ${esc(d.noun)} (${esc(d.title.toLowerCase())}, ${scope(d)})`);
+  if (asgs.length) clauses.push(`<b>${fmtInt(asgs.reduce((a, d) => a + d.rows, 0))}</b> statistical areas (the ABS's, mesh blocks to GCCSAs, ${scope(asgs[0])})`);
+  $("#stats").innerHTML = clauses.join(" and ")
     + `; <b>${state.items.length}</b> GeoParquet files, <b>${fmtBytes(total)}</b> in all.`;
   $("#meta").textContent = `Catalogue generated ${cat.generated.slice(0, 10)} from the store at ${cat.https}.`;
   $("#ds").innerHTML = [`<button type="button" data-v="" aria-pressed="true">All</button>`,
@@ -227,7 +232,8 @@ function wireDetail() {
 // ---- snippets: one tab per tool, each with a real 10 km window at the state's capital (or the council's centre) ----
 function snippets(it, u) {
   const w = it.window, wl = w.join(", "), bb = "geometry_bbox";
-  const place = it.place || { VIC: "Melbourne", NSW: "Sydney", QLD: "Brisbane", SA: "Adelaide", WA: "Perth", TAS: "Hobart", ACT: "Canberra", NT: "Darwin" }[it.state];
+  const place = it.place || { VIC: "Melbourne", NSW: "Sydney", QLD: "Brisbane", SA: "Adelaide", WA: "Perth", TAS: "Hobart", ACT: "Canberra", NT: "Darwin",
+    OT: "Jervis Bay", JBT: "Jervis Bay", COM: "Green Island", EXT: "Norfolk Island" }[it.state];
   const stem = it.path.split("/").pop().replace(/\.parquet$/, "");
   return [
     { tool: "DuckDB", code: `INSTALL httpfs; LOAD httpfs;

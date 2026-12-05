@@ -1,0 +1,159 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "sa4-ot",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [96.816952, -35.200859],
+        [167.998039, -35.200859],
+        [167.998039, -10.412343],
+        [96.816952, -10.412343],
+        [96.816952, -35.200859]
+      ]
+    ]
+  },
+  "bbox": [96.816952, -35.200859, 167.998039, -10.412343],
+  "properties": {
+    "title": "Statistical Areas Level 4: Other Territories",
+    "description": "Statistical Areas Level 4: Other Territories: 3 SA4s, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-4 (matching, the service's own count; no repeated `SA4_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:44Z",
+    "updated": "2026-12-04T01:10:44Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 4"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-4",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#sa4%2Fstate%3DOT%2Fot.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa4/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 4: Other Territories (vector tiles)",
+      "pmtiles:layers": ["sa4"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa4/state=OT/ot.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ot.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 415508,
+      "file:checksum": "12205bcb081412ea076d922e54f313c992c03ca0bc3279b462ede89ae9311a0b79f7",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [96.816952, -35.200859, 167.998039, -10.412343],
+      "table:row_count": 3,
+      "table:columns": [
+        {
+          "name": "SA4_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Statistical Areas Level 4: Other Territories (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 3261,
+      "file:checksum": "1220ec1dd6b0134123d906c014fb035cf05bad67a7b77434f9b08b36e4dc165de16b"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa4/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 4: Other Territories (vector tiles, layers sa4)",
+      "roles": ["visual"],
+      "file:size": 17133,
+      "file:checksum": "122058d19671d957ddda764ca97e8c685932856add17ac647af9f02e90d835a1979c"
+    }
+  },
+  "collection": "sa4"
+}

@@ -1,0 +1,151 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "gccsa-tas",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [143.818929, -43.740497],
+        [148.498679, -43.740497],
+        [148.498679, -39.203649],
+        [143.818929, -39.203649],
+        [143.818929, -43.740497]
+      ]
+    ]
+  },
+  "bbox": [143.818929, -43.740497, 148.498679, -39.203649],
+  "properties": {
+    "title": "Greater Capital City Statistical Areas: Tasmania",
+    "description": "Greater Capital City Statistical Areas: Tasmania: 4 GCCSAs, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas (matching, the service's own count; no repeated `GCCSA_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:48Z",
+    "updated": "2026-12-04T01:10:48Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Greater Capital City Statistical Areas"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Greater Capital City Statistical Areas"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#gccsa%2Fstate%3DTAS%2Ftas.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas: Tasmania (vector tiles)",
+      "pmtiles:layers": ["gccsa"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/gccsa/state=TAS/tas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "tas.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 8113140,
+      "file:checksum": "1220a0c799b93259b22d343f305b4738959651fd65c5bf6a93f98ecaed3ab0f7d87a",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [143.818929, -43.740497, 148.498679, -39.203649],
+      "table:row_count": 4,
+      "table:columns": [
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Greater Capital City Statistical Areas: Tasmania (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 13344,
+      "file:checksum": "1220dec01eb764a5929d0cbaae20ff8d75f97b249361274b1db3b7e8123cce9bbc0c"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas: Tasmania (vector tiles, layers gccsa)",
+      "roles": ["visual"],
+      "file:size": 198770,
+      "file:checksum": "12200062ecaec8ef89f64f6a15b4e40b6e630388ab8efa63086c19aa3ef8b86a455c"
+    }
+  },
+  "collection": "gccsa"
+}

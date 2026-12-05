@@ -39,6 +39,12 @@ Datasets so far:
   fetches the release's geodatabase), one file per CAPAD state including COM
   (Commonwealth waters) and EXT (external territories), core view
   `protected_core.sql`; store README `store/banksia/protected/README.md`.
+- **meshblocks**, **sa1**, **sa2**, **sa3**, **sa4**, **gccsa**: the ABS's
+  statistical areas, the Australian Statistical Geography Standard (ASGS)
+  Edition 4 (2026) main structure, one dataset per level (374,916 mesh blocks
+  up to 34 GCCSAs; `R/asgs_download.R` fetches the ABS's GeoPackage), one file
+  per state, each with a core view (`meshblocks_core.sql`, `sa1_core.sql`, ...);
+  store READMEs `store/banksia/<level>/README.md`.
 
 All are GeoParquet (GDA2020, EPSG:7844), one bbox-sorted file per state.
 The rest of this README is about the cadastre, the first; the harvester,
@@ -73,6 +79,7 @@ endpoint, field list and quirk found along the way.
     R/gnaf_download.R    the current G-NAF release into raw/gnaf/ (make gnaf), for the addresses
     R/ab_download.R      localities and LGAs from the current Administrative Boundaries into raw/ab/ (make ab)
     R/capad_download.R   the current CAPAD geodatabase (protected areas) into raw/capad/ (make capad)
+    R/asgs_download.R    the ABS's ASGS main structure GeoPackage (statistical areas) into raw/asgs/ (make asgs)
     R/verify_store.R     checks the published files from the public side
     R/checksums.R        manifest/checksums.csv: sha256 of every file in the store
     R/catalog.R          site/catalog.json: the store's files, footers and provenance
@@ -87,6 +94,7 @@ endpoint, field list and quirk found along the way.
     zones_core.sql       DuckDB view zones_core over all states; zones_class.csv its zone group crosswalk
     localities_core.sql  DuckDB view localities_core; lgas_core.sql the same for the LGAs
     protected_core.sql   DuckDB view protected_core over all of CAPAD's states (governance, environment spelled out)
+    meshblocks_core.sql  DuckDB view meshblocks_core; sa1_core.sql ... gccsa_core.sql the same for each ASGS level
     vrt/zones_tas.vrt    Tasmania's two planning zone layers (thelist-opendata) read as one
     manifest/harvest.csv one row per harvest: service count, rows, distinct keys, CRS handling
     docs/cadastre.md     cadastre survey of all eight jurisdictions (endpoints, counts, licences)
@@ -216,6 +224,11 @@ a non-GDA2020 `request_crs` unless `ct` gives the operation.
   coordinate-defined boundaries and islands beyond the grid, where ICSM's
   choice is the conformal transformation. The file route applies `where`
   (`STATE = 'NSW'`) to the one national layer.
+- Statistical areas: the ABS publishes ASGS Edition 4 in GDA2020, read as is
+  (split by `STATE_CODE_2026` with `where`). Mesh block edges follow the
+  states' road centrelines and parcel boundaries: the median vertex lies 2 to
+  4 cm from banksia's road centrelines in central Hobart, Melbourne, Sydney and
+  Brisbane.
 
 ## Core schema
 
@@ -284,6 +297,10 @@ the per-state files.
 - [ ] More of Administrative Boundaries: wards, electoral boundaries
 - [x] Protected areas: CAPAD 2024 (2026-12-02), 19,829 polygons in 11 files,
       GDA94 moved by EPSG:8447 (EPSG:8048 offshore and beyond the grid)
+- [x] Statistical areas: ASGS Edition 4 main structure (2026-12-04), six levels
+      from mesh blocks (374,916) to GCCSAs, 54 files
+- [ ] More of the ASGS: the Indigenous Structure; Remoteness Areas, Significant
+      Urban Areas and Urban Centres and Localities when the ABS releases them
 
 ## Data licences and attribution
 
@@ -300,6 +317,8 @@ and carries their licences; attribute them when you use or share it:
 - Localities and LGAs: incorporates or developed using Administrative
   Boundaries (c) Geoscape Australia licensed by the Commonwealth of Australia
   under CC BY 4.0
+- Statistical areas: Australian Statistical Geography Standard (ASGS) Edition
+  4, (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0
 - Protected areas: Collaborative Australian Protected Areas Database (CAPAD)
   2024, (c) Commonwealth of Australia 2025 (Department of Climate Change,
   Energy, the Environment and Water), from the state and territory agencies,

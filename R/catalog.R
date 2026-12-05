@@ -58,6 +58,17 @@ DATASETS <- list(
                                        "private covenants, marine parks) from CAPAD, the Commonwealth's Collaborative Australian Protected",
                                        "Areas Database compiled from the state and territory agencies, one GeoParquet per state (and for",
                                        "Commonwealth waters and the external territories) with CAPAD's own fields, GDA2020.")))
+## the ABS's statistical areas (ASGS Edition 4, 2026): one dataset per level, each level made of whole areas of the one below
+ASGS_TEXT <- paste("of the Australian Statistical Geography Standard (ASGS) Edition 4 (2026), the Australian Bureau of Statistics' areas",
+                   "for the 2026 Census and its other statistics, one GeoParquet per state with the ABS's own fields, GDA2020")
+ASGS <- list(meshblocks = list("Mesh Blocks", "mesh blocks", "The mesh blocks, the smallest areas (in towns 30 to 60 dwellings; each one main land use, its category),"),
+             sa1 = list("Statistical Areas Level 1", "SA1s", "Statistical Areas Level 1 (200 to 800 people; the smallest areas of most Census tables),"),
+             sa2 = list("Statistical Areas Level 2", "SA2s", "Statistical Areas Level 2 (3,000 to 25,000 people: a suburb, or a country town and its surrounds),"),
+             sa3 = list("Statistical Areas Level 3", "SA3s", "Statistical Areas Level 3 (30,000 to 130,000 people: a city's region or a regional district),"),
+             sa4 = list("Statistical Areas Level 4", "SA4s", "Statistical Areas Level 4 (100,000 to 500,000 people: labour market regions),"),
+             gccsa = list("Greater Capital City Statistical Areas", "GCCSAs", "Greater Capital City Statistical Areas (each capital's labour market, and the rest of its state),"))
+for (d in names(ASGS)) DATASETS[[d]] <- list(title = ASGS[[d]][[1]], noun = ASGS[[d]][[2]], view = sprintf("%s/%s_core.sql", d, d),
+                                             view_name = paste0(d, "_core"), description = paste0(ASGS[[d]][[3]], " ", ASGS_TEXT, "; each area also carries the codes and names of the larger areas it lies in."))
 STATE_NAMES <- c(VIC = "Victoria", NSW = "New South Wales", QLD = "Queensland", SA = "South Australia",
                  WA = "Western Australia", TAS = "Tasmania", ACT = "Australian Capital Territory", NT = "Northern Territory",
                  OT = "Other Territories",

@@ -349,7 +349,9 @@ harvest_file <- function(s, multi = TRUE, dsn = s$dsn, layer = s$layer) {
     sh("ogr2ogr", c("-f", "Parquet", "-overwrite", "-s_srs", s$request_crs, "-t_srs", "EPSG:7844",
     if (!is.na(ct)) c("-ct", ct), if (!is.null(where)) c("-where", where),
     "-nlt", "CONVERT_TO_LINEAR", if (multi) c("-nlt", "PROMOTE_TO_MULTI"),
-    if (!is.null(fid)) c("-preserve_fid", "-lco", paste0("FID=", fid)),
+    ## otherwise no FID column: ogr2ogr would carry a source's named one over (a GeoPackage's
+    ## row number, 'id' in the ABS's ASGS file), which is not a field of the data
+    if (!is.null(fid)) c("-preserve_fid", "-lco", paste0("FID=", fid)) else "-unsetFid",
     if (final) as.vector(rbind("-lco", lco)), dest, dsn, if (!is.na(layer)) layer)) }
   if (is.na(s$ct2)) {
     st <- run(s$ct, NULL, to, TRUE)

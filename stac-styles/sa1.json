@@ -1,0 +1,616 @@
+{
+  "version": 8,
+  "name": "Statistical Areas Level 1 by state",
+  "metadata": {
+    "legend": [
+      {
+        "label": "VIC",
+        "value": "VIC",
+        "color": "#1b9e77"
+      },
+      {
+        "label": "NSW",
+        "value": "NSW",
+        "color": "#d95f02"
+      },
+      {
+        "label": "QLD",
+        "value": "QLD",
+        "color": "#7570b3"
+      },
+      {
+        "label": "TAS",
+        "value": "TAS",
+        "color": "#e7298a"
+      },
+      {
+        "label": "ACT",
+        "value": "ACT",
+        "color": "#66a61e"
+      },
+      {
+        "label": "SA",
+        "value": "SA",
+        "color": "#e6ab02"
+      },
+      {
+        "label": "WA",
+        "value": "WA",
+        "color": "#a6761d"
+      },
+      {
+        "label": "NT",
+        "value": "NT",
+        "color": "#1f78b4"
+      },
+      {
+        "label": "OT",
+        "value": "OT",
+        "color": "#666666"
+      }
+    ],
+    "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+  },
+  "sources": {
+    "act": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/act.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "nsw": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/nsw.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "nt": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/nt.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "ot": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/ot.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "qld": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/qld.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "sa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/sa.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "tas": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/tas.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "vic": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/vic.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "wa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/sa1/wa.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "act-sa1-fill",
+      "type": "fill",
+      "source": "act",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "act-sa1-line",
+      "type": "line",
+      "source": "act",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "nsw-sa1-fill",
+      "type": "fill",
+      "source": "nsw",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "nsw-sa1-line",
+      "type": "line",
+      "source": "nsw",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "nt-sa1-fill",
+      "type": "fill",
+      "source": "nt",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "nt-sa1-line",
+      "type": "line",
+      "source": "nt",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "ot-sa1-fill",
+      "type": "fill",
+      "source": "ot",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "ot-sa1-line",
+      "type": "line",
+      "source": "ot",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "qld-sa1-fill",
+      "type": "fill",
+      "source": "qld",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "qld-sa1-line",
+      "type": "line",
+      "source": "qld",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "sa-sa1-fill",
+      "type": "fill",
+      "source": "sa",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "sa-sa1-line",
+      "type": "line",
+      "source": "sa",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "tas-sa1-fill",
+      "type": "fill",
+      "source": "tas",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "tas-sa1-line",
+      "type": "line",
+      "source": "tas",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "vic-sa1-fill",
+      "type": "fill",
+      "source": "vic",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "vic-sa1-line",
+      "type": "line",
+      "source": "vic",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "wa-sa1-fill",
+      "type": "fill",
+      "source": "wa",
+      "source-layer": "sa1",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "state"
+          ],
+          "VIC",
+          "#1b9e77",
+          "NSW",
+          "#d95f02",
+          "QLD",
+          "#7570b3",
+          "TAS",
+          "#e7298a",
+          "ACT",
+          "#66a61e",
+          "SA",
+          "#e6ab02",
+          "WA",
+          "#a6761d",
+          "NT",
+          "#1f78b4",
+          "OT",
+          "#666666",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.12
+      }
+    },
+    {
+      "id": "wa-sa1-line",
+      "type": "line",
+      "source": "wa",
+      "source-layer": "sa1",
+      "paint": {
+        "line-color": "#737373",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          13,
+          1.6
+        ]
+      }
+    }
+  ]
+}

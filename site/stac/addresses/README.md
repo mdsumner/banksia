@@ -6,9 +6,11 @@ Every address in G-NAF, the Geocoded National Address File: about 16.0
 million addresses in every state and territory, from Geoscape Australia's
 November 2026 release (GDA2020 edition). One GeoParquet per state, with
 G-NAF's own columns (its `ADDRESS_VIEW`), each address at its default geocode
-as a point in GDA2020 (EPSG:7844). Linked to the land parcels of banksia's
-cadastre by the parcel identifier G-NAF records, computed in place by a DuckDB
-view rather than stored.
+as a point in GDA2020 (EPSG:7844), and the ABS 2026 mesh block G-NAF puts it
+in. Linked to the land parcels of banksia's cadastre by the parcel identifier
+G-NAF records, computed in place by a DuckDB view rather than stored, and
+through its mesh block to every level of banksia's [ABS statistical
+areas](../meshblocks/README.md).
 
 Unlike banksia's other datasets, this is one national product, compiled by
 Geoscape from the states' and others' data, not harvested from each state's
@@ -29,11 +31,11 @@ restriction (below).
 
 | State | File | Addresses | With a parcel identifier | Size |
 |---|---|---|---|---|
-| NSW | `addresses/state=NSW/nsw.parquet` | 4,951,388 | 94.8% | 230 MB |
-| VIC | `addresses/state=VIC/vic.parquet` | 4,201,193 | 97.8% | 213 MB |
-| QLD | `addresses/state=QLD/qld.parquet` | 3,328,715 | 95.5% | 169 MB |
-| WA | `addresses/state=WA/wa.parquet` | 1,602,598 | 95.2% | 79 MB |
-| SA | `addresses/state=SA/sa.parquet` | 1,167,379 | 95.8% | 66 MB |
+| NSW | `addresses/state=NSW/nsw.parquet` | 4,951,388 | 94.8% | 237 MB |
+| VIC | `addresses/state=VIC/vic.parquet` | 4,201,193 | 97.8% | 214 MB |
+| QLD | `addresses/state=QLD/qld.parquet` | 3,328,715 | 95.5% | 171 MB |
+| WA | `addresses/state=WA/wa.parquet` | 1,602,598 | 95.2% | 78 MB |
+| SA | `addresses/state=SA/sa.parquet` | 1,167,379 | 95.8% | 68 MB |
 | TAS | `addresses/state=TAS/tas.parquet` | 356,277 | 95.1% | 20 MB |
 | ACT | `addresses/state=ACT/act.parquet` | 252,143 | 98.2% | 10 MB |
 | NT | `addresses/state=NT/nt.parquet` | 114,069 | 95.2% | 5 MB |
@@ -49,9 +51,11 @@ persistent identifier; unique in every file), `STREET_LOCALITY_PID`,
 `STREET_SUFFIX_CODE`, `STREET_SUFFIX_TYPE`, `LOCALITY_NAME`,
 `STATE_ABBREVIATION`, `POSTCODE`, `LATITUDE`, `LONGITUDE`, `GEOCODE_TYPE`,
 `CONFIDENCE`, `ALIAS_PRINCIPAL`, `PRIMARY_SECONDARY`, `LEGAL_PARCEL_ID`,
-`DATE_CREATED`, then `geometry` (the default geocode) and `geometry_bbox`.
-Types are G-NAF's own (`create_tables_ansi.sql`): text, integers, dates, and
-doubles for the coordinates.
+`DATE_CREATED`, then `MB_CODE_2026` and `MB_MATCH_CODE` (the address's mesh
+block, [below](#addresses-to-statistical-areas)), then `geometry` (the default
+geocode) and `geometry_bbox`. Types are G-NAF's own
+(`create_tables_ansi.sql`): text, integers, dates, and doubles for the
+coordinates.
 
 ## Reading it
 
@@ -167,8 +171,15 @@ For a large state, filter both sides to a window by `geometry_bbox` first.
   (`ALIAS_PRINCIPAL` P or A; an alias is the same place written another way).
 - One point per address, the default geocode (`GEOCODE_TYPE` says what kind:
   a property centroid, a building, a frontage). G-NAF's other geocodes
-  (`ADDRESS_SITE_GEOCODE`) and its other tables (mesh blocks, street and
-  locality aliases, locality points) are not here.
+  (`ADDRESS_SITE_GEOCODE`) and its other tables (street and locality aliases,
+  locality points, the 2016 and 2021 mesh blocks) are not here.
+- Two columns beyond G-NAF's view: each address's 2026 mesh block
+  (`MB_CODE_2026`) and how G-NAF allocated it (`MB_MATCH_CODE`), from G-NAF's
+  `ADDRESS_MESH_BLOCK_2026` and `MB_2026` tables (their current rows). G-NAF's
+  `create_tables_ansi.sql` does not yet define these two tables, so the
+  harvest reads them with their files' column names, as text and dates. Every
+  address has one, and only one: each state's rows and distinct
+  `ADDRESS_DETAIL_PID` stay equal (`manifest/harvest.csv`).
 - The GDA2020 edition, so no transformation: `LONGITUDE` and `LATITUDE` are
   the point.
 - The address label in `addresses_core` is banksia's composition of G-NAF's

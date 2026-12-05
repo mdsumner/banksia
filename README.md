@@ -22,7 +22,8 @@ Datasets so far:
   `store/banksia/roads/README.md`.
 - **addresses**: G-NAF, Geoscape's national address file (every state and
   territory; 16.0M addresses), core view `addresses_core.sql`, linked to the
-  cadastre by `address_parcel.sql`; store README `store/banksia/addresses/README.md`.
+  cadastre by `address_parcel.sql` and to the statistical areas by G-NAF's own
+  2026 mesh block code; store README `store/banksia/addresses/README.md`.
 - **zones**: the open statewide planning zones of VIC, NSW, ACT, TAS and SA,
   and those of eight Queensland councils (Queensland has no statewide zoning;
   one file per council), 515k zone polygons, core view `zones_core.sql` with a common zone group
@@ -286,6 +287,8 @@ the per-state files.
 - [x] GitHub Pages enabled for the repository (Settings > Pages > GitHub Actions)
 - [x] Addresses: G-NAF November 2026, 16.0 million, linked to parcels by G-NAF's
       parcel identifier (`address_parcel.sql`; 97.7-99.6% of those with one)
+- [x] Addresses to statistical areas: each address's 2026 mesh block, from G-NAF's
+      own ADDRESS_MESH_BLOCK_2026 (2026-12-05)
 - [x] Planning zones: VIC, NSW, ACT, TAS, SA statewide (2026-12-01), 146,776 zones,
       a common zone group (`zones_class.csv`)
 - [x] QLD planning zones council by council (2026-12-01): Brisbane, Gold Coast,

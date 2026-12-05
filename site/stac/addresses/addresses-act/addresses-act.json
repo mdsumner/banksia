@@ -18,9 +18,9 @@
   "bbox": [148.805249, -35.733887, 149.388225, -35.139796],
   "properties": {
     "title": "Addresses: Australian Capital Territory",
-    "description": "Addresses: Australian Capital Territory: 252,143 addresses, harvested 2026-11-30 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
-    "datetime": "2026-11-30T19:55:29Z",
-    "updated": "2026-11-30T19:55:29Z",
+    "description": "Addresses: Australian Capital Territory: 252,143 addresses, harvested 2026-12-05 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
+    "datetime": "2026-12-05T04:28:56Z",
+    "updated": "2026-12-05T04:28:56Z",
     "license": "other",
     "table:primary_geometry": "geometry"
   },
@@ -81,8 +81,8 @@
       "type": "application/vnd.apache.parquet",
       "title": "act.parquet (GeoParquet)",
       "roles": ["data"],
-      "file:size": 10169798,
-      "file:checksum": "1220b8d8036543cd368ec2c70a8f755e6fe2820e3111dae4e71059ee23c0e9df78b0",
+      "file:size": 10351288,
+      "file:checksum": "12200650e5c902b5fae03dc0a270b05e03e69ceff2b3fdf3df70903b0db891613b69",
       "proj:code": "EPSG:7844",
       "proj:bbox": [148.805249, -35.733887, 149.388225, -35.139796],
       "table:row_count": 252143,
@@ -238,6 +238,14 @@
         {
           "name": "DATE_CREATED",
           "type": "date"
+        },
+        {
+          "name": "MB_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "MB_MATCH_CODE",
+          "type": "string"
         },
         {
           "name": "geometry",

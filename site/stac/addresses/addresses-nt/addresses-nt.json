@@ -18,9 +18,9 @@
   "bbox": [129.003358, -25.931572, 137.918448, -11.140983],
   "properties": {
     "title": "Addresses: Northern Territory",
-    "description": "Addresses: Northern Territory: 114,069 addresses, harvested 2026-11-30 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
-    "datetime": "2026-11-30T19:48:40Z",
-    "updated": "2026-11-30T19:48:40Z",
+    "description": "Addresses: Northern Territory: 114,069 addresses, harvested 2026-12-05 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
+    "datetime": "2026-12-05T04:32:21Z",
+    "updated": "2026-12-05T04:32:21Z",
     "license": "other",
     "table:primary_geometry": "geometry"
   },
@@ -81,8 +81,8 @@
       "type": "application/vnd.apache.parquet",
       "title": "nt.parquet (GeoParquet)",
       "roles": ["data"],
-      "file:size": 5404570,
-      "file:checksum": "122050b86b7a2c8271f09ec74a7035130e24cfe07d731f22cc30ec9d1a3edfe8595b",
+      "file:size": 5491159,
+      "file:checksum": "12201680d41fb6c8a40a7c8a9b145bb9dd5416ef23ed615480e86fca13119b7592ae",
       "proj:code": "EPSG:7844",
       "proj:bbox": [129.003358, -25.931572, 137.918448, -11.140983],
       "table:row_count": 114069,
@@ -240,6 +240,14 @@
           "type": "date"
         },
         {
+          "name": "MB_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "MB_MATCH_CODE",
+          "type": "string"
+        },
+        {
           "name": "geometry",
           "type": "binary",
           "description": "WKB, GDA2020 (EPSG:7844)"
@@ -266,7 +274,7 @@
       "title": "Addresses: Northern Territory (vector tiles, layers addresses)",
       "roles": ["visual"],
       "file:size": 5933815,
-      "file:checksum": "1220ce02ee76152b1ec01d2d92507f7cd3a090c8b7c21dea7844b0ac0c7c7633685d"
+      "file:checksum": "122029bb1ea0f8abcf1d37cd8bc625a1e1de34c099775dd5cf0896ba2973e4a45fc3"
     }
   },
   "collection": "addresses"

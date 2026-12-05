@@ -18,9 +18,9 @@
   "bbox": [96.821602, -35.168773, 167.993851, -10.414728],
   "properties": {
     "title": "Addresses: Other Territories",
-    "description": "Addresses: Other Territories: 3,857 addresses, harvested 2026-11-30 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
-    "datetime": "2026-11-30T19:48:40Z",
-    "updated": "2026-11-30T19:48:40Z",
+    "description": "Addresses: Other Territories: 3,857 addresses, harvested 2026-12-05 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
+    "datetime": "2026-12-05T04:32:22Z",
+    "updated": "2026-12-05T04:32:22Z",
     "license": "other",
     "table:primary_geometry": "geometry"
   },
@@ -81,8 +81,8 @@
       "type": "application/vnd.apache.parquet",
       "title": "ot.parquet (GeoParquet)",
       "roles": ["data"],
-      "file:size": 202774,
-      "file:checksum": "122081a4b3387f7586205894e4248f7d65f23a03bcfd49ce29effbb6a95a70382f89",
+      "file:size": 205027,
+      "file:checksum": "1220c6fbb55c01cf7bd398252243a7b8cc3e6b54c3a94b8e6fe04d8c505e8a0ebe68",
       "proj:code": "EPSG:7844",
       "proj:bbox": [96.821602, -35.168773, 167.993851, -10.414728],
       "table:row_count": 3857,
@@ -238,6 +238,14 @@
         {
           "name": "DATE_CREATED",
           "type": "date"
+        },
+        {
+          "name": "MB_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "MB_MATCH_CODE",
+          "type": "string"
         },
         {
           "name": "geometry",

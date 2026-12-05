@@ -8,7 +8,7 @@
   ],
   "id": "addresses",
   "title": "Addresses",
-  "description": "Every address in G-NAF, Geoscape Australia's national address file, one GeoParquet per state with G-NAF's own fields (its ADDRESS_VIEW), each at its default geocode, GDA2020; linked to land parcels by the parcel identifier G-NAF records. 15,977,619 addresses in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place. Licences: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia; attribute each use as G-NAF's licence asks (see the README).",
+  "description": "Every address in G-NAF, Geoscape Australia's national address file, one GeoParquet per state with G-NAF's own fields (its ADDRESS_VIEW), each at its default geocode, GDA2020; linked to land parcels by the parcel identifier G-NAF records, and to the ABS's 2026 mesh blocks (and so every statistical area) by G-NAF's own mesh block code. 15,977,619 addresses in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. The `parcel_link` asset links each address to its land parcels in the cadastre collection, computed in place. Licences: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia; attribute each use as G-NAF's licence asks (see the README).",
   "keywords": [
     "Australia",
     "addresses",
@@ -65,13 +65,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-11-30T19:48:36Z",
-          "2026-11-30T19:55:29Z"
+          "2026-12-05T04:28:34Z",
+          "2026-12-05T04:38:32Z"
         ]
       ]
     }
   },
-  "updated": "2026-11-30T19:55:29Z",
+  "updated": "2026-12-05T04:38:32Z",
   "links": [
     {
       "rel": "root",
@@ -313,8 +313,8 @@
       "roles": [
         "metadata"
       ],
-      "file:size": 2817,
-      "file:checksum": "1220bc803496a4c375d3c4a97298eec3d68192422bd5c9a24eba39c510aa15b98292"
+      "file:size": 3638,
+      "file:checksum": "1220fc78fcdf85f49f775be65d343cb582fc326242a02666e32a1641fea668ee4cff"
     },
     "parcel_link": {
       "href": "https://data.source.coop/mdsumner/banksia/addresses/address_parcel.sql",
@@ -353,8 +353,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 260351639,
-      "file:checksum": "122057fdfa7a83627d0f270c55e02f8480f4cf2cba6c6e151decf9579c747941468f"
+      "file:size": 261417716,
+      "file:checksum": "122075dd748e8b0d63a55dcce40fd2a43cb1eb07d15912c6513297edbfda9915a9a8"
     },
     "tiles-nt": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/nt.pmtiles",
@@ -364,7 +364,7 @@
         "visual"
       ],
       "file:size": 5933815,
-      "file:checksum": "1220ce02ee76152b1ec01d2d92507f7cd3a090c8b7c21dea7844b0ac0c7c7633685d"
+      "file:checksum": "122029bb1ea0f8abcf1d37cd8bc625a1e1de34c099775dd5cf0896ba2973e4a45fc3"
     },
     "tiles-ot": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/ot.pmtiles",
@@ -383,8 +383,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 182881572,
-      "file:checksum": "12204e1e720f195cf8007076d92b00895a256c7e14f767b4af13519dd9c22d7bb4ce"
+      "file:size": 182680344,
+      "file:checksum": "12208e56cac2fa7bc9a28e61189a751aa07cbf7c6055712c68edcbb6dbddfef045b5"
     },
     "tiles-sa": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/sa.pmtiles",
@@ -393,8 +393,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 72870640,
-      "file:checksum": "12201aafca097bfd9e016a9800f43c5cf8a33de81699b8d84871cdc7be0dd6b82d80"
+      "file:size": 73185995,
+      "file:checksum": "122017a5317beb0cde2d8682da6b0847d0508c7f8ed7bdab818bafe4d0be118d67ce"
     },
     "tiles-tas": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/tas.pmtiles",
@@ -403,8 +403,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 21790874,
-      "file:checksum": "12200102e9301de42e1819ea9b7d6b2d6d7dab5b1f626f1d8487c7a4dfe63e98e831"
+      "file:size": 21800839,
+      "file:checksum": "12203e09cc635eef5b1547243f19cde8db295745669e96b64fb1e0466b0ac05a92d3"
     },
     "tiles-vic": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/vic.pmtiles",
@@ -413,8 +413,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 231235062,
-      "file:checksum": "122099e2c9f605eb36381d258d79be642625ebabaad95d6a8d9c5a13035afe08be02"
+      "file:size": 230247631,
+      "file:checksum": "12206e998fa7a3bc0e9cc1df5f98065bd3fa3c6d381462601852592c581872a9d0e7"
     },
     "tiles-wa": {
       "href": "https://data.source.coop/mdsumner/banksia/pmtiles/addresses/wa.pmtiles",
@@ -423,8 +423,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 88140615,
-      "file:checksum": "1220b82630aeba9ba13a3b61b82ccccc0a10b1c0ade168a58fb0af75de36a0c58424"
+      "file:size": 87269353,
+      "file:checksum": "1220b82cf76fc046cc2f1d49efb7bc6996de8544d2afb3f284e4957bb1f49677c68c"
     },
     "style-default": {
       "href": "./styles/default.json",
@@ -444,8 +444,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 32976,
-      "file:checksum": "12200b6e00804bf611c2bf928aff250de922af41659848597d4e212f17c12097957e"
+      "file:size": 33120,
+      "file:checksum": "1220cda9d55157caedc4e0ff47d5fa4766e0f88cecc672c2eaab6e7a2eb84b8acf50"
     }
   }
 }

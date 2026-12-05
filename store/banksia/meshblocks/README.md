@@ -101,20 +101,22 @@ Parkland 646,073; Water 41,978; Residential 33,572 km2 in 248,975 mesh blocks:
 two thirds of the mesh blocks, under half a percent of the land.
 
 Tasmania's addresses (banksia's [addresses](../addresses/README.md), G-NAF) by
-the land use of their mesh block:
+the land use of their mesh block. Each address carries the 2026 mesh block
+G-NAF allocates it (`MB_CODE_2026`), so this is a join by code, no geometry
+read (principal addresses only: an alias is another way of writing one):
 
     SELECT m.mb_category, count(*) AS addresses
     FROM read_parquet('s3://us-west-2.opendata.source.coop/mdsumner/banksia/addresses/state=TAS/*.parquet') a
-    JOIN (SELECT mb_category, geometry FROM meshblocks_core WHERE state = 'TAS') m
-      ON ST_Within(a.geometry, m.geometry)
+    JOIN meshblocks_core m ON m.mb_code = a.MB_CODE_2026
+    WHERE m.state = 'TAS' AND a.ALIAS_PRINCIPAL = 'P'
     GROUP BY ALL ORDER BY addresses DESC;
 
-Residential 288,079, Primary Production 23,837, Other 20,853, Commercial
-11,866, Parkland 4,689, Industrial 4,559 ... (about 9 s over S3). G-NAF also
-links each address to its 2026 mesh block by code, in its
-ADDRESS_MESH_BLOCK_2026 and MB_2026 tables (not in banksia's addresses, which
-are G-NAF's ADDRESS_VIEW). In Tasmania the two agree for all 344,295 addresses
-G-NAF matched at parcel level, and for all but 48 of the 356,160 in both.
+Residential 281,361, Primary Production 23,661, Other 20,701, Commercial
+11,210, Parkland 4,707, Industrial 4,381 ... (about 2 s over S3). Across
+Australia, G-NAF's mesh block is the one the address's point falls in for
+99.95% of addresses; the addresses README has the detail, and the match code
+that says how confident each allocation is. For points of your own, test
+them against the mesh blocks (`ST_Within`).
 
 Each view reads its own variable (`meshblocks` here) and, if that is not set,
 `dest`. A view reads its variable when it is queried, not when it is made, so

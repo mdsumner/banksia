@@ -3,235 +3,145 @@
     "path": "pmtiles/addresses/act.pmtiles",
     "dataset": "addresses",
     "state": "ACT",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
     "bytes": 10625364,
     "sha256": "0ce89f50b077a14a492a0208f7ddb74a2ea2f697a19ffc2b76b2a76260025561",
     "source": "addresses/state=ACT/act.parquet",
-    "source_sha256": "b8d8036543cd368ec2c70a8f755e6fe2820e3111dae4e71059ee23c0e9df78b0",
+    "source_sha256": "0650e5c902b5fae03dc0a270b05e03e69ceff2b3fdf3df70903b0db891613b69",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:02:27Z"
+    "built": "2026-12-05T04:48:21Z"
   },
   "addresses/NSW": {
     "path": "pmtiles/addresses/nsw.pmtiles",
     "dataset": "addresses",
     "state": "NSW",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
-    "bytes": 260351639,
-    "sha256": "57fdfa7a83627d0f270c55e02f8480f4cf2cba6c6e151decf9579c747941468f",
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 261417716,
+    "sha256": "75dd748e8b0d63a55dcce40fd2a43cb1eb07d15912c6513297edbfda9915a9a8",
     "source": "addresses/state=NSW/nsw.parquet",
-    "source_sha256": "160c8cbdc1e109ee5dee26916b7ddb14c79f1994b280cfb709c0bb5e89a92730",
+    "source_sha256": "ddf2fc1561d3b981e0b2892ab1fa8c9b2bb973d154db6ee0efba5f585222b2d8",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:15:20Z"
+    "built": "2026-12-05T05:00:30Z"
   },
   "addresses/NT": {
     "path": "pmtiles/addresses/nt.pmtiles",
     "dataset": "addresses",
     "state": "NT",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
     "bytes": 5933815,
-    "sha256": "ce02ee76152b1ec01d2d92507f7cd3a090c8b7c21dea7844b0ac0c7c7633685d",
+    "sha256": "29bb1ea0f8abcf1d37cd8bc625a1e1de34c099775dd5cf0896ba2973e4a45fc3",
     "source": "addresses/state=NT/nt.parquet",
-    "source_sha256": "50b86b7a2c8271f09ec74a7035130e24cfe07d731f22cc30ec9d1a3edfe8595b",
+    "source_sha256": "1680d41fb6c8a40a7c8a9b145bb9dd5416ef23ed615480e86fca13119b7592ae",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:02:05Z"
+    "built": "2026-12-05T04:47:58Z"
   },
   "addresses/OT": {
     "path": "pmtiles/addresses/ot.pmtiles",
     "dataset": "addresses",
     "state": "OT",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
     "bytes": 210691,
     "sha256": "9da8f612a0839488e17bbb5ba77216a30707cd749a342937b7149297f8c3ba77",
     "source": "addresses/state=OT/ot.parquet",
-    "source_sha256": "81a4b3387f7586205894e4248f7d65f23a03bcfd49ce29effbb6a95a70382f89",
+    "source_sha256": "c6fbb55c01cf7bd398252243a7b8cc3e6b54c3a94b8e6fe04d8c505e8a0ebe68",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:01:46Z"
+    "built": "2026-12-05T04:47:39Z"
   },
   "addresses/QLD": {
     "path": "pmtiles/addresses/qld.pmtiles",
     "dataset": "addresses",
     "state": "QLD",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
-    "bytes": 182881572,
-    "sha256": "4e1e720f195cf8007076d92b00895a256c7e14f767b4af13519dd9c22d7bb4ce",
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 182680344,
+    "sha256": "8e56cac2fa7bc9a28e61189a751aa07cbf7c6055712c68edcbb6dbddfef045b5",
     "source": "addresses/state=QLD/qld.parquet",
-    "source_sha256": "c2dbfcd0786dcb963df88f77e2b994636b634ce4972f14a77fa3dc83de50853b",
+    "source_sha256": "8099a149de69177e9f1b793eefc1ea0d9c47d09dce266e5da9e8cbf80e7f5331",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:10:35Z"
+    "built": "2026-12-05T04:56:20Z"
   },
   "addresses/SA": {
     "path": "pmtiles/addresses/sa.pmtiles",
     "dataset": "addresses",
     "state": "SA",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
-    "bytes": 72870640,
-    "sha256": "1aafca097bfd9e016a9800f43c5cf8a33de81699b8d84871cdc7be0dd6b82d80",
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 73185995,
+    "sha256": "17a5317beb0cde2d8682da6b0847d0508c7f8ed7bdab818bafe4d0be118d67ce",
     "source": "addresses/state=SA/sa.parquet",
-    "source_sha256": "3f77364c42108ab31fc1fc4e95875701d1a3fc4563da2137d256a17e61b2a402",
+    "source_sha256": "13ca671e146b6681bf790a7317a8076f29b04da9119d997968dba6f130e7d496",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:05:07Z"
+    "built": "2026-12-05T04:51:01Z"
   },
   "addresses/TAS": {
     "path": "pmtiles/addresses/tas.pmtiles",
     "dataset": "addresses",
     "state": "TAS",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
-    "bytes": 21790874,
-    "sha256": "0102e9301de42e1819ea9b7d6b2d6d7dab5b1f626f1d8487c7a4dfe63e98e831",
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 21800839,
+    "sha256": "3e09cc635eef5b1547243f19cde8db295745669e96b64fb1e0466b0ac05a92d3",
     "source": "addresses/state=TAS/tas.parquet",
-    "source_sha256": "702476c99b9d03707afcf4f77895db32e3d9867de124d67a2abe8ae4619eb0eb",
+    "source_sha256": "1f732fdfc7ba48abccb05a955b1c953dd382211a1a95b6661e6a0f4e3932aebe",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:02:47Z"
+    "built": "2026-12-05T04:48:40Z"
   },
   "addresses/VIC": {
     "path": "pmtiles/addresses/vic.pmtiles",
     "dataset": "addresses",
     "state": "VIC",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
-    "bytes": 231235062,
-    "sha256": "99e2c9f605eb36381d258d79be642625ebabaad95d6a8d9c5a13035afe08be02",
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 230247631,
+    "sha256": "6e998fa7a3bc0e9cc1df5f98065bd3fa3c6d381462601852592c581872a9d0e7",
     "source": "addresses/state=VIC/vic.parquet",
-    "source_sha256": "a959d64190716e87c3d92d4ab5eb12762c4f9bcd8494f205cf82b2a13ab209fb",
+    "source_sha256": "31f4f0860903d0758e467b0f5b8b5e364b9be2dbdb85b7be025e17322c5b2466",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:13:01Z"
+    "built": "2026-12-05T04:58:50Z"
   },
   "addresses/WA": {
     "path": "pmtiles/addresses/wa.pmtiles",
     "dataset": "addresses",
     "state": "WA",
-    "layers": [
-      "addresses"
-    ],
+    "layers": ["addresses"],
     "zooms": {
-      "addresses": [
-        14,
-        15
-      ]
+      "addresses": [14, 15]
     },
-    "fields": [
-      "state",
-      "address_id",
-      "address",
-      "legal_parcel_id"
-    ],
-    "bytes": 88140615,
-    "sha256": "b82630aeba9ba13a3b61b82ccccc0a10b1c0ade168a58fb0af75de36a0c58424",
+    "fields": ["state", "address_id", "address", "legal_parcel_id"],
+    "bytes": 87269353,
+    "sha256": "b82cf76fc046cc2f1d49efb7bc6996de8544d2afb3f284e4957bb1f49677c68c",
     "source": "addresses/state=WA/wa.parquet",
-    "source_sha256": "ea2a29a8b868955ff342642587ceaaf6f8d69b70fa8dc152718d06475ede6900",
+    "source_sha256": "0878ffbbc791a489b3d1f7cc5d295d556571eeeffad50ca3c6d2dde5fe1f9128",
     "tiles_md5": "03840fe0677690bd66776b8709e3a3d6",
-    "built": "2026-11-30T20:06:13Z"
+    "built": "2026-12-05T04:51:59Z"
   },
   "cadastre/ACT": {
     "path": "pmtiles/cadastre/act.pmtiles",
@@ -362,11 +272,20 @@
     "path": "pmtiles/gccsa/act.pmtiles",
     "dataset": "gccsa",
     "state": "ACT",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 6911,
     "sha256": "c7f837a9f5bccce3b8b58f2f6ddd2079491ad1d66056d28ddbf6ae449c02f158",
     "source": "gccsa/state=ACT/act.parquet",
@@ -378,11 +297,20 @@
     "path": "pmtiles/gccsa/nsw.pmtiles",
     "dataset": "gccsa",
     "state": "NSW",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 154244,
     "sha256": "a7d5bd311140a278e2dbbc5671b7f90bcc2abe1ed6287212cc6a9f0c5cf7f111",
     "source": "gccsa/state=NSW/nsw.parquet",
@@ -394,11 +322,20 @@
     "path": "pmtiles/gccsa/nt.pmtiles",
     "dataset": "gccsa",
     "state": "NT",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 154350,
     "sha256": "c708677930b83f985775a7ee9fe2c81230f4c5f03b769179e89e3f77fb9be422",
     "source": "gccsa/state=NT/nt.parquet",
@@ -410,11 +347,20 @@
     "path": "pmtiles/gccsa/ot.pmtiles",
     "dataset": "gccsa",
     "state": "OT",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 11265,
     "sha256": "d93898c838dfe5b6075f89e70d4cf5b7bae0ec7b7ce76628cb80c2008fb2c66b",
     "source": "gccsa/state=OT/ot.parquet",
@@ -426,11 +372,20 @@
     "path": "pmtiles/gccsa/qld.pmtiles",
     "dataset": "gccsa",
     "state": "QLD",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 252264,
     "sha256": "dcb94e95a04c31029db77244881f80b3a0b14d541f4d9bae81012fa207b5e62c",
     "source": "gccsa/state=QLD/qld.parquet",
@@ -442,11 +397,20 @@
     "path": "pmtiles/gccsa/sa.pmtiles",
     "dataset": "gccsa",
     "state": "SA",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 113787,
     "sha256": "5d1b15136fb507c58fcb9993517903931fd2bc5beba66a1138a3eaf8164f75a1",
     "source": "gccsa/state=SA/sa.parquet",
@@ -458,11 +422,20 @@
     "path": "pmtiles/gccsa/tas.pmtiles",
     "dataset": "gccsa",
     "state": "TAS",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 198770,
     "sha256": "0062ecaec8ef89f64f6a15b4e40b6e630388ab8efa63086c19aa3ef8b86a455c",
     "source": "gccsa/state=TAS/tas.parquet",
@@ -474,11 +447,20 @@
     "path": "pmtiles/gccsa/vic.pmtiles",
     "dataset": "gccsa",
     "state": "VIC",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 102372,
     "sha256": "6e1c84c580f195f3c013ec712838dac88a28ab4fd5397a6af6547e23045200e3",
     "source": "gccsa/state=VIC/vic.parquet",
@@ -490,11 +472,20 @@
     "path": "pmtiles/gccsa/wa.pmtiles",
     "dataset": "gccsa",
     "state": "WA",
-    "layers": ["gccsa"],
+    "layers": [
+      "gccsa"
+    ],
     "zooms": {
-      "gccsa": [2, 9]
+      "gccsa": [
+        2,
+        9
+      ]
     },
-    "fields": ["state", "gccsa_code", "gccsa_name"],
+    "fields": [
+      "state",
+      "gccsa_code",
+      "gccsa_name"
+    ],
     "bytes": 410289,
     "sha256": "803731cec79b605e97ef661eec459661e15e821d545030699966179e680ce654",
     "source": "gccsa/state=WA/wa.parquet",
@@ -948,11 +939,21 @@
     "path": "pmtiles/meshblocks/act.pmtiles",
     "dataset": "meshblocks",
     "state": "ACT",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 1876156,
     "sha256": "83e86e592a8466ffc4eafff7ca0125069083b0312e15c53b300e853a0b7f40aa",
     "source": "meshblocks/state=ACT/act.parquet",
@@ -964,11 +965,21 @@
     "path": "pmtiles/meshblocks/nsw.pmtiles",
     "dataset": "meshblocks",
     "state": "NSW",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 77067868,
     "sha256": "7c95652a772dbfb4e9a123aaf9ae8b3738f53129d77f7ea521006973ad26010d",
     "source": "meshblocks/state=NSW/nsw.parquet",
@@ -980,11 +991,21 @@
     "path": "pmtiles/meshblocks/nt.pmtiles",
     "dataset": "meshblocks",
     "state": "NT",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 8535407,
     "sha256": "64f6e947c954506a14ea64ffd176d9a2c10f47604fae00359d55a9daf6c8ab37",
     "source": "meshblocks/state=NT/nt.parquet",
@@ -996,11 +1017,21 @@
     "path": "pmtiles/meshblocks/ot.pmtiles",
     "dataset": "meshblocks",
     "state": "OT",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 153987,
     "sha256": "f73d62d0cdd154bb980f07fbb0f6ec87503a9cb6e8c16178441eb09a9f67a653",
     "source": "meshblocks/state=OT/ot.parquet",
@@ -1012,11 +1043,21 @@
     "path": "pmtiles/meshblocks/qld.pmtiles",
     "dataset": "meshblocks",
     "state": "QLD",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 56069052,
     "sha256": "a3899c7795d747749fc783e4154ae2aee651c3fde88f00187063cb3895c0ff1c",
     "source": "meshblocks/state=QLD/qld.parquet",
@@ -1028,11 +1069,21 @@
     "path": "pmtiles/meshblocks/sa.pmtiles",
     "dataset": "meshblocks",
     "state": "SA",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 19907813,
     "sha256": "194cc4aa521cbe607784de8b117c50f17b126bf22e4f8689fcff2b3b13edff89",
     "source": "meshblocks/state=SA/sa.parquet",
@@ -1044,11 +1095,21 @@
     "path": "pmtiles/meshblocks/tas.pmtiles",
     "dataset": "meshblocks",
     "state": "TAS",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 14827358,
     "sha256": "702c6377f1a33aa0ab99dda83a0f06b7b47355b44f5fd3f890d6e4fcc661fa0f",
     "source": "meshblocks/state=TAS/tas.parquet",
@@ -1060,11 +1121,21 @@
     "path": "pmtiles/meshblocks/vic.pmtiles",
     "dataset": "meshblocks",
     "state": "VIC",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 42215032,
     "sha256": "5e0fa1f326da837496cb3af91a3b17dd38b29753775a40b7c6b11716d5c96e00",
     "source": "meshblocks/state=VIC/vic.parquet",
@@ -1076,11 +1147,21 @@
     "path": "pmtiles/meshblocks/wa.pmtiles",
     "dataset": "meshblocks",
     "state": "WA",
-    "layers": ["meshblocks"],
+    "layers": [
+      "meshblocks"
+    ],
     "zooms": {
-      "meshblocks": [10, 14]
+      "meshblocks": [
+        10,
+        14
+      ]
     },
-    "fields": ["state", "mb_code", "mb_category", "sa2_name"],
+    "fields": [
+      "state",
+      "mb_code",
+      "mb_category",
+      "sa2_name"
+    ],
     "bytes": 37216804,
     "sha256": "162006ffe0ef85f53b239e1670c9b8cda2dbe56e472ac67dc33e8a9120d7b891",
     "source": "meshblocks/state=WA/wa.parquet",
@@ -1689,11 +1770,20 @@
     "path": "pmtiles/sa1/act.pmtiles",
     "dataset": "sa1",
     "state": "ACT",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 541917,
     "sha256": "d2e2b4426a778883cff52f3b7e9c6f3fdd3f4ac2058b4074369e17a3523be637",
     "source": "sa1/state=ACT/act.parquet",
@@ -1705,11 +1795,20 @@
     "path": "pmtiles/sa1/nsw.pmtiles",
     "dataset": "sa1",
     "state": "NSW",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 19824532,
     "sha256": "ca195dac17448b16ef04696e1e6165780f69bbda2fd51e703bbc61caf1045082",
     "source": "sa1/state=NSW/nsw.parquet",
@@ -1721,11 +1820,20 @@
     "path": "pmtiles/sa1/nt.pmtiles",
     "dataset": "sa1",
     "state": "NT",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 2730124,
     "sha256": "a6c9ab92efc1a05a94cd6ebd33609a2f957cacc7cd1b857958ff98114f61e7b4",
     "source": "sa1/state=NT/nt.parquet",
@@ -1737,11 +1845,20 @@
     "path": "pmtiles/sa1/ot.pmtiles",
     "dataset": "sa1",
     "state": "OT",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 80730,
     "sha256": "0323a097591219e912ce0a3ebf23edff2eb0d81017cde6648c5e46bc5922c77c",
     "source": "sa1/state=OT/ot.parquet",
@@ -1753,11 +1870,20 @@
     "path": "pmtiles/sa1/qld.pmtiles",
     "dataset": "sa1",
     "state": "QLD",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 14676978,
     "sha256": "42233aca0ddd2ecbb313ccf43d1a22d1b1fbefea16012e6fc896b8b1c21b00da",
     "source": "sa1/state=QLD/qld.parquet",
@@ -1769,11 +1895,20 @@
     "path": "pmtiles/sa1/sa.pmtiles",
     "dataset": "sa1",
     "state": "SA",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 4481920,
     "sha256": "aa5b5cce86b451280c768ca0d761ad58a1714bed362de7567aa1b929171c84f2",
     "source": "sa1/state=SA/sa.parquet",
@@ -1785,11 +1920,20 @@
     "path": "pmtiles/sa1/tas.pmtiles",
     "dataset": "sa1",
     "state": "TAS",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 4144885,
     "sha256": "c1cee5d5be919442c8946bec2e068f264067d86edfbd932cfc841b68afff2934",
     "source": "sa1/state=TAS/tas.parquet",
@@ -1801,11 +1945,20 @@
     "path": "pmtiles/sa1/vic.pmtiles",
     "dataset": "sa1",
     "state": "VIC",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 10690766,
     "sha256": "28ea1a791d8f16cf934769570b91fb160d13253578ecb0c0bce158057bde2540",
     "source": "sa1/state=VIC/vic.parquet",
@@ -1817,11 +1970,20 @@
     "path": "pmtiles/sa1/wa.pmtiles",
     "dataset": "sa1",
     "state": "WA",
-    "layers": ["sa1"],
+    "layers": [
+      "sa1"
+    ],
     "zooms": {
-      "sa1": [8, 13]
+      "sa1": [
+        8,
+        13
+      ]
     },
-    "fields": ["state", "sa1_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa1_code",
+      "sa2_name"
+    ],
     "bytes": 8870527,
     "sha256": "1add60f2b1eaad7d49019f518e4673aef6367a8fc89ef9bfaddaba607d55e8d7",
     "source": "sa1/state=WA/wa.parquet",
@@ -1833,11 +1995,20 @@
     "path": "pmtiles/sa2/act.pmtiles",
     "dataset": "sa2",
     "state": "ACT",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 149781,
     "sha256": "f25cc8949715f39fe64c4dfc4e08a5842f4e8488e6df57f3ea59f2f11229a33e",
     "source": "sa2/state=ACT/act.parquet",
@@ -1849,11 +2020,20 @@
     "path": "pmtiles/sa2/nsw.pmtiles",
     "dataset": "sa2",
     "state": "NSW",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 4589735,
     "sha256": "f003d6accdfaab041f6e7cfa62b9b72b67c9bff2af2ac9284fc6121262397ea2",
     "source": "sa2/state=NSW/nsw.parquet",
@@ -1865,11 +2045,20 @@
     "path": "pmtiles/sa2/nt.pmtiles",
     "dataset": "sa2",
     "state": "NT",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 1041267,
     "sha256": "1f943c4da30fce595e6aa0e8daeebb532f24dc71d188e361c5f9ce0ae9150d37",
     "source": "sa2/state=NT/nt.parquet",
@@ -1881,11 +2070,20 @@
     "path": "pmtiles/sa2/ot.pmtiles",
     "dataset": "sa2",
     "state": "OT",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 43375,
     "sha256": "3278f6ef492951c5d42c66c51a52a0bbf020bc8d8a59d869d607a46fad5059c3",
     "source": "sa2/state=OT/ot.parquet",
@@ -1897,11 +2095,20 @@
     "path": "pmtiles/sa2/qld.pmtiles",
     "dataset": "sa2",
     "state": "QLD",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 3990754,
     "sha256": "ae0fac346c3cf3048c0809400ad9aabe5bf86ad8f9c79ba2a51d6bf06191b92e",
     "source": "sa2/state=QLD/qld.parquet",
@@ -1913,11 +2120,20 @@
     "path": "pmtiles/sa2/sa.pmtiles",
     "dataset": "sa2",
     "state": "SA",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 1303767,
     "sha256": "eeafdbca07369279484cb4b59d80daa58c8cbbc3f22d9b7c7f800c577b6007e5",
     "source": "sa2/state=SA/sa.parquet",
@@ -1929,11 +2145,20 @@
     "path": "pmtiles/sa2/tas.pmtiles",
     "dataset": "sa2",
     "state": "TAS",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 1612043,
     "sha256": "9df49d1f7419228d0683dd53ba228fb6cd7c092904b85333a08675b83a8e6ea0",
     "source": "sa2/state=TAS/tas.parquet",
@@ -1945,11 +2170,20 @@
     "path": "pmtiles/sa2/vic.pmtiles",
     "dataset": "sa2",
     "state": "VIC",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 2425290,
     "sha256": "c4de0ad98ed859cf6f7cf5acd2ff0d0e05f9f90c5ac914e76fce0a42f4980d40",
     "source": "sa2/state=VIC/vic.parquet",
@@ -1961,11 +2195,20 @@
     "path": "pmtiles/sa2/wa.pmtiles",
     "dataset": "sa2",
     "state": "WA",
-    "layers": ["sa2"],
+    "layers": [
+      "sa2"
+    ],
     "zooms": {
-      "sa2": [5, 12]
+      "sa2": [
+        5,
+        12
+      ]
     },
-    "fields": ["state", "sa2_code", "sa2_name"],
+    "fields": [
+      "state",
+      "sa2_code",
+      "sa2_name"
+    ],
     "bytes": 2821784,
     "sha256": "a56fb8b1269342e35afded997c2dc1f38039091dca9a176fee77a98c12b6e290",
     "source": "sa2/state=WA/wa.parquet",
@@ -1977,11 +2220,20 @@
     "path": "pmtiles/sa3/act.pmtiles",
     "dataset": "sa3",
     "state": "ACT",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 34048,
     "sha256": "5a0b8d4d383ac861d2adbdc168cacfdd11400745bcb16a68f60d8fa201462dd0",
     "source": "sa3/state=ACT/act.parquet",
@@ -1993,11 +2245,20 @@
     "path": "pmtiles/sa3/nsw.pmtiles",
     "dataset": "sa3",
     "state": "NSW",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 1541765,
     "sha256": "d972bb44d87373dc20d42e924b822093efc699a6f2180e330a53b9c24f83b06c",
     "source": "sa3/state=NSW/nsw.parquet",
@@ -2009,11 +2270,20 @@
     "path": "pmtiles/sa3/nt.pmtiles",
     "dataset": "sa3",
     "state": "NT",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 488057,
     "sha256": "fd00f5beff5f4622db5010844e31e78d2469fe4ad9750b10463031aa4770b68f",
     "source": "sa3/state=NT/nt.parquet",
@@ -2025,11 +2295,20 @@
     "path": "pmtiles/sa3/ot.pmtiles",
     "dataset": "sa3",
     "state": "OT",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 27059,
     "sha256": "024de82dd0d0bd265fbd8426960f75ef2b2ce17133c9821ee5d8e247272ec974",
     "source": "sa3/state=OT/ot.parquet",
@@ -2041,11 +2320,20 @@
     "path": "pmtiles/sa3/qld.pmtiles",
     "dataset": "sa3",
     "state": "QLD",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 1465345,
     "sha256": "3b3fd2dea82de058bd1c9cfcc145b672117c1041fa0e3aa3f1371d6d6e29a9eb",
     "source": "sa3/state=QLD/qld.parquet",
@@ -2057,11 +2345,20 @@
     "path": "pmtiles/sa3/sa.pmtiles",
     "dataset": "sa3",
     "state": "SA",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 506024,
     "sha256": "b2fdd608e9a0891204c444caed74f8bfc670bd0b28dd7da325902b8e39dc3f4c",
     "source": "sa3/state=SA/sa.parquet",
@@ -2073,11 +2370,20 @@
     "path": "pmtiles/sa3/tas.pmtiles",
     "dataset": "sa3",
     "state": "TAS",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 748651,
     "sha256": "96158d8ec7909ddf50d96d4a5bf9a0c61468e686892d866787218ff31e42e2b8",
     "source": "sa3/state=TAS/tas.parquet",
@@ -2089,11 +2395,20 @@
     "path": "pmtiles/sa3/vic.pmtiles",
     "dataset": "sa3",
     "state": "VIC",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 815764,
     "sha256": "693a4364eb9ee9b72b963a567ea9020872e89d9f5a949ee233a41c7e63cc6ceb",
     "source": "sa3/state=VIC/vic.parquet",
@@ -2105,11 +2420,20 @@
     "path": "pmtiles/sa3/wa.pmtiles",
     "dataset": "sa3",
     "state": "WA",
-    "layers": ["sa3"],
+    "layers": [
+      "sa3"
+    ],
     "zooms": {
-      "sa3": [4, 11]
+      "sa3": [
+        4,
+        11
+      ]
     },
-    "fields": ["state", "sa3_code", "sa3_name"],
+    "fields": [
+      "state",
+      "sa3_code",
+      "sa3_name"
+    ],
     "bytes": 1279925,
     "sha256": "5839089a480a9d0ff354b84cf71c3c7645fe94d9198a01875e7a36fb9a8ffded",
     "source": "sa3/state=WA/wa.parquet",
@@ -2121,11 +2445,20 @@
     "path": "pmtiles/sa4/act.pmtiles",
     "dataset": "sa4",
     "state": "ACT",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 10130,
     "sha256": "c5ca05a5b0f5be03126eac5df5a7ddbe570182976b3d765f5ead73a18c94d989",
     "source": "sa4/state=ACT/act.parquet",
@@ -2137,11 +2470,20 @@
     "path": "pmtiles/sa4/nsw.pmtiles",
     "dataset": "sa4",
     "state": "NSW",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 616700,
     "sha256": "2929c04aeeef10ab19201d570a4b3c6fafb2e95da6b9253656d1bb03f62b546a",
     "source": "sa4/state=NSW/nsw.parquet",
@@ -2153,11 +2495,20 @@
     "path": "pmtiles/sa4/nt.pmtiles",
     "dataset": "sa4",
     "state": "NT",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 246303,
     "sha256": "03b4637dd411638b8bac709506eba57026123e6bb5791ddc890867a80bfca12a",
     "source": "sa4/state=NT/nt.parquet",
@@ -2169,11 +2520,20 @@
     "path": "pmtiles/sa4/ot.pmtiles",
     "dataset": "sa4",
     "state": "OT",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 17133,
     "sha256": "58d19671d957ddda764ca97e8c685932856add17ac647af9f02e90d835a1979c",
     "source": "sa4/state=OT/ot.parquet",
@@ -2185,11 +2545,20 @@
     "path": "pmtiles/sa4/qld.pmtiles",
     "dataset": "sa4",
     "state": "QLD",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 641764,
     "sha256": "8e736a7a2426512c8836d0aa9eda3aa5e54f4163e4df7897a368ac20f8f62ca3",
     "source": "sa4/state=QLD/qld.parquet",
@@ -2201,11 +2570,20 @@
     "path": "pmtiles/sa4/sa.pmtiles",
     "dataset": "sa4",
     "state": "SA",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 232606,
     "sha256": "765beaa398148cbd358b6c5cf27c30d1cc5ec1c4f3b97b7659645f553dabdc01",
     "source": "sa4/state=SA/sa.parquet",
@@ -2217,11 +2595,20 @@
     "path": "pmtiles/sa4/tas.pmtiles",
     "dataset": "sa4",
     "state": "TAS",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 384946,
     "sha256": "88506185d52b3a08b1292455ccc041de663299c47389931a189847f0be8c993d",
     "source": "sa4/state=TAS/tas.parquet",
@@ -2233,11 +2620,20 @@
     "path": "pmtiles/sa4/vic.pmtiles",
     "dataset": "sa4",
     "state": "VIC",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 319495,
     "sha256": "5a7eb769b96331ca63f51f6fba817d401b0c911cdf0244820afb83e81af75b8c",
     "source": "sa4/state=VIC/vic.parquet",
@@ -2249,11 +2645,20 @@
     "path": "pmtiles/sa4/wa.pmtiles",
     "dataset": "sa4",
     "state": "WA",
-    "layers": ["sa4"],
+    "layers": [
+      "sa4"
+    ],
     "zooms": {
-      "sa4": [3, 10]
+      "sa4": [
+        3,
+        10
+      ]
     },
-    "fields": ["state", "sa4_code", "sa4_name"],
+    "fields": [
+      "state",
+      "sa4_code",
+      "sa4_name"
+    ],
     "bytes": 727356,
     "sha256": "0133fb916e7d4b48141ed7578f690c987fb5fc08d92e9e1c4ae113db05f17007",
     "source": "sa4/state=WA/wa.parquet",

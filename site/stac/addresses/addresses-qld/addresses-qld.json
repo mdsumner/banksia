@@ -18,9 +18,9 @@
   "bbox": [138.000142, -29.167548, 153.55074, -9.22999],
   "properties": {
     "title": "Addresses: Queensland",
-    "description": "Addresses: Queensland: 3,328,715 addresses, harvested 2026-11-30 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
-    "datetime": "2026-11-30T19:50:30Z",
-    "updated": "2026-11-30T19:50:30Z",
+    "description": "Addresses: Queensland: 3,328,715 addresses, harvested 2026-12-05 from https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf (matching, the service's own count; no repeated `ADDRESS_DETAIL_PID`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing, Geoscape Australia.",
+    "datetime": "2026-12-05T04:34:13Z",
+    "updated": "2026-12-05T04:34:13Z",
     "license": "other",
     "table:primary_geometry": "geometry"
   },
@@ -81,8 +81,8 @@
       "type": "application/vnd.apache.parquet",
       "title": "qld.parquet (GeoParquet)",
       "roles": ["data"],
-      "file:size": 168833315,
-      "file:checksum": "1220c2dbfcd0786dcb963df88f77e2b994636b634ce4972f14a77fa3dc83de50853b",
+      "file:size": 171071229,
+      "file:checksum": "12208099a149de69177e9f1b793eefc1ea0d9c47d09dce266e5da9e8cbf80e7f5331",
       "proj:code": "EPSG:7844",
       "proj:bbox": [138.000142, -29.167548, 153.55074, -9.22999],
       "table:row_count": 3328715,
@@ -240,6 +240,14 @@
           "type": "date"
         },
         {
+          "name": "MB_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "MB_MATCH_CODE",
+          "type": "string"
+        },
+        {
           "name": "geometry",
           "type": "binary",
           "description": "WKB, GDA2020 (EPSG:7844)"
@@ -265,8 +273,8 @@
       "type": "application/vnd.pmtiles",
       "title": "Addresses: Queensland (vector tiles, layers addresses)",
       "roles": ["visual"],
-      "file:size": 182881572,
-      "file:checksum": "12204e1e720f195cf8007076d92b00895a256c7e14f767b4af13519dd9c22d7bb4ce"
+      "file:size": 182680344,
+      "file:checksum": "12208e56cac2fa7bc9a28e61189a751aa07cbf7c6055712c68edcbb6dbddfef045b5"
     }
   },
   "collection": "addresses"

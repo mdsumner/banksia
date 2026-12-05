@@ -47,6 +47,9 @@
 ##            create_tables_ansi.sql gives them, then flattened by G-NAF's own
 ##            address_view.sql, run as it ships (one row per address with
 ##            CONFIDENCE > -1; its column names), the default geocode as a point.
+##            Two columns are added from G-NAF's own tables: MB_CODE_2026, the
+##            address's ABS 2026 mesh block, and MB_MATCH_CODE, how it was
+##            allocated (1 parcel level ... 5 locality level).
 ##            The service count is the state's ADDRESS_DETAIL rows with
 ##            CONFIDENCE > -1. Points stay points (not promoted to multi).
 ##
@@ -404,7 +407,14 @@ harvest_kml <- function(s) {
 
 ## ---- G-NAF: one state's tables, flattened by G-NAF's own ADDRESS_VIEW ------
 
-GNAF_STATE_TABLES <- c("ADDRESS_DETAIL", "ADDRESS_DEFAULT_GEOCODE", "STREET_LOCALITY", "LOCALITY", "STATE")
+GNAF_STATE_TABLES <- c("ADDRESS_DETAIL", "ADDRESS_DEFAULT_GEOCODE", "STREET_LOCALITY", "LOCALITY", "STATE",
+                       "ADDRESS_MESH_BLOCK_2026", "MB_2026")
+## create_tables_ansi.sql stops at the 2021 mesh blocks: the 2026 tables (G-NAF from August 2026)
+## as their files name the columns. Used only while the script has no definition of its own.
+GNAF_TYPES_2026 <- list(
+  ADDRESS_MESH_BLOCK_2026 = c(ADDRESS_MESH_BLOCK_PID_2026 = "VARCHAR", DATE_CREATED = "DATE", DATE_RETIRED = "DATE",
+                              ADDRESS_DETAIL_PID = "VARCHAR", MB_MATCH_CODE = "VARCHAR", MB_PID_2026 = "VARCHAR"),
+  MB_2026 = c(MB_PID_2026 = "VARCHAR", DATE_CREATED = "DATE", DATE_RETIRED = "DATE", MB_CODE_2026 = "VARCHAR"))
 GNAF_AUT_TABLES <- c("FLAT_TYPE_AUT", "LEVEL_TYPE_AUT", "STREET_SUFFIX_AUT", "STREET_CLASS_AUT",
                      "STREET_TYPE_AUT", "GEOCODE_TYPE_AUT", "GEOCODED_LEVEL_TYPE_AUT")
 
@@ -443,7 +453,7 @@ gnaf_con <- function(s) {
   con <- DBI::dbConnect(duckdb::duckdb())
   for (t in c(GNAF_STATE_TABLES, GNAF_AUT_TABLES)) {
     f <- file.path(d, if (t %in% GNAF_STATE_TABLES) sprintf("%s_%s_psv.psv", s$state, t) else sprintf("Authority_Code_%s_psv.psv", t))
-    ty <- types[[t]]
+    ty <- if (!is.null(types[[t]])) types[[t]] else GNAF_TYPES_2026[[t]]
     if (is.null(ty) || anyNA(ty)) stop(t, ": no usable definition in create_tables_ansi.sql")
     head <- strsplit(readLines(f, n = 1L, warn = FALSE), "|", fixed = TRUE)[[1]]
     if (!identical(toupper(head), names(ty))) stop(t, ": the file's columns differ from create_tables_ansi.sql")
@@ -465,7 +475,14 @@ harvest_gnaf <- function(s) {
   DBI::dbExecute(con, paste(readLines(attr(con, "view"), warn = FALSE), collapse = "\n"))
   DBI::dbExecute(con, "INSTALL spatial; LOAD spatial;")
   tab <- file.path(stage_dir(s), "table.parquet")
-  DBI::dbExecute(con, sprintf("COPY (SELECT *, ST_Point(LONGITUDE, LATITUDE) AS geometry FROM ADDRESS_VIEW) TO '%s' (FORMAT parquet)", tab))
+  ## the address's current 2026 mesh block: one per address, so the join adds no rows (the log's
+  ## rows and distinct keys show it)
+  DBI::dbExecute(con, sprintf(paste(
+    "COPY (SELECT v.*, mb.MB_CODE_2026, amb.MB_MATCH_CODE, ST_Point(v.LONGITUDE, v.LATITUDE) AS geometry",
+    "FROM ADDRESS_VIEW v",
+    "LEFT JOIN ADDRESS_MESH_BLOCK_2026 amb ON amb.ADDRESS_DETAIL_PID = v.ADDRESS_DETAIL_PID AND amb.DATE_RETIRED IS NULL",
+    "LEFT JOIN MB_2026 mb ON mb.MB_PID_2026 = amb.MB_PID_2026 AND mb.DATE_RETIRED IS NULL)",
+    "TO '%s' (FORMAT parquet)"), tab))
   s$dsn <- tab; s$layer <- NA
   harvest_file(s, multi = FALSE)
 }

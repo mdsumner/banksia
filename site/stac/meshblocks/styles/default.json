@@ -1,0 +1,639 @@
+{
+  "version": 8,
+  "name": "Mesh Blocks by category",
+  "metadata": {
+    "legend": [
+      {
+        "label": "Residential",
+        "value": "Residential",
+        "color": "#f4a6a6"
+      },
+      {
+        "label": "Commercial",
+        "value": "Commercial",
+        "color": "#4a7fd6"
+      },
+      {
+        "label": "Industrial",
+        "value": "Industrial",
+        "color": "#6a3d9a"
+      },
+      {
+        "label": "Education",
+        "value": "Education",
+        "color": "#f1c232"
+      },
+      {
+        "label": "Hospital/Medical",
+        "value": "Hospital/Medical",
+        "color": "#e31a1c"
+      },
+      {
+        "label": "Parkland",
+        "value": "Parkland",
+        "color": "#7fbf7b"
+      },
+      {
+        "label": "Water",
+        "value": "Water",
+        "color": "#6baed6"
+      },
+      {
+        "label": "Transport",
+        "value": "Transport",
+        "color": "#969696"
+      },
+      {
+        "label": "Primary Production",
+        "value": "Primary Production",
+        "color": "#e8e3a3"
+      },
+      {
+        "label": "Other",
+        "value": "Other",
+        "color": "#d9d9d9"
+      }
+    ],
+    "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+  },
+  "sources": {
+    "act": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/act.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "nsw": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/nsw.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "nt": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/nt.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "ot": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/ot.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "qld": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/qld.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "sa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/sa.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "tas": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/tas.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "vic": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/vic.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    },
+    "wa": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/wa.pmtiles",
+      "attribution": "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "act-meshblocks-fill",
+      "type": "fill",
+      "source": "act",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "act-meshblocks-line",
+      "type": "line",
+      "source": "act",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "nsw-meshblocks-fill",
+      "type": "fill",
+      "source": "nsw",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "nsw-meshblocks-line",
+      "type": "line",
+      "source": "nsw",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "nt-meshblocks-fill",
+      "type": "fill",
+      "source": "nt",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "nt-meshblocks-line",
+      "type": "line",
+      "source": "nt",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "ot-meshblocks-fill",
+      "type": "fill",
+      "source": "ot",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "ot-meshblocks-line",
+      "type": "line",
+      "source": "ot",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "qld-meshblocks-fill",
+      "type": "fill",
+      "source": "qld",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "qld-meshblocks-line",
+      "type": "line",
+      "source": "qld",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "sa-meshblocks-fill",
+      "type": "fill",
+      "source": "sa",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "sa-meshblocks-line",
+      "type": "line",
+      "source": "sa",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "tas-meshblocks-fill",
+      "type": "fill",
+      "source": "tas",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "tas-meshblocks-line",
+      "type": "line",
+      "source": "tas",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "vic-meshblocks-fill",
+      "type": "fill",
+      "source": "vic",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "vic-meshblocks-line",
+      "type": "line",
+      "source": "vic",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "wa-meshblocks-fill",
+      "type": "fill",
+      "source": "wa",
+      "source-layer": "meshblocks",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "mb_category"
+          ],
+          "Residential",
+          "#f4a6a6",
+          "Commercial",
+          "#4a7fd6",
+          "Industrial",
+          "#6a3d9a",
+          "Education",
+          "#f1c232",
+          "Hospital/Medical",
+          "#e31a1c",
+          "Parkland",
+          "#7fbf7b",
+          "Water",
+          "#6baed6",
+          "Transport",
+          "#969696",
+          "Primary Production",
+          "#e8e3a3",
+          "Other",
+          "#d9d9d9",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "wa-meshblocks-line",
+      "type": "line",
+      "source": "wa",
+      "source-layer": "meshblocks",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.1,
+          15,
+          0.8
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "sa1-nt",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [129.000448, -25.998604],
+        [137.999061, -25.998604],
+        [137.999061, -10.905904],
+        [129.000448, -10.905904],
+        [129.000448, -25.998604]
+      ]
+    ]
+  },
+  "bbox": [129.000448, -25.998604, 137.999061, -10.905904],
+  "properties": {
+    "title": "Statistical Areas Level 1: Northern Territory",
+    "description": "Statistical Areas Level 1: Northern Territory: 649 SA1s, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-1 (matching, the service's own count; no repeated `SA1_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:27Z",
+    "updated": "2026-12-04T01:10:27Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 1"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 1"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-1",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#sa1%2Fstate%3DNT%2Fnt.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa1/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 1: Northern Territory (vector tiles)",
+      "pmtiles:layers": ["sa1"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa1/state=NT/nt.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "nt.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 1196984,
+      "file:checksum": "12203b8d007d2d8b45fa9240e6de910691c7511b3cf6352f905abf5f320b0b1eef68",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [129.000448, -25.998604, 137.999061, -10.905904],
+      "table:row_count": 649,
+      "table:columns": [
+        {
+          "name": "SA1_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Statistical Areas Level 1: Northern Territory (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 3806,
+      "file:checksum": "122029da700b5d09cc7faca6099137b244e3f82a7bb66bdd822ca402a542e88bf693"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa1/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 1: Northern Territory (vector tiles, layers sa1)",
+      "roles": ["visual"],
+      "file:size": 2730124,
+      "file:checksum": "1220a6c9ab92efc1a05a94cd6ebd33609a2f957cacc7cd1b857958ff98114f61e7b4"
+    }
+  },
+  "collection": "sa1"
+}

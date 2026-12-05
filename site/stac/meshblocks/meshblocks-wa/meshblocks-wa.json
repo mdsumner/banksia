@@ -1,0 +1,187 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "meshblocks-wa",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [112.921125, -35.191995],
+        [129.001928, -35.191995],
+        [129.001928, -13.68869],
+        [112.921125, -13.68869],
+        [112.921125, -35.191995]
+      ]
+    ]
+  },
+  "bbox": [112.921125, -35.191995, 129.001928, -13.68869],
+  "properties": {
+    "title": "Mesh Blocks: Western Australia",
+    "description": "Mesh Blocks: Western Australia: 44,085 mesh blocks, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks (matching, the service's own count; no repeated `MB_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:13Z",
+    "updated": "2026-12-04T01:10:13Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Mesh Blocks"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Mesh Blocks"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#meshblocks%2Fstate%3DWA%2Fwa.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks: Western Australia (vector tiles)",
+      "pmtiles:layers": ["meshblocks"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/meshblocks/state=WA/wa.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "wa.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 18230162,
+      "file:checksum": "1220cefe94c8a6c99fead16d88dba2f8a5cf8842b9e577a85c0e4c8e834ddbd0b9c9",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [112.921125, -35.191995, 129.001928, -13.68869],
+      "table:row_count": 44085,
+      "table:columns": [
+        {
+          "name": "MB_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "MB_CATEGORY_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA1_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Mesh Blocks: Western Australia (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 12450,
+      "file:checksum": "1220fa4afb2b9e47d8710cabfd9a03ffab30e359d95f6a21094198dd21760f20d04b"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/meshblocks/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mesh Blocks: Western Australia (vector tiles, layers meshblocks)",
+      "roles": ["visual"],
+      "file:size": 37216804,
+      "file:checksum": "1220162006ffe0ef85f53b239e1670c9b8cda2dbe56e472ac67dc33e8a9120d7b891"
+    }
+  },
+  "collection": "meshblocks"
+}

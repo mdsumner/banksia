@@ -1,0 +1,436 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "gccsa",
+  "title": "Greater Capital City Statistical Areas",
+  "description": "Greater Capital City Statistical Areas (each capital's labour market, and the rest of its state), of the Australian Statistical Geography Standard (ASGS) Edition 4 (2026), the Australian Bureau of Statistics' areas for the 2026 Census and its other statistics, one GeoParquet per state with the ABS's own fields, GDA2020; each area also carries the codes and names of the larger areas it lies in. 34 GCCSAs in 9 files (ACT, NSW, NT, OT, QLD, SA, TAS, VIC, WA): one item per file, each with its own columns. The `core_view` asset is a DuckDB view giving every state the same columns. Licences: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4; attribute each custodian (see the README).",
+  "keywords": [
+    "Australia",
+    "gccsa",
+    "GCCSAs",
+    "GDA2020",
+    "GeoParquet",
+    "ACT",
+    "NSW",
+    "NT",
+    "OT",
+    "QLD",
+    "SA",
+    "TAS",
+    "VIC",
+    "WA"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "description": "Custodian of the ACT data (CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4)."
+    },
+    {
+      "name": "banksia",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/mdsumner/banksia",
+      "description": "Harvested each source by key from its public service or file into GeoParquet, GDA2020; wrote the core views."
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          96.816952,
+          -43.740497,
+          167.998039,
+          -9.142163
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-04T01:10:45Z",
+          "2026-12-04T01:10:49Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-04T01:10:49Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Greater Capital City Statistical Areas documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, ACT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, NSW: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, NT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, OT: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, QLD: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, SA: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, TAS: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, VIC: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source, WA: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/?d=gccsa",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples (DuckDB, GDAL, R, Python, QGIS)"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-act/gccsa-act.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: Australian Capital Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-nsw/gccsa-nsw.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: New South Wales"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-nt/gccsa-nt.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: Northern Territory"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-ot/gccsa-ot.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: Other Territories"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-qld/gccsa-qld.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: Queensland"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-sa/gccsa-sa.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: South Australia"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-tas/gccsa-tas.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: Tasmania"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-vic/gccsa-vic.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: Victoria"
+    },
+    {
+      "rel": "item",
+      "href": "./gccsa-wa/gccsa-wa.json",
+      "type": "application/geo+json",
+      "title": "Greater Capital City Statistical Areas: Western Australia"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas ACT (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas NSW (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas NT (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas OT (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas QLD (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas SA (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas TAS (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas VIC (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas WA (vector tiles)",
+      "pmtiles:layers": [
+        "gccsa"
+      ]
+    }
+  ],
+  "assets": {
+    "core_view": {
+      "href": "https://data.source.coop/mdsumner/banksia/gccsa/gccsa_core.sql",
+      "type": "application/sql",
+      "title": "DuckDB view: the same core columns for every state (gccsa_core.sql)",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 2732,
+      "file:checksum": "122097c3e586d2d5739bcb74f9bde046e9f605edb4f7b3b428aecade0d12e02970a6"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Greater Capital City Statistical Areas (preview)",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 13896,
+      "file:checksum": "1220eb5aab9076ceb9bc9572f2be485bd98b332a751531134231845df6b1117c535b"
+    },
+    "tiles-act": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/act.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas ACT (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 6911,
+      "file:checksum": "1220c7f837a9f5bccce3b8b58f2f6ddd2079491ad1d66056d28ddbf6ae449c02f158"
+    },
+    "tiles-nsw": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas NSW (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 154244,
+      "file:checksum": "1220a7d5bd311140a278e2dbbc5671b7f90bcc2abe1ed6287212cc6a9f0c5cf7f111"
+    },
+    "tiles-nt": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas NT (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 154350,
+      "file:checksum": "1220c708677930b83f985775a7ee9fe2c81230f4c5f03b769179e89e3f77fb9be422"
+    },
+    "tiles-ot": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas OT (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 11265,
+      "file:checksum": "1220d93898c838dfe5b6075f89e70d4cf5b7bae0ec7b7ce76628cb80c2008fb2c66b"
+    },
+    "tiles-qld": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/qld.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas QLD (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 252264,
+      "file:checksum": "1220dcb94e95a04c31029db77244881f80b3a0b14d541f4d9bae81012fa207b5e62c"
+    },
+    "tiles-sa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/sa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas SA (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 113787,
+      "file:checksum": "12205d1b15136fb507c58fcb9993517903931fd2bc5beba66a1138a3eaf8164f75a1"
+    },
+    "tiles-tas": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas TAS (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 198770,
+      "file:checksum": "12200062ecaec8ef89f64f6a15b4e40b6e630388ab8efa63086c19aa3ef8b86a455c"
+    },
+    "tiles-vic": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/vic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas VIC (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 102372,
+      "file:checksum": "12206e1c84c580f195f3c013ec712838dac88a28ab4fd5397a6af6547e23045200e3"
+    },
+    "tiles-wa": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/wa.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas WA (vector tiles, layers gccsa)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 410289,
+      "file:checksum": "1220803731cec79b605e97ef661eec459661e15e821d545030699966179e680ce654"
+    },
+    "style-default": {
+      "href": "./styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Greater Capital City Statistical Areas by state",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 12756,
+      "file:checksum": "12206fe9e86e4e1aa0498f993828f8a99bdcc67394301e09133f80b158e761ea0871"
+    },
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 33912,
+      "file:checksum": "12200410e156604d0659b205d1c4f19fbeeb89ebadcc548abf55965c79a641a1eebc"
+    }
+  }
+}

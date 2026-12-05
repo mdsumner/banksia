@@ -1,0 +1,151 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "gccsa-nt",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [129.000448, -25.998604],
+        [137.999061, -25.998604],
+        [137.999061, -10.905904],
+        [129.000448, -10.905904],
+        [129.000448, -25.998604]
+      ]
+    ]
+  },
+  "bbox": [129.000448, -25.998604, 137.999061, -10.905904],
+  "properties": {
+    "title": "Greater Capital City Statistical Areas: Northern Territory",
+    "description": "Greater Capital City Statistical Areas: Northern Territory: 4 GCCSAs, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas (matching, the service's own count; no repeated `GCCSA_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:48Z",
+    "updated": "2026-12-04T01:10:48Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Greater Capital City Statistical Areas"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Greater Capital City Statistical Areas"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#gccsa%2Fstate%3DNT%2Fnt.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas: Northern Territory (vector tiles)",
+      "pmtiles:layers": ["gccsa"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/gccsa/state=NT/nt.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "nt.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 728924,
+      "file:checksum": "12205c418242710f15cd26ded07d180bfe8f2cf81f4dc1a9d5201be28f84d976e5a6",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [129.000448, -25.998604, 137.999061, -10.905904],
+      "table:row_count": 4,
+      "table:columns": [
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Greater Capital City Statistical Areas: Northern Territory (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 7198,
+      "file:checksum": "1220da8cd9c07851d543c317572308a9a2ce29da2e98c4f798ae29daac9af8b6eb1d"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/gccsa/nt.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Greater Capital City Statistical Areas: Northern Territory (vector tiles, layers gccsa)",
+      "roles": ["visual"],
+      "file:size": 154350,
+      "file:checksum": "1220c708677930b83f985775a7ee9fe2c81230f4c5f03b769179e89e3f77fb9be422"
+    }
+  },
+  "collection": "gccsa"
+}

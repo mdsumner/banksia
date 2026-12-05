@@ -1,0 +1,179 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "sa1-tas",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [143.818929, -43.740497],
+        [148.498679, -43.740497],
+        [148.498679, -39.203649],
+        [143.818929, -39.203649],
+        [143.818929, -43.740497]
+      ]
+    ]
+  },
+  "bbox": [143.818929, -43.740497, 148.498679, -39.203649],
+  "properties": {
+    "title": "Statistical Areas Level 1: Tasmania",
+    "description": "Statistical Areas Level 1: Tasmania: 1,486 SA1s, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-1 (matching, the service's own count; no repeated `SA1_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:26Z",
+    "updated": "2026-12-04T01:10:26Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 1"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 1"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-1",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#sa1%2Fstate%3DTAS%2Ftas.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa1/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 1: Tasmania (vector tiles)",
+      "pmtiles:layers": ["sa1"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa1/state=TAS/tas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "tas.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 12031127,
+      "file:checksum": "1220d3993ed3a650ad56d2a0ce1fb6ddc00d6c8de927d726d9bf092f5f7eae79e8c4",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [143.818929, -43.740497, 148.498679, -39.203649],
+      "table:row_count": 1486,
+      "table:columns": [
+        {
+          "name": "SA1_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Statistical Areas Level 1: Tasmania (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 4634,
+      "file:checksum": "1220218461d1ebdbe5cb2a4ec273c5008c52d7ec1279536d31422bc1516635fd43c7"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa1/tas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 1: Tasmania (vector tiles, layers sa1)",
+      "roles": ["visual"],
+      "file:size": 4144885,
+      "file:checksum": "1220c1cee5d5be919442c8946bec2e068f264067d86edfbd932cfc841b68afff2934"
+    }
+  },
+  "collection": "sa1"
+}

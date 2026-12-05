@@ -96,6 +96,10 @@ jobs:
             id: "^lgas/"
           - dataset: protected      # CAPAD: every two years, so most months this redoes the same release
             id: "^protected/"
+          - dataset: asgs           # the ABS's statistical areas: six datasets (one per level) from one GeoPackage, fixed
+            id: "^(meshblocks|sa1|sa2|sa3|sa4|gccsa)/"     # for the edition (2026-2031), so most months this redoes the same file
+            match: "meshblocks|sa[1-4]|gccsa"
+            datasets: "meshblocks sa1 sa2 sa3 sa4 gccsa"
     env:
       ID: ${{ github.event.inputs.only || matrix.id }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SOURCE_COOP_ACCESS_KEY_ID }}
@@ -114,18 +118,21 @@ jobs:
       - name: Harvest
         run: |
           rm -f manifest/harvest.csv            # this job's rows only; merged into the store's log later
-          if echo "$ID" | grep -q "${{ matrix.dataset }}"; then
+          if echo "$ID" | grep -qE "${{ matrix.match || matrix.dataset }}"; then
             if [ "${{ matrix.dataset }}" = addresses ]; then Rscript R/gnaf_download.R; fi
             if [ "${{ matrix.dataset }}" = localities ] || [ "${{ matrix.dataset }}" = lgas ]; then Rscript R/ab_download.R; fi
             if [ "${{ matrix.dataset }}" = protected ]; then Rscript R/capad_download.R; fi
+            if [ "${{ matrix.dataset }}" = asgs ]; then Rscript R/asgs_download.R; fi
             Rscript R/harvest.R
           fi
 
-      - name: Sync this dataset to the store
+      - name: Sync this job's datasets to the store
         run: |
-          if [ -d "out/${{ matrix.dataset }}" ]; then
-            aws --endpoint-url "$ENDPOINT" s3 sync --only-show-errors --exclude '*.parquet.tmp' "out/${{ matrix.dataset }}/" "s3://mdsumner/banksia/${{ matrix.dataset }}/"
-          fi
+          for d in ${{ matrix.datasets || matrix.dataset }}; do
+            if [ -d "out/$d" ]; then
+              aws --endpoint-url "$ENDPOINT" s3 sync --only-show-errors --exclude '*.parquet.tmp' "out/$d/" "s3://mdsumner/banksia/$d/"
+            fi
+          done
           if [ "${{ matrix.dataset }}" = lgas ] && [ -f raw/ab/lga_locality.csv ]; then
             aws --endpoint-url "$ENDPOINT" s3 cp --only-show-errors raw/ab/lga_locality.csv s3://mdsumner/banksia/lgas/lga_locality.csv
           fi

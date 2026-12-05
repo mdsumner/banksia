@@ -1,0 +1,24 @@
+{
+  "spec_version": "1.0.0",
+  "current_version": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "created": "2026-12-04T01:47:02.959867Z",
+      "breaking": false,
+      "assets": {
+        "items.parquet": {
+          "sha256": "d8952816b4774a3759c9c864923f4427e78e6d1c4093597da19e0abc45be88f6",
+          "size_bytes": 33491,
+          "href": "sa4/items.parquet",
+          "mtime": 1796348822.9544673,
+          "source_fingerprint": "1298e94923bd7a84b6ce4d451416de57bf55fc6e8a70125a2499ed8377d70b36"
+        }
+      },
+      "changes": [
+        "items.parquet"
+      ],
+      "message": "Generated items.parquet for STAC GeoParquet queries"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-.PHONY: harvest gnaf ab capad publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived dispatch
+.PHONY: harvest gnaf ab capad asgs publish verify checksums catalog thumbnails pmtiles stac check publish-stac derived dispatch
 ## the store: Source Cooperative's S3 endpoint, bucket = account, prefix = product.
 ## Credentials from an aws profile (PROFILE, default banksia) whose endpoint_url
 ## is https://data.source.coop. Keys from the Source Cooperative CLI last 12 hours:
@@ -19,8 +19,10 @@ gnaf: ; Rscript R/gnaf_download.R
 ab: ; Rscript R/ab_download.R
 ## the current CAPAD release (protected areas; every two years) into raw/capad/, before harvesting them
 capad: ; Rscript R/capad_download.R
+## the ABS's statistical areas (ASGS Edition 4: every level in one GeoPackage) into raw/asgs/, before harvesting mesh blocks to GCCSAs
+asgs: ; Rscript R/asgs_download.R
 
-## every dataset under out/ (and the tiles in out/pmtiles/), the core views (and the road
+## every dataset under out/ (and the tiles in out/pmtiles/), the core views (one per statistical area level; and the road
 ## class and zone group crosswalks, the address-parcel link, the LGA-locality links), the harvest log and the store READMEs (store/banksia/README.md at the
 ## root, <dataset>/README.md beside each); sync resends only what changed, and is safe to
 ## rerun after a transient error (HTTP 520 on UploadPart happens)
@@ -36,6 +38,8 @@ publish:
 	$(AWS) cp --only-show-errors localities_core.sql $(BUCKET)/localities/localities_core.sql
 	$(AWS) cp --only-show-errors lgas_core.sql $(BUCKET)/lgas/lgas_core.sql
 	$(AWS) cp --only-show-errors protected_core.sql $(BUCKET)/protected/protected_core.sql
+	for d in meshblocks sa1 sa2 sa3 sa4 gccsa; do \
+	  $(AWS) cp --only-show-errors $${d}_core.sql $(BUCKET)/$$d/$${d}_core.sql || exit 1; done
 	[ ! -f raw/ab/lga_locality.csv ] || $(AWS) cp --only-show-errors raw/ab/lga_locality.csv $(BUCKET)/lgas/lga_locality.csv
 	$(AWS) cp --only-show-errors manifest/harvest.csv $(BUCKET)/manifest/harvest.csv
 	cd store/banksia && for f in $$(find . -name README.md); do \

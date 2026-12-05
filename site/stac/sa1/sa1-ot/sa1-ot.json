@@ -1,0 +1,179 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "sa1-ot",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [96.816952, -35.200859],
+        [167.998039, -35.200859],
+        [167.998039, -10.412343],
+        [96.816952, -10.412343],
+        [96.816952, -35.200859]
+      ]
+    ]
+  },
+  "bbox": [96.816952, -35.200859, 167.998039, -10.412343],
+  "properties": {
+    "title": "Statistical Areas Level 1: Other Territories",
+    "description": "Statistical Areas Level 1: Other Territories: 22 SA1s, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-1 (matching, the service's own count; no repeated `SA1_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:28Z",
+    "updated": "2026-12-04T01:10:28Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 1"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 1"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-1",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#sa1%2Fstate%3DOT%2Fot.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa1/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 1: Other Territories (vector tiles)",
+      "pmtiles:layers": ["sa1"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa1/state=OT/ot.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ot.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 457067,
+      "file:checksum": "1220bf3f82a60f5bb8e9f040838514f7f09e6450034cebc9d1dbb20d83ec321fa47e",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [96.816952, -35.200859, 167.998039, -10.412343],
+      "table:row_count": 22,
+      "table:columns": [
+        {
+          "name": "SA1_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Statistical Areas Level 1: Other Territories (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 3254,
+      "file:checksum": "12200c5567af3b9ff07067adac70e4f657a2d868e2d5e6d8068daf66a8ee770bafd6"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa1/ot.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 1: Other Territories (vector tiles, layers sa1)",
+      "roles": ["visual"],
+      "file:size": 80730,
+      "file:checksum": "12200323a097591219e912ce0a3ebf23edff2eb0d81017cde6648c5e46bc5922c77c"
+    }
+  },
+  "collection": "sa1"
+}

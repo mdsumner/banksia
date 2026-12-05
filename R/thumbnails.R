@@ -9,10 +9,10 @@
 ##                                        covering part of a state, as its STAC item)
 ##   stac-thumbs/index.csv                name, sha256 of what was drawn (redrawn only on change)
 ##
-## Polygons (parcels): too many and too small to draw at 256 px, and a parcel
+## Polygons (parcels, mesh blocks, SA1s): too many and too small to draw at 256 px, and a
 ## boundary falls in nearly every pixel of a settled area, so each pixel shows
-## how many parcels have their bbox centre there (geometry_bbox only: no geometry
-## is read). Boundaries (the datasets in OUTLINE: localities, LGAs, a few
+## how many have their bbox centre there (geometry_bbox only: no geometry
+## is read). Boundaries (the datasets in OUTLINE: localities, LGAs, SA2s and up, at most a few
 ## thousand polygons that tile the country) are drawn by their outlines, burned as lines; areas (FILL:
 ## protected areas) by the cells they cover. Lines (roads): the lines themselves, burned with controlledburn
 ## (cells touched), ink by segment count per pixel. Both scaled to each image's
@@ -68,7 +68,7 @@ frame <- function(b) {
   list(ext = c(b[1], b[3], b[2], b[4]), dim = dim)
 }
 tr <- function() proj_trans_create("OGC:CRS84", ALBERS)
-OUTLINE <- c("localities", "lgas")
+OUTLINE <- c("localities", "lgas", "sa2", "sa3", "sa4", "gccsa")
 ## areas drawn filled (cells covered, ink by how many cover them): protected areas, a few large polygons
 FILL <- c("protected")
 
@@ -77,7 +77,7 @@ count_centres <- function(it, fr) {
   con <- dbConnect(duckdb(shared_home = FALSE)); on.exit(dbDisconnect(con, shutdown = TRUE))
   invisible(dbExecute(con, "INSTALL httpfs; LOAD httpfs;"))
   d <- dbGetQuery(con, sprintf("SELECT (geometry_bbox.xmin + geometry_bbox.xmax) / 2 AS x,
-                                       (geometry_bbox.ymin + geometry_bbox.ymax) / 2 AS y FROM read_parquet('%s')", src_of(it)))
+                                       (geometry_bbox.ymin + geometry_bbox.ymax) / 2 AS y FROM read_parquet('%s') WHERE geometry_bbox IS NOT NULL", src_of(it)))
   p <- wk_coords(wk_transform(xy(d$x, d$y), tr()))
   e <- fr$ext; nx <- fr$dim[1]; ny <- fr$dim[2]
   col <- floor((p$x - e[1]) / (e[2] - e[1]) * nx) + 1; row <- floor((e[4] - p$y) / (e[4] - e[3]) * ny) + 1

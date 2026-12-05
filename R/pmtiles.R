@@ -50,6 +50,12 @@ GROUP_COLOURS <- c(residential = "#f4a6a6", rural_residential = "#f7d6b5", villa
                    future_urban = "#fdb863", waterway = "#6baed6", not_zoned = "#d9d9d9")
 ## protected areas: marine ones blue, the rest by who governs them (CAPAD GOVERNANCE)
 PROTECTED_COLOURS <- c(marine = "#2b8cbe", government = "#238b45", joint = "#66c2a4", community = "#d95f0e", private = "#8856a7")
+## mesh blocks by the ABS's category (MB_CATEGORY), after the planning-map colours of the zone groups
+MB_COLOURS <- c(Residential = "#f4a6a6", Commercial = "#4a7fd6", Industrial = "#6a3d9a", Education = "#f1c232",
+                `Hospital/Medical` = "#e31a1c", Parkland = "#7fbf7b", Water = "#6baed6", Transport = "#969696",
+                `Primary Production` = "#e8e3a3", Other = "#d9d9d9")
+## each statistical area level's outline, darker as the areas grow
+LEVEL_LINES <- c(sa1 = "#737373", sa2 = "#525252", sa3 = "#3f007d", sa4 = "#54278f", gccsa = "#7f2704")
 STATE_COLOURS <- c(VIC = "#1b9e77", NSW = "#d95f02", QLD = "#7570b3", TAS = "#e7298a", ACT = "#66a61e",
                    SA = "#e6ab02", WA = "#a6761d", NT = "#1f78b4", OT = "#666666")
 ATTRIBUTION <- "banksia: data (c) the Australian state and territory custodians (CC BY); see each dataset's README"
@@ -86,10 +92,22 @@ DATASETS <- list(
                    fields = c("state", "object_id", "pa_id", "name", "type", "iucn", "governance", "environment", "overlap"),
                    attribution = "banksia: CAPAD 2024 (c) Commonwealth of Australia (DCCEEW), from the state and territory agencies, CC BY 4.0",
                    layers = list(protected = list(minzoom = 4, maxzoom = 13, where = NULL))))
+## the ABS's statistical areas, one dataset per level: mesh blocks from zoom 10 (a city's are a
+## few hundred metres across), each level up from a lower zoom; the areas without geometry left out
+ASGS <- list(meshblocks = list("Mesh Blocks", c("mb_code", "mb_category", "sa2_name"), 10, 14),
+             sa1 = list("Statistical Areas Level 1", c("sa1_code", "sa2_name"), 8, 13),
+             sa2 = list("Statistical Areas Level 2", c("sa2_code", "sa2_name"), 5, 12),
+             sa3 = list("Statistical Areas Level 3", c("sa3_code", "sa3_name"), 4, 11),
+             sa4 = list("Statistical Areas Level 4", c("sa4_code", "sa4_name"), 3, 10),
+             gccsa = list("Greater Capital City Statistical Areas", c("gccsa_code", "gccsa_name"), 2, 9))
+for (d in names(ASGS)) DATASETS[[d]] <- list(view = paste0(d, "_core.sql"), name = paste0(d, "_core"), title = ASGS[[d]][[1]],
+  fields = c("state", ASGS[[d]][[2]]),
+  attribution = "banksia: ASGS Edition 4 (2026) (c) Commonwealth of Australia (Australian Bureau of Statistics), CC BY 4.0",
+  layers = setNames(list(list(minzoom = ASGS[[d]][[3]], maxzoom = ASGS[[d]][[4]], where = "geometry IS NOT NULL")), d))
 
 ## the state files in the store (from the checksums: what is published); one job per state, over
 ## all of that state's files
-files <- sums$path[grepl("^[a-z]+/state=[A-Z]+/[a-z]+\\.parquet$", sums$path)]
+files <- sums$path[grepl("^[a-z0-9]+/state=[A-Z]+/[a-z]+\\.parquet$", sums$path)]
 files <- data.frame(path = files, dataset = sub("/.*", "", files), state = sub(".*state=([A-Z]+)/.*", "\\1", files),
                     id = sub("\\.parquet$", "", basename(files)))
 files <- files[files$dataset %in% names(DATASETS), ]
@@ -204,6 +222,18 @@ style_for <- function(dataset, tiles) {
            list(id = paste0(s, "-protected-line"), type = "line", source = s, `source-layer` = "protected",
                 paint = list(`line-color` = kind, `line-width` = list("interpolate", list("linear"), list("zoom"), 4, 0.3, 13, 1.2))))
     }
+    else if (dataset == "meshblocks") list(
+      list(id = paste0(s, "-meshblocks-fill"), type = "fill", source = s, `source-layer` = "meshblocks",
+           paint = list(`fill-color` = match_on("mb_category", MB_COLOURS), `fill-opacity` = 0.55)),
+      list(id = paste0(s, "-meshblocks-line"), type = "line", source = s, `source-layer` = "meshblocks",
+           paint = list(`line-color` = "#555555", `line-width` = list("interpolate", list("linear"), list("zoom"), 10, 0.1, 15, 0.8))))
+    else if (dataset %in% names(LEVEL_LINES)) list(
+      list(id = paste0(s, "-", dataset, "-fill"), type = "fill", source = s, `source-layer` = dataset,
+           paint = list(`fill-color` = match_on("state", STATE_COLOURS), `fill-opacity` = 0.12)),
+      list(id = paste0(s, "-", dataset, "-line"), type = "line", source = s, `source-layer` = dataset,
+           paint = list(`line-color` = LEVEL_LINES[[dataset]],
+                        `line-width` = list("interpolate", list("linear"), list("zoom"), DATASETS[[dataset]]$layers[[1]]$minzoom, 0.4,
+                                            DATASETS[[dataset]]$layers[[1]]$maxzoom, 1.6))))
     else if (dataset == "addresses") list(
       list(id = paste0(s, "-addresses"), type = "circle", source = s, `source-layer` = "addresses",
            paint = list(`circle-color` = "#08519c", `circle-opacity` = 0.8, `circle-stroke-color` = "#ffffff",
@@ -217,9 +247,9 @@ style_for <- function(dataset, tiles) {
                                             5, list("case", major, 1, 0.3), 14, list("case", major, 3.5, 1.2))))
     })
   }), recursive = FALSE)
-  legend <- switch(dataset, cadastre = , localities = , lgas = STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))],
-                   addresses = c(address = "#08519c"), zones = GROUP_COLOURS, protected = PROTECTED_COLOURS, CLASS_COLOURS)
-  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = , localities = , lgas = "by state", addresses = "(default geocode)", zones = "by group", protected = "by governance (marine in blue)", "by class")),
+  legend <- switch(dataset, cadastre = , localities = , lgas = , sa1 = , sa2 = , sa3 = , sa4 = , gccsa = STATE_COLOURS[intersect(names(STATE_COLOURS), vapply(tiles, `[[`, "", "state"))],
+                   addresses = c(address = "#08519c"), zones = GROUP_COLOURS, protected = PROTECTED_COLOURS, meshblocks = MB_COLOURS, CLASS_COLOURS)
+  list(version = 8, name = paste(ds$title, switch(dataset, cadastre = , localities = , lgas = , sa1 = , sa2 = , sa3 = , sa4 = , gccsa = "by state", addresses = "(default geocode)", zones = "by group", protected = "by governance (marine in blue)", meshblocks = "by category", "by class")),
        metadata = list(legend = unname(Map(function(v, k) list(label = v, value = v, color = k), names(legend), unname(legend))),
                        attribution = ds$attribution %||% ATTRIBUTION),
        sources = src, layers = unname(layers))

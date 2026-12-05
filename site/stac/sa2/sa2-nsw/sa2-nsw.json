@@ -1,0 +1,175 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": ["https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json", "https://stac-extensions.github.io/file/v2.1.0/schema.json", "https://stac-extensions.github.io/projection/v2.0.0/schema.json", "https://stac-extensions.github.io/table/v1.2.0/schema.json", "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"],
+  "id": "sa2-nsw",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [140.999272, -37.505147],
+        [159.109224, -37.505147],
+        [159.109224, -28.156879],
+        [140.999272, -28.156879],
+        [140.999272, -37.505147]
+      ]
+    ]
+  },
+  "bbox": [140.999272, -37.505147, 159.109224, -28.156879],
+  "properties": {
+    "title": "Statistical Areas Level 2: New South Wales",
+    "description": "Statistical Areas Level 2: New South Wales: 669 SA2s, harvested 2026-12-04 from https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2 (matching, the service's own count; no repeated `SA2_CODE_2026`). Custodian's own fields; GDA2020 geographic (EPSG:7844), served in EPSG:7844 (GDA2020). Licence: CC BY 4.0 Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4.",
+    "datetime": "2026-12-04T01:10:29Z",
+    "updated": "2026-12-04T01:10:29Z",
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Australian Open Spatial Data (banksia)"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 2"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Statistical Areas Level 2"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/statistical-area-level-2",
+      "type": "text/html",
+      "title": "Source: Commonwealth of Australia (Australian Bureau of Statistics), ASGS Edition 4 (file)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/#sa2%2Fstate%3DNSW%2Fnsw.parquet",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC BY 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2: New South Wales (vector tiles)",
+      "pmtiles:layers": ["sa2"]
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa2/state=NSW/nsw.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "nsw.parquet (GeoParquet)",
+      "roles": ["data"],
+      "file:size": 16273240,
+      "file:checksum": "1220ea09c45b08786223a51336c63765a027c7fdbf08c78e293cede683ae2b4d0a96",
+      "proj:code": "EPSG:7844",
+      "proj:bbox": [140.999272, -37.505147, 159.109224, -28.156879],
+      "table:row_count": 669,
+      "table:columns": [
+        {
+          "name": "SA2_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "string"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "string"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "string"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "double"
+        },
+        {
+          "name": "geometry",
+          "type": "binary",
+          "description": "WKB, GDA2020 (EPSG:7844)"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+          "description": "bbox covering column: filter on it to read only the row groups needed"
+        }
+      ],
+      "table:primary_geometry": "geometry"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Statistical Areas Level 2: New South Wales (preview)",
+      "roles": ["thumbnail"],
+      "file:size": 17740,
+      "file:checksum": "1220d1a71ac1fa328563bf89a43707d941005391320fdef42a0d1073eda17e7b9e91"
+    },
+    "tiles": {
+      "href": "https://data.source.coop/mdsumner/banksia/pmtiles/sa2/nsw.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Statistical Areas Level 2: New South Wales (vector tiles, layers sa2)",
+      "roles": ["visual"],
+      "file:size": 4589735,
+      "file:checksum": "1220f003d6accdfaab041f6e7cfa62b9b72b67c9bff2af2ac9284fc6121262397ea2"
+    }
+  },
+  "collection": "sa2"
+}

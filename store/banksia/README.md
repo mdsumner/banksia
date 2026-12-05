@@ -4,10 +4,12 @@ Openly licensed spatial data from Australia's state and territory custodians,
 harvested from their public services into cloud-native formats you can read
 in place with DuckDB, GDAL, R or Python, and national open data built on
 theirs: Geoscape's G-NAF (the national address file) and Administrative
-Boundaries (localities and local government areas), and the Commonwealth's
-CAPAD (protected areas). Where the states publish the same
-kind of data, it is joined into one national dataset. Datasets are added one
-at a time as candidates are identified; each has its own folder and README.
+Boundaries (localities and local government areas), the Commonwealth's
+CAPAD (protected areas), and the Australian Bureau of Statistics' statistical
+areas (the ASGS, mesh blocks to Greater Capital City Statistical Areas).
+Where the states publish the same kind of data, it is joined into one
+national dataset. Datasets are added one at a time as candidates are
+identified; each has its own folder and README.
 
 Code that built this: https://github.com/mdsumner/banksia (MIT). The data
 belongs to its custodians and keeps their licences; each dataset's README
@@ -23,6 +25,12 @@ lists them and the attribution they ask for.
 | [`localities/`](localities/README.md) | Suburbs and localities | Every state and territory: 15,669 localities (Geoscape Administrative Boundaries), each with G-NAF's locality id | CC BY 4.0 (Geoscape Australia, licensed by the Commonwealth) |
 | [`lgas/`](lgas/README.md) | Local government areas | Every state and territory but the ACT (no LGAs): 564 LGAs and the unincorporated areas, with the LGA-locality links (Geoscape Administrative Boundaries) | CC BY 4.0 (Geoscape Australia, licensed by the Commonwealth) |
 | [`protected/`](protected/README.md) | Protected areas | Every state and territory, Commonwealth waters and the external territories: 11,567 protected areas on land and at sea, from national parks to private covenants and marine parks (CAPAD 2024, compiled by DCCEEW from the state and territory agencies) | CC BY 4.0 (Commonwealth of Australia, DCCEEW) |
+| [`meshblocks/`](meshblocks/README.md) | Mesh Blocks (ABS ASGS 2026) | Every state and territory: 374,916 mesh blocks, the smallest statistical areas, each with a land use category and the codes of every larger area it lies in | CC BY 4.0 (Commonwealth of Australia, ABS) |
+| [`sa1/`](sa1/README.md) | Statistical Areas Level 1 (ABS ASGS 2026) | Every state and territory: 63,484 SA1s | CC BY 4.0 (Commonwealth of Australia, ABS) |
+| [`sa2/`](sa2/README.md) | Statistical Areas Level 2 (ABS ASGS 2026) | Every state and territory: 2,570 SA2s | CC BY 4.0 (Commonwealth of Australia, ABS) |
+| [`sa3/`](sa3/README.md) | Statistical Areas Level 3 (ABS ASGS 2026) | Every state and territory: 366 SA3s | CC BY 4.0 (Commonwealth of Australia, ABS) |
+| [`sa4/`](sa4/README.md) | Statistical Areas Level 4 (ABS ASGS 2026) | Every state and territory: 107 SA4s | CC BY 4.0 (Commonwealth of Australia, ABS) |
+| [`gccsa/`](gccsa/README.md) | Greater Capital City Statistical Areas (ABS ASGS 2026) | Every state and territory: 34 GCCSAs (each capital, and the rest of its state) | CC BY 4.0 (Commonwealth of Australia, ABS) |
 | [`zones/`](zones/README.md) | Planning zones | VIC, NSW, ACT, TAS, SA, and eight Queensland councils (QLD has no statewide zoning): about 515,000 zone polygons, each with a common zone group (WA and NT are not openly licensed) | CC BY 4.0; TAS, and the Logan and Sunshine Coast councils, CC BY 3.0 AU |
 
     <dataset>/README.md      what it is, where it came from, how to read it, licences
